@@ -2,7 +2,7 @@
    RÉFÉRENTIEL — schémas explicatifs (SVG), clé = id de la fiche
    ===================================================================== */
 const SCHEMAS = (() => {
-  const B = "#114088", R = "#e30009", C = "#0098db", G = "#8a929c", K = "#171a1e", M = "#5f6670";
+  const B = "#17456b", R = "#e30009", C = "#3f8db8", G = "#8a929c", K = "#171a1e", M = "#5f6670";
   const svg = (w, h, s, t) => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${Math.min(w * 1.3, 640)}px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">${s}${t ? `<text x="${w / 2}" y="${h - 4}" font-size="11" text-anchor="middle" fill="${M}">${t}</text>` : ""}</svg>`;
   const fl = (x1, y1, x2, y2, c = R, w = 2) => { const a = Math.atan2(y2 - y1, x2 - x1), l = 7; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/><path d="M${x2},${y2} L${x2 - l * Math.cos(a - 0.4)},${y2 - l * Math.sin(a - 0.4)} L${x2 - l * Math.cos(a + 0.4)},${y2 - l * Math.sin(a + 0.4)}z" fill="${c}"/>`; };
   const tx = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 11}" fill="${o.c || K}" text-anchor="${o.a || "middle"}" font-weight="${o.b ? 700 : 400}">${t}</text>`;
@@ -194,6 +194,65 @@ const SCHEMAS = (() => {
     s += fl(280, 5, 280, 36, C, 2) + tx(292, 18, "S neige", { a: "start", c: C, s: 10, b: 1 }) + fl(60, 120, 115, 120, C, 2) + tx(60, 110, "W vent", { a: "start", c: C, s: 10, b: 1 });
     s += tx(280, 120, "G poids propres", { s: 10.5 }) + tx(280, 138, "Q exploitation", { s: 10.5 }) + `<line x1="160" y1="150" x2="400" y2="150" stroke="#0b5d73" stroke-width="6"/>` + tx(280, 164, "T dilatation, frottement", { s: 9.5, c: M });
     s += fl(470, 182, 510, 182, R, 2) + fl(470, 182, 430, 182, R, 2) + tx(470, 176, "E séisme", { s: 10, c: R, b: 1 });
+    return s;
+  })(), "");
+  S.eclissage = svg(560, 215, (() => {
+    const J = "#d8c96a", bl = (x, y) => `<rect x="${x - 3}" y="${y}" width="6" height="22" fill="${R}"/>`, tr = (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff" stroke="${R}" stroke-width="1.6"/>`;
+    let s = `<rect x="40" y="60" width="237" height="100" fill="#cfd8e3" stroke="${K}"/><rect x="283" y="60" width="237" height="100" fill="#cfd8e3" stroke="${K}"/>`;
+    s += `<line x1="40" y1="69" x2="277" y2="69" stroke="${M}"/><line x1="283" y1="69" x2="520" y2="69" stroke="${M}"/><line x1="40" y1="151" x2="277" y2="151" stroke="${M}"/><line x1="283" y1="151" x2="520" y2="151" stroke="${M}"/>`;
+    s += `<rect x="180" y="53" width="200" height="7" fill="${J}" stroke="#6b6020"/><rect x="180" y="160" width="200" height="7" fill="${J}" stroke="#6b6020"/><rect x="195" y="82" width="170" height="56" fill="#f3ecc4" stroke="#6b6020"/>`;
+    [205, 240, 320, 355].forEach((x) => { s += bl(x, 50) + bl(x, 148); });
+    [215, 245, 315, 345].forEach((x) => { s += tr(x, 96) + tr(x, 124); });
+    s += `<line x1="280" y1="40" x2="280" y2="180" stroke="${M}" stroke-dasharray="8 3 2 3"/>`;
+    s += fl(180, 42, 130, 42, R, 2.2) + fl(380, 42, 430, 42, R, 2.2) + tx(455, 38, "F = M/(h − t_f)", { a: "start", c: R, b: 1, s: 10.5 }) + tx(455, 51, "semelle tendue", { a: "start", c: M, s: 9.5 });
+    s += fl(130, 178, 180, 178, B, 2.2) + fl(430, 178, 380, 178, B, 2.2) + tx(455, 182, "semelle comprimée", { a: "start", c: M, s: 9.5 });
+    s += fl(292, 86, 292, 134, C, 2.2) + tx(298, 78, "V", { a: "start", c: C, b: 1, s: 11 });
+    s += `<line x1="280" y1="110" x2="330" y2="110" stroke="${B}"/><line x1="330" y1="105" x2="330" y2="115" stroke="${B}"/>` + tx(306, 107, "e", { c: B, b: 1, s: 10.5 });
+    s += tx(100, 114, "âme : V, V·e", { s: 10, c: M }) + tx(100, 128, "et part du moment", { s: 10, c: M });
+    return s;
+  })(), "Éclissage : les couvre-joints de semelle transmettent le moment, ceux de l'âme l'effort tranchant et son excentrement");
+  S["attache-articulee"] = svg(560, 232, (() => {
+    const J = "#f3ecc4", tr = (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" stroke="${R}" stroke-width="1.6"/>`;
+    // porteuse en coupe (âme et semelles), poutre attachée grugée en élévation, plat d'âme
+    let s = `<rect x="70" y="40" width="110" height="10" fill="#b9c2cd" stroke="${K}"/><rect x="70" y="170" width="110" height="10" fill="#b9c2cd" stroke="${K}"/><rect x="120" y="50" width="9" height="120" fill="#b9c2cd" stroke="${K}"/>`;
+    s += `<path d="M137,66 H196 V40 H400 V150 H137 Z" fill="#cfd8e3" stroke="${K}"/><line x1="196" y1="49" x2="400" y2="49" stroke="${M}"/><line x1="137" y1="141" x2="400" y2="141" stroke="${M}"/>`;
+    s += `<rect x="129" y="72" width="62" height="64" fill="${J}" stroke="#6b6020"/>` + tr(168, 88) + tr(168, 120);
+    s += `<line x1="129" y1="72" x2="129" y2="136" stroke="${R}" stroke-width="3"/>` + tx(100, 108, "soudure", { s: 9.5, c: R });
+    s += tx(232, 28, "grugeage", { s: 10, c: M }) + `<line x1="206" y1="30" x2="190" y2="50" stroke="${M}"/>`;
+    s += `<line x1="129" y1="196" x2="168" y2="196" stroke="${B}"/><line x1="129" y1="191" x2="129" y2="201" stroke="${B}"/><line x1="168" y1="191" x2="168" y2="201" stroke="${B}"/><line x1="168" y1="126" x2="168" y2="191" stroke="${B}" stroke-dasharray="3 3"/>` + tx(176, 200, "e", { a: "start", c: B, b: 1, s: 11 });
+    s += fl(300, 60, 300, 128, C, 2.4) + tx(312, 84, "V", { a: "start", c: C, b: 1, s: 12 });
+    s += `<path d="M176,76 A30,30 0 0 1 176,132" fill="none" stroke="${R}" stroke-width="1.8"/>` + fl(180, 130, 174, 133, R, 1.8) + tx(222, 108, "V·e", { c: R, b: 1, s: 11 });
+    s += tx(340, 172, "poutre attachée par son âme", { s: 10, c: M }) + tx(60, 30, "porteuse", { s: 10, c: M });
+    s += tx(470, 70, "pas de moment", { s: 10.5, c: B, b: 1 }) + tx(470, 84, "transmis :", { s: 10.5, c: B, b: 1 }) + tx(470, 98, "la poutre tourne", { s: 10, c: M }) + `<path d="M400,95 q22,26 44,34" fill="none" stroke="${M}" stroke-dasharray="4 3"/>`;
+    return s;
+  })(), "Attache articulée : l'âme seule est attachée ; les boulons, décalés de e, reprennent V et le moment V·e");
+  /* poutre soudée sur un poteau raidi : efforts des ailes, raidisseurs, panneau d'âme */
+  S["poutre-soudee"] = svg(560, 236, (() => {
+    const J = "#f3ecc4";
+    let s = `<rect x="110" y="20" width="110" height="190" fill="#d9dfe7" stroke="${K}"/><rect x="110" y="20" width="9" height="190" fill="#b9c2cd" stroke="${K}"/><rect x="211" y="20" width="9" height="190" fill="#b9c2cd" stroke="${K}"/>`;
+    s += `<rect x="220" y="62" width="200" height="106" fill="#cfd8e3" stroke="${K}"/><rect x="220" y="62" width="200" height="9" fill="#aab5c3" stroke="${K}"/><rect x="220" y="159" width="200" height="9" fill="#aab5c3" stroke="${K}"/>`;
+    s += `<rect x="119" y="62" width="92" height="9" fill="${J}" stroke="#6b6020"/><rect x="119" y="159" width="92" height="9" fill="${J}" stroke="#6b6020"/>`;
+    s += `<line x1="221.5" y1="58" x2="221.5" y2="172" stroke="${R}" stroke-width="3"/><line x1="209.5" y1="58" x2="209.5" y2="75" stroke="${R}" stroke-width="3"/><line x1="209.5" y1="155" x2="209.5" y2="172" stroke="${R}" stroke-width="3"/>`;
+    s += fl(300, 52, 350, 52, R, 2.2) + tx(360, 56, "F = M/(h − t_f)", { a: "start", c: R, b: 1, s: 10.5 }) + tx(360, 44, "aile tendue", { a: "start", c: M, s: 9.5 });
+    s += fl(350, 180, 300, 180, B, 2.2) + tx(360, 184, "aile comprimée", { a: "start", c: M, s: 9.5 });
+    s += fl(440, 92, 440, 138, C, 2.2) + tx(448, 118, "V", { a: "start", c: C, b: 1, s: 11 });
+    s += fl(200, 66.5, 150, 66.5, R, 1.8) + fl(150, 163.5, 200, 163.5, B, 1.8);
+    s += `<path d="M150,82 V148" stroke="${M}" stroke-dasharray="4 3" fill="none"/>` + fl(150, 82, 150, 100, M, 1.4) + fl(150, 148, 150, 130, M, 1.4) + tx(165, 119, "panneau", { s: 9.5, c: M, a: "start" }) + tx(165, 131, "cisaillé", { s: 9.5, c: M, a: "start" });
+    s += tx(60, 60, "raidisseurs", { s: 10, c: "#6b6020", b: 1 }) + `<line x1="88" y1="62" x2="120" y2="66" stroke="#6b6020"/><line x1="80" y1="66" x2="120" y2="162" stroke="#6b6020"/>`;
+    s += tx(165, 14, "poteau", { s: 10, c: M }) + tx(320, 119, "poutre", { s: 10, c: M }) + tx(262, 200, "cordons d'angle", { s: 9.5, c: R, a: "start" }) + `<line x1="260" y1="196" x2="224" y2="172" stroke="${R}"/>`;
+    return s;
+  })(), "Chaque aile entre dans le raidisseur de son plan, qui rend l'effort à l'âme du poteau");
+  /* signal 4–20 mA : droite de mise à l'échelle et plages de défaut (NAMUR NE 43) */
+  S.eia = svg(560, 220, (() => {
+    const X = (i) => 70 + (i - 0) * 20, Y = (p) => 180 - p * 1.4;
+    let s = `<rect x="${X(0)}" y="40" width="${X(3.6) - X(0)}" height="140" fill="#fde8e8"/><rect x="${X(21)}" y="40" width="${X(24) - X(21)}" height="140" fill="#fde8e8"/>`;
+    s += `<line x1="${X(0)}" y1="180" x2="${X(24)}" y2="180" stroke="${K}"/><line x1="${X(0)}" y1="180" x2="${X(0)}" y2="34" stroke="${K}"/>`;
+    [0, 4, 8, 12, 16, 20, 24].forEach((i) => { s += `<line x1="${X(i)}" y1="180" x2="${X(i)}" y2="184" stroke="${K}"/>` + tx(X(i), 196, i, { s: 10 }); });
+    [0, 50, 100].forEach((p) => { s += `<line x1="${X(0) - 4}" y1="${Y(p)}" x2="${X(0)}" y2="${Y(p)}" stroke="${K}"/>` + tx(X(0) - 8, Y(p) + 4, p + " %", { s: 10, a: "end" }); });
+    s += `<line x1="${X(4)}" y1="${Y(0)}" x2="${X(20)}" y2="${Y(100)}" stroke="${B}" stroke-width="3"/>`;
+    s += `<line x1="${X(12)}" y1="180" x2="${X(12)}" y2="${Y(50)}" stroke="${C}" stroke-dasharray="4 3"/><line x1="${X(0)}" y1="${Y(50)}" x2="${X(12)}" y2="${Y(50)}" stroke="${C}" stroke-dasharray="4 3"/>`;
+    s += tx(X(1.8), 56, "défaut", { s: 10, c: R, b: 1 }) + tx(X(1.8), 68, "≤ 3,6 mA", { s: 9.5, c: R }) + tx(X(22.5), 56, "défaut", { s: 10, c: R, b: 1 }) + tx(X(22.5), 68, "≥ 21 mA", { s: 9.5, c: R });
+    s += tx(X(12.5), 152, "x = x_min + (I − 4)/16 · étendue", { s: 11, a: "start", c: B, b: 1 }) + tx(X(12), 212, "courant I (mA)", { s: 10.5 });
     return s;
   })(), "");
   return S;

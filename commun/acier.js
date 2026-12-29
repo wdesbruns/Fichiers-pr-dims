@@ -1,5 +1,5 @@
 /* =====================================================================
-   MOTEUR ACIER COMMUN — FIP Études (poutre P1 / poteau P2)
+   MOTEUR ACIER COMMUN — METAL CAO 3D Études (poutre P1 / poteau P2)
    NF EN 1990 + AN, NF EN 1991-1-1 + AN, NF EN 1993-1-1 + AN
    Unités internes : kN, m, MPa (N/mm²) ; caractéristiques de section en cm (base PROFILS)
    ===================================================================== */
@@ -160,12 +160,12 @@ function svgSection(p, larg = 170) {                        // coupe du profilé
   return `<svg viewBox="0 0 ${larg} ${H + 52}" style="width:100%;max-width:${larg}px">
     <path d="${forme}" fill="#cfd8e3" stroke="#171a1e" stroke-width="1.2"/>
     <line x1="${x0 - 10}" y1="${y0 + H / 2}" x2="${x0 + B + 10}" y2="${y0 + H / 2}" stroke="#e30009" stroke-dasharray="4 3" stroke-width=".8"/><text x="${x0 + B + 12}" y="${y0 + H / 2 + 3}" font-size="10" fill="#e30009">y</text>
-    <line x1="${U ? x0 + TW / 2 + 6 : x0 + B / 2}" y1="${y0 - 8}" x2="${U ? x0 + TW / 2 + 6 : x0 + B / 2}" y2="${y0 + H + 8}" stroke="#0098db" stroke-dasharray="4 3" stroke-width=".8"/><text x="${(U ? x0 + TW / 2 + 6 : x0 + B / 2) + 3}" y="${y0 + H + 14}" font-size="10" fill="#0098db">z</text>
+    <line x1="${U ? x0 + TW / 2 + 6 : x0 + B / 2}" y1="${y0 - 8}" x2="${U ? x0 + TW / 2 + 6 : x0 + B / 2}" y2="${y0 + H + 8}" stroke="#3f8db8" stroke-dasharray="4 3" stroke-width=".8"/><text x="${(U ? x0 + TW / 2 + 6 : x0 + B / 2) + 3}" y="${y0 + H + 14}" font-size="10" fill="#3f8db8">z</text>
     <text x="${x0 + B / 2}" y="${y0 + H + 30}" font-size="11" text-anchor="middle" font-weight="700">${escH(p.n)}</text>
     <text x="${x0 + B / 2}" y="${y0 + H + 44}" font-size="9.5" text-anchor="middle" fill="#5f6670">h = ${fmtN(h, 0)}${p.b ? " · b = " + fmtN(p.b, 0) : ""}${p.tw ? " · tw = " + fmtN(p.tw, 1) + " · tf = " + fmtN(p.tf, 1) : ""} mm</text></svg>`;
 }
 /* Diagramme (V, M, flèche) : xs en m, ys valeurs ; retourne SVG */
-function svgDiagramme(xs, ys, { titre, unite, couleur = "#114088", inverse = false, h = 120, w = 560, marque }) {
+function svgDiagramme(xs, ys, { titre, unite, couleur = "#17456b", inverse = false, h = 120, w = 560, marque }) {
   const L = xs[xs.length - 1], ymax = Math.max(1e-9, ...ys.map(Math.abs)), m = { l: 46, r: 14, t: 18, b: 16 };
   const X = (x) => m.l + x / L * (w - m.l - m.r), Y = (y) => m.t + (h - m.t - m.b) / 2 - (inverse ? -1 : 1) * y / ymax * (h - m.t - m.b) / 2;
   const pts = xs.map((x, i) => `${X(x)},${Y(ys[i])}`).join(" ");

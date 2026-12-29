@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=2.99"></script>
+<script src="../commun/auth.js?v=4.03"></script>
+<script src="../commun/suivi.js?v=4.03"></script>
+<script src="../commun/projet.js?v=4.03"></script>
 <script>calcProteger("../");</script>
-<title>FIP Études — H1 Propriétés des fluides</title>
-<link rel="icon" href="../commun/img/picto-fip.png">
+<title>METAL CAO 3D Études — H1 Propriétés des fluides</title>
+<link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=2.99">
-<script src="../commun/acier.js?v=2.99"></script>
-<script src="../commun/fluides.js?v=2.99"></script>
-<script src="../commun/cahier.js?v=2.99"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.03">
+<script src="../commun/acier.js?v=4.03"></script>
+<script src="../commun/fluides.js?v=4.03"></script>
+<script src="../commun/cahier.js?v=4.03"></script>
 <style>.graphes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}</style>
 </head>
 <body>
 <header>
-  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-fip.png" alt="FIP"><span>FIP<em>Études</em></span></a>
+  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-metal-cao-3d.png" alt="METAL CAO 3D"><span>METAL CAO<em>3D Études</em></span></a>
   <a href="../accueil.html" class="back">← Accueil</a>
   <div style="flex:1 1 auto">
     <h1><span class="code">H1</span>Propriétés des fluides</h1>
-    <div class="sub">Masse volumique, viscosité, pression de vapeur en fonction de la température · eau, éthanol, hydrocarbures, émulseurs</div>
+    <div class="sub">Masse volumique, viscosité, pression de vapeur en fonction de la température · eau, éthanol, hydrocarbures (essences, distillats, fiouls, brut), émulseurs</div>
   </div>
   <button onclick="window.print()">🖨️ Imprimer / PDF</button>
 </header>
@@ -46,7 +48,7 @@
   </div>
 </section>
 <section id="res">
-  <div class="printhead"><img src="../commun/img/logo-fip.png" alt="FIP"><strong>Propriétés des fluides</strong><br><span id="phInfo"></span></div>
+  <div class="printhead"><img src="../commun/img/logo-metal-cao-3d.png" alt="METAL CAO 3D"><strong>Propriétés des fluides</strong><br><span id="phInfo"></span></div>
   <div class="card" id="rHero"></div>
   <div class="card"><h2>Propriétés à la température de calcul</h2><div id="rProp"></div></div>
   <div class="card"><h2>Tableau en fonction de la température</h2><div id="rTab"></div></div>
@@ -73,10 +75,10 @@ function graphe(pts,titre,unite,log,tc){
   const W=360,H=200,m={l:48,r:10,t:22,b:30},xs=pts.map(p=>p[0]),ys=pts.map(p=>log?Math.log10(Math.max(p[1],1e-6)):p[1]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),dy=(y1-y0)||Math.abs(y1)||1,ya=y0-dy*0.05,yb=y1+dy*0.05;
   const X=x=>m.l+(x-x0)/((x1-x0)||1)*(W-m.l-m.r),Y=y=>H-m.b-(y-ya)/(yb-ya)*(H-m.t-m.b),lab=v=>log?f(10**v,v<0?3:1):f(v,Math.abs(v)<10?2:0);
-  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><text x="6" y="14" font-size="11" font-weight="700" fill="#114088">${titre} (${unite})${log?' – échelle log':''}</text>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%"><text x="6" y="14" font-size="11" font-weight="700" fill="#17456b">${titre} (${unite})${log?' – échelle log':''}</text>`;
   for(let i=0;i<=4;i++){const yv=ya+(yb-ya)*i/4;s+=`<line x1="${m.l}" y1="${Y(yv)}" x2="${W-m.r}" y2="${Y(yv)}" stroke="#e1e3e7"/><text x="${m.l-4}" y="${Y(yv)+3}" font-size="9" text-anchor="end" fill="#5f6670">${lab(yv)}</text>`;}
   xs.forEach(x=>{s+=`<text x="${X(x)}" y="${H-m.b+12}" font-size="9" text-anchor="middle" fill="#5f6670">${f(x,0)}</text>`;});
-  s+=`<polyline fill="none" stroke="#114088" stroke-width="2" points="${pts.map(p=>X(p[0])+','+Y(log?Math.log10(Math.max(p[1],1e-6)):p[1])).join(' ')}"/>`;
+  s+=`<polyline fill="none" stroke="#17456b" stroke-width="2" points="${pts.map(p=>X(p[0])+','+Y(log?Math.log10(Math.max(p[1],1e-6)):p[1])).join(' ')}"/>`;
   if(tc!=null&&tc>=x0&&tc<=x1) s+=`<line x1="${X(tc)}" y1="${m.t}" x2="${X(tc)}" y2="${H-m.b}" stroke="#e30009" stroke-dasharray="4 3"/>`;
   return s+`<text x="${(W+m.l)/2}" y="${H-4}" font-size="10" text-anchor="middle">t (°C)</text></svg>`;
 }
@@ -121,20 +123,21 @@ $('fluide').addEventListener('change',changeFluide);
 changeFluide();
 </script>
 <script>CAHIER.remplir({affaire:'affaire'});</script>
-<script src="../commun/replier.js?v=2.99"></script>
-<script src="../commun/aide.js?v=2.99"></script>
+<script src="../commun/replier.js?v=4.03"></script>
+<script src="../commun/aide.js?v=4.03"></script>
 <script>AIDE.init({titre:"Aide – H1 Propriétés des fluides",
   intro:"Choisir le fluide et la température de calcul : H1 donne la masse volumique, les viscosités et la pression de vapeur, utiles pour les pertes de charge (AFT Fathom, calculs manuels), le NPSH des pompes et la masse des tuyauteries.",
-  etapes:[{t:"Choisir le fluide",html:"Eau, éthanol, hydrocarbures (essence, naphta, kérosène, gazole, fioul, brut), émulseur, ou fluide saisi.",cible:"#fluide"},
+  etapes:[{t:"Choisir le fluide",html:"Eau, éthanol, hydrocarbures (essence, naphta, kérosène, gazole, distillat moyen, fioul, brut), émulseur, ou fluide saisi.",cible:"#fluide"},
     {t:"Température et altitude",html:"Température de calcul (service, minimale pour la viscosité, maximale pour la pression de vapeur) et altitude pour la pression atmosphérique.",cible:"#t"},
     {t:"Données du produit",html:"Pour les mélanges, remplacer les valeurs typiques par celles de la fiche produit : ρ à 15 °C, RVP, viscosités.",cible:"#param"},
     {t:"Lire et exporter",html:"Propriétés, tableau en température et courbes ; Word, Excel ou impression.",cible:"#rHero"}],
   faq:[{q:"Quelle température prendre ?",r:"Pour les pertes de charge, la température la plus froide (viscosité maximale). Pour le NPSH et la cavitation, la plus chaude (pression de vapeur maximale)."},
     {q:"C'est quoi la RVP ?",r:"Pression de vapeur Reid : pression de vapeur mesurée à 37,8 °C (100 °F) selon un essai normalisé ; elle figure dans les spécifications des essences (été / hiver). La pression de vapeur vraie à une autre température en est déduite (AP-42)."},
+    {q:"Distillat moyen : quand le choisir ?",r:"Pour une coupe moyenne (gazole, fioul domestique, gazole non routier…) dont on ne connaît que la masse volumique à 15 °C : saisir ρ<sub>15</sub> et, si possible, deux viscosités de la fiche produit. Corrélations : groupe « fiouls » de l'API MPMS 11.1 (Tab. 54B) et distillate fuel oil No. 2 de l'AP-42."},
     {q:"Viscosité dynamique ou cinématique ?",r:"Dynamique μ (mPa·s = cP) : frottement interne. Cinématique ν = μ/ρ (mm²/s = cSt) : utilisée dans le nombre de Reynolds Re = V·D/ν. Les fiches pétrolières donnent souvent ν à 40 °C."}],
   bulles:{t:"Température du fluide en °C.",alt:"Altitude du site : sert à calculer la pression atmosphérique (NPSH, ébullition).",fluide:"Fluide transporté."},
   liens:[["#rNotes","fluides","Propriétés des fluides"]]});</script>
-<script src="../commun/export.js?v=2.99"></script>
+<script src="../commun/export.js?v=4.03"></script>
 <script>EXPORT.init({code:'H1',titre:'Propriétés des fluides',zones:()=>[...document.querySelectorAll('#res > .card')],donnees:()=>[document.getElementById('form')],nom:()=>document.getElementById('repere').value||document.getElementById('fluide').value});</script>
 </body>
 </html>

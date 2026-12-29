@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=2.99"></script>
+<script src="../commun/auth.js?v=4.03"></script>
+<script src="../commun/suivi.js?v=4.03"></script>
+<script src="../commun/projet.js?v=4.03"></script>
 <script>calcProteger("../");</script>
-<title>FIP Études — NH Note d'hypothèses</title>
-<link rel="icon" href="../commun/img/picto-fip.png">
+<title>METAL CAO 3D Études — NH Note d'hypothèses</title>
+<link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=2.99">
-<script src="../commun/apps.js?v=2.99"></script>
-<script src="../commun/cahier.js?v=2.99"></script>
-<script src="../climat/data/zonage.js?v=2.99"></script>
-<script src="../commun/data/tuyauterie.js?v=2.99"></script>
-<script src="../commun/charges.js?v=2.99"></script>
-<script src="../commun/notes.js?v=2.99"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.03">
+<script src="../commun/apps.js?v=4.03"></script>
+<script src="../commun/cahier.js?v=4.03"></script>
+<script src="../climat/data/zonage.js?v=4.03"></script>
+<script src="../commun/data/tuyauterie.js?v=4.03"></script>
+<script src="../commun/charges.js?v=4.03"></script>
+<script src="../commun/notes.js?v=4.03"></script>
 <style>
   main{grid-template-columns:minmax(300px,380px) 1fr}
   .src{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px}
   .src .ok{color:#1d7a36;font-weight:700}.src .ko{color:#b26a00;font-weight:700}
-  .nh{font-size:12.5px;line-height:1.5;background:#fff}.nh h1{font-size:20px;color:#114088;margin:0 0 6px}
-  .nh h2{font-size:15px;color:#114088;border-left:4px solid #e30009;padding-left:8px;margin:18px 0 6px}.nh h3{font-size:13.5px;margin:12px 0 4px}.nh h4{font-size:12.5px;margin:8px 0 4px}
+  .nh{font-size:12.5px;line-height:1.5;background:#fff}.nh h1{font-size:20px;color:#17456b;margin:0 0 6px}
+  .nh h2{font-size:15px;color:#17456b;border-left:4px solid #d9640a;padding-left:8px;margin:18px 0 6px}.nh h3{font-size:13.5px;margin:12px 0 4px}.nh h4{font-size:12.5px;margin:8px 0 4px}
   .nh table{width:100%;border-collapse:collapse;margin:4px 0 8px}.nh td,.nh th{border:1px solid #d5dae1;padding:3px 6px;font-size:12px;vertical-align:top}.nh th{background:#eef1f5;text-align:left}
   .nh .n{text-align:right}.nh .pied{font-size:10.5px;color:#5f6670}.nh svg{max-width:100%;height:auto}.nh .card{box-shadow:none;border:0;padding:0;margin:0}
   .nh .ref{font-size:11px;color:#5f6670}
@@ -31,7 +33,7 @@
 </head>
 <body>
 <header>
-  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-fip.png" alt="FIP"><span>FIP<em>Études</em></span></a>
+  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-metal-cao-3d.png" alt="METAL CAO 3D"><span>METAL CAO<em>3D Études</em></span></a>
   <a href="../accueil.html" class="back">← Accueil</a>
   <div style="flex:1 1 auto">
     <h1><span class="code">NH</span>Note d'hypothèses</h1>
@@ -47,7 +49,7 @@
     <label>Objet de la note</label><textarea id="objet" rows="3" data-g="objet"></textarea>
     <label>Durée d'utilisation de projet (NF EN 1990 Tab. 2.1(NF))</label><select id="duree" data-g="duree"><option value="1">Catégorie 1 – 10 ans (structures provisoires)</option><option value="2">Catégorie 2 – 10 à 25 ans (éléments remplaçables)</option><option value="3">Catégorie 3 – 15 à 30 ans (agricoles et similaires)</option><option value="4" selected>Catégorie 4 – 50 ans (bâtiments et ouvrages courants)</option><option value="5">Catégorie 5 – 100 ans (monumentaux, ponts)</option></select>
     <label>Classe de conséquences (NF EN 1990 Annexe B)</label><select id="cc" data-g="cc"><option>CC1</option><option selected>CC2</option><option>CC3</option></select>
-    <div class="row"><div><label>Acier de construction</label><select id="acier" data-g="acier"><option>S235</option><option>S275</option><option selected>S355</option></select></div><div><label>Boulonnerie</label><select id="boul" data-g="boul"><option>4.6</option><option>5.6</option><option selected>8.8</option><option>10.9</option></select></div></div>
+    <div class="row"><div><label>Acier de construction</label><select id="acier" data-g="acier"><option>S235</option><option selected>S275</option><option>S355</option></select></div><div><label>Boulonnerie</label><select id="boul" data-g="boul"><option>4.6</option><option>5.6</option><option selected>8.8</option><option>10.9</option></select></div></div>
     <label>Béton (si concerné)</label><input id="beton" data-g="beton" placeholder="ex. C25/30, XC1 (NF EN 1992-1-1)">
     <label>Limites de déformation</label><input id="fleche" data-g="fleche">
     <label>Remarques / hypothèses particulières</label><textarea id="rem" rows="3" data-g="rem"></textarea></div>
@@ -58,13 +60,13 @@
     <label>Modèle</label><select id="niv"><option value="simple">Simplifiée (hypothèses rédigées)</option><option value="classique" selected>Classique (tableaux et schémas)</option><option value="complet">Complète (détail des formules et des calculs)</option></select>
     <div id="secs" style="margin-top:6px"></div>
     <div class="actions"><button type="button" id="voir">👁 Mettre à jour l'aperçu</button></div>
-    <div class="note">Sorties : boutons « Word » (trame FIP dès que l'affaire est renseignée dans le cahier : page de garde, révisions, en-tête, pied de page) et « Imprimer / PDF » en haut de page.</div></div>
+    <div class="note">Sorties : boutons « Word » (trame METAL CAO 3D dès que l'affaire est renseignée dans le cahier : page de garde, révisions, en-tête, pied de page) et « Imprimer / PDF » en haut de page.</div></div>
 </div>
 <section><div class="card"><div id="nh" class="nh"></div></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id), f=CH.fx, h=CH.esc;
-const GEN0={objet:"Présente note définit les hypothèses de calcul (actions, combinaisons, matériaux) retenues pour le dimensionnement des ouvrages de l'affaire.",duree:'4',cc:'CC2',acier:'S355',boul:'8.8',beton:'',fleche:'NF EN 1993-1-1/NA §7.2, Tab. 7.1 (selon l\'usage des éléments)',rem:'',secs:{gen:true,G:true,Q:true,C:true,comb:true}};
+const GEN0={objet:"Présente note définit les hypothèses de calcul (actions, combinaisons, matériaux) retenues pour le dimensionnement des ouvrages de l'affaire.",duree:'4',cc:'CC2',acier:'S275',boul:'8.8',beton:'',fleche:'NF EN 1993-1-1/NA §7.2, Tab. 7.1 (selon l\'usage des éléments)',rem:'',secs:{gen:true,G:true,Q:true,C:true,comb:true}};
 let gen={...GEN0,...(CH.lire('gen')||{})}; gen.secs={docs:true,unites:true,...GEN0.secs,...(gen.secs||{})}; gen.docs=gen.docs||[];
 const SECS=[['docs','Documents de référence'],['unites','Unités et conventions'],['gen','Hypothèses générales'],['G','Charges permanentes (G1)'],['Q','Charges d\'exploitation (Q1)'],['C','Charges climatiques et sismiques (C1)'],['comb','Combinaisons d\'actions']];
 document.querySelectorAll('[data-g]').forEach(el=>{ el.value=gen[el.dataset.g]??''; el.addEventListener('input',()=>{ gen[el.dataset.g]=el.value; CH.ecrire('gen',gen); rendre(); }); });
@@ -83,7 +85,7 @@ function sources(){ const S=[['C1','Climat et séisme','../climat/',CH.lire('C')
 /* ---------- note ---------- */
 function rendre(){
   sources();
-  const niv=$('niv').value, K=CAHIER.existe()?CAHIER.lire().affaire:{}, G=CH.lire('G'), Q=CH.lire('Q'), C=CH.lire('C'), S=gen.secs; let n=0; const T2=t=>`<h2>${++n}. ${t}</h2>`;
+  const niv=$('niv').value, K=CAHIER.affaire(), G=CH.lire('G'), Q=CH.lire('Q'), C=CH.lire('C'), S=gen.secs; let n=0; const T2=t=>`<h2>${++n}. ${t}</h2>`;
   let x=`<h1>Note d'hypothèses${niv==='simple'?' (simplifiée)':''}</h1><table>`+[['Affaire',CAHIER.libAffaire(K)||'—','Client',K.client||'—'],['Site',[K.site,C&&C.res&&C.res.lieu].filter(Boolean).join(' – ')||'—','Phase',K.phase||'—'],['N° de document',K.doc||'—','Indice / date',`${K.indice||'—'} du ${K.date?new Date(K.date).toLocaleDateString('fr-FR'):'—'}`],['Réalisé',K.realise||'—','Contrôlé / approuvé',[K.controle,K.approuve].filter(Boolean).join(' / ')||'—']].map(r=>`<tr><th style="width:16%">${r[0]}</th><td>${h(r[1])}</td><th style="width:16%">${r[2]}</th><td>${h(r[3])}</td></tr>`).join('')+'</table>';
   x+=T2('Objet')+`<p>${h(gen.objet).replace(/\n/g,'<br>')}</p>`;
   // références
@@ -91,7 +93,7 @@ function rendre(){
   if(S.G||S.Q) R.push(['NF EN 1991-1-1 + AN','Poids volumiques, poids propres, charges d\'exploitation des bâtiments']);
   if(S.Q&&Q&&(Q.zones||[]).concat(Q.gardecorps||[]).some(z=>z.cat==='PASS'||z.cat==='ISO')) R.push(['NF EN ISO 14122-2 et -3','Moyens d\'accès permanents aux machines : plates-formes, passerelles, garde-corps']);
   if(S.Q&&Q&&(Q.zones||[]).concat(Q.gardecorps||[]).some(z=>/^(E85|ESC-I)/.test(z.cat))) R.push(['NF E 85-015','Éléments d\'installations industrielles – moyens d\'accès permanents : escaliers, échelles, garde-corps']);
-  if(S.C&&C&&C.res){ if(C.res.neige) R.push(['NF EN 1991-1-3 + AN','Charges de neige']); if(C.res.vent) R.push(['NF EN 1991-1-4 + AN','Actions du vent']); if(C.res.seisme) R.push(['NF EN 1998-1 + AN ; décret 2010-1254/1255 ; arrêté du 22/10/2010 modifié','Actions sismiques, zonage et règles parasismiques']); }
+  if(S.C&&C&&C.res){ if(C.res.neige) R.push(['NF EN 1991-1-3 + AN','Charges de neige']); if(C.res.vent) R.push(['NF EN 1991-1-4 + AN','Actions du vent']); if(C.res.seisme) R.push(['NF EN 1998-1 + AN ; décret 2010-1254/1255 ; arrêté du 22/10/2010 modifié','Actions sismiques, zonage et règles parasismiques']); if(C.res.seismeICPE) R.push(['Arrêté du 4 octobre 2010 modifié (arrêté du 15/02/2018), section II','Séisme des équipements critiques des installations Seveso (ICPE)']); }
   R.push(['NF EN 1993-1-1 + AN ; NF EN 1993-1-8 + AN','Calcul des structures en acier ; assemblages']); if(gen.beton) R.push(['NF EN 1992-1-1 + AN','Calcul des structures en béton']);
   if(S.docs) x+=T2('Documents de référence')+NOTES.docs('<p><i>Aucun document de référence saisi.</i></p>');
   x+=T2('Références normatives')+(niv==='simple'?`<p>${R.map(r=>r[0]).join(' ; ')}.</p>`:`<table>${R.map(r=>`<tr><td style="width:36%"><b>${h(r[0])}</b></td><td>${h(r[1])}</td></tr>`).join('')}</table>`);
@@ -106,10 +108,11 @@ function rendre(){
   if(S.C){ x+=T2('Charges climatiques et sismiques');
     if(!C) x+='<p><i>Non renseignées : ouvrir l\'outil C1 pour le site du projet.</i></p>';
     else if(niv==='simple'){ const r=C.res; x+=`<p>Site : ${h(r.lieu)}${r.adr?' ('+h(r.adr)+')':''}, altitude ${f(r.alt,0)} m.</p><ul>`+
-      (r.vent?`<li><b>Vent</b> (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}, v<sub>b,0</sub> = ${f(r.vent.vb0,0)} m/s, ${h(r.vent.cat)}, c<sub>o</sub> = ${f(r.vent.co,2)} ; q<sub>p</sub>(z<sub>e</sub> = ${f(r.vent.ze,1)} m) = <b>${f(r.vent.qp,3)} kN/m²</b>.</li>`:'')+
+      (r.vent?`<li><b>Vent</b> (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}, v<sub>b,0</sub> = ${r.vent.vb0.toLocaleString('fr-FR',{maximumFractionDigits:2})} m/s${r.vent.vb0imp?' (valeur imposée par le projet)':''}, ${h(r.vent.cat)}, c<sub>o</sub> = ${f(r.vent.co,2)} ; q<sub>p</sub>(z<sub>e</sub> = ${f(r.vent.ze,1)} m) = <b>${f(r.vent.qp,3)} kN/m²</b>.</li>`:'')+
       ventInt(r.vent,'li')+
       (r.neige?`<li><b>Neige</b> (NF EN 1991-1-3 + AN) : région ${h(r.neige.zone)}, altitude ${f(r.neige.A,0)} m : s<sub>k</sub> = <b>${f(r.neige.sk,2)} kN/m²</b>${r.neige.sAd?`, s<sub>Ad</sub> = ${f(r.neige.sAd,2)} kN/m²`:''} ; C<sub>e</sub> = ${f(r.neige.Ce,2)}, C<sub>t</sub> = ${f(r.neige.Ct,2)}.</li>`:'')+
-      (r.seisme?`<li><b>Séisme</b> (NF EN 1998-1 + AN, arrêté du 22/10/2010) : zone ${r.seisme.zone}, catégorie d'importance ${h(r.seisme.cat)} (γ<sub>I</sub> = ${f(r.seisme.gI,1)}), a<sub>g</sub> = ${f(r.seisme.ag,2)} m/s², sol ${h(r.seisme.sol)} (S = ${f(r.seisme.S,2)}), q = ${f(r.seisme.q,1)} ; plateau S<sub>d</sub> = ${f(r.seisme.Sdpal,2)} m/s². ${h(r.seisme.exig)}.</li>`:'')+'</ul>'; }
+      (r.seisme?`<li><b>Séisme</b> (NF EN 1998-1 + AN, arrêté du 22/10/2010) : zone ${r.seisme.zone}, catégorie d'importance ${h(r.seisme.cat)} (γ<sub>I</sub> = ${f(r.seisme.gI,1)}), a<sub>g</sub> = ${f(r.seisme.ag,2)} m/s², sol ${h(r.seisme.sol)} (S = ${f(r.seisme.S,2)}), q = ${f(r.seisme.q,1)} ; plateau S<sub>d</sub> = ${f(r.seisme.Sdpal,2)} m/s². ${h(r.seisme.exig)}.</li>`:'')+
+      (r.seismeICPE?`<li><b>Séisme ICPE</b>, équipements critiques seulement (arrêté du 4/10/2010 modifié le 15/02/2018, section II) : Seveso seuil ${h(r.seismeICPE.seveso)}, installation ${h(r.seismeICPE.install)} (période de retour ${f(r.seismeICPE.retour,0)} ans), ${r.seismeICPE.source==='etude'?'étude de zonage sismique locale (art. 14-2)'+(r.seismeICPE.ref?' : '+h(r.seismeICPE.ref):''):'spectre de l\'art. 14-1'}, a<sub>g</sub> = ${f(r.seismeICPE.ag,2)} m/s² sans γ<sub>I</sub>, sol ${h(r.seismeICPE.sol==='DE'?'D/E':r.seismeICPE.sol)} (S = ${f(r.seismeICPE.S,2)}), a<sub>vg</sub> = ${f(r.seismeICPE.avg,2)} m/s² ; plateau élastique S<sub>e</sub> = ${f(2.5*r.seismeICPE.ag*r.seismeICPE.S,2)} m/s². Étude séisme (art. 12) : ${r.seismeICPE.etude?'obligatoire':'non exigée'}.</li>`:'')+'</ul>'; }
     else x+=ventInt(C.res.vent,'bloc')+C.syn+(niv==='complet'?`<h3>Détail des calculs</h3>${C.det}`:''); }
   if(S.comb){ x+=T2('Combinaisons d\'actions');
     const lig=[['Charges d\'exploitation (selon catégorie, Q1)','voir Q1','',''],['Neige (altitude ≤ 1000 m)','0,5','0,2','0'],['Neige (altitude > 1000 m)','0,7','0,5','0,2'],['Vent','0,6','0,2','0'],['Température (hors incendie)','0,6','0,5','0']];
@@ -119,7 +122,7 @@ function rendre(){
       <tr><td>ELS caractéristique</td><td>G<sub>k</sub> + Q<sub>k,1</sub> + Σ ψ<sub>0,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.14b</td></tr><tr><td>ELS fréquent</td><td>G<sub>k</sub> + ψ<sub>1,1</sub>·Q<sub>k,1</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.15b</td></tr><tr><td>ELS quasi permanent</td><td>G<sub>k</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.16b</td></tr></table>
       <h3>Coefficients ψ (NF EN 1990 Tab. A1.1 + AN)</h3><table><tr><th>Action</th><th class="n">ψ<sub>0</sub></th><th class="n">ψ<sub>1</sub></th><th class="n">ψ<sub>2</sub></th></tr>${lig.map(l=>`<tr><td>${l[0]}</td><td class="n">${l[1]}</td><td class="n">${l[2]}</td><td class="n">${l[3]}</td></tr>`).join('')}</table>
       ${niv==='complet'?`<p class="pied">Règles de combinaison : chaque action variable est tour à tour dominante ; les actions d'un même groupe (vent selon les directions, cas de neige) ne sont pas cumulées ; la charge d'entretien des toitures inaccessibles (catégorie H) n'est cumulée ni avec la neige ni avec le vent (AN). L'utilisation des expressions 6.10a/6.10b n'est pas retenue (6.10 prudente).</p>`:''}`; }
-  x+=`<p class="pied">Note générée par FIP Études (${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''}) le ${new Date().toLocaleString('fr-FR')} – hypothèses à valider par l'ingénieur responsable de l'affaire.</p>`;
+  x+=`<p class="pied">Note générée par METAL CAO 3D Études (${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''}) le ${new Date().toLocaleString('fr-FR')} – hypothèses à valider par l'ingénieur responsable de l'affaire.</p>`;
   $('nh').innerHTML=x;
 }
 /* pression intérieure c_pi et coefficients nets c_p,net (NF EN 1991-1-4 §7.2.9, §7.3, §7.4) */
@@ -134,16 +137,16 @@ function imprimerNH(){ rendre(); const w=window.open('','_blank'); if(!w) return
 /* export Word : bouton « Word » de l'en-tête (EXPORT.init) */
 rendre();
 </script>
-<script src="../commun/replier.js?v=2.99"></script>
-<script src="../commun/export.js?v=2.99"></script>
-<script>EXPORT.init({code:'NH',titre:'Note d\'hypothèses',excel:false,avant:()=>rendre(),zones:()=>[document.getElementById('nh')],nom:()=>{ const K=CAHIER.existe()?CAHIER.lire().affaire:{}; return K.doc||K.num||'affaire'; }});</script>
-<script src="../commun/aide.js?v=2.99"></script>
+<script src="../commun/replier.js?v=4.03"></script>
+<script src="../commun/export.js?v=4.03"></script>
+<script>EXPORT.init({code:'NH',titre:'Note d\'hypothèses',excel:false,avant:()=>rendre(),zones:()=>[document.getElementById('nh')],nom:()=>{ const K=CAHIER.affaire(); return K.doc||K.num||'affaire'; }});</script>
+<script src="../commun/aide.js?v=4.03"></script>
 <script>AIDE.init({titre:"Aide – NH Note d'hypothèses",manuel:"nh",intro:"NH rassemble les hypothèses saisies dans C1 (climat, séisme), G1 (charges permanentes) et Q1 (charges d'exploitation), complétées des hypothèses générales, et produit la note d'hypothèses de l'affaire.",
   etapes:[{t:"Vérifier les sources",html:"Le tableau « Sources » indique si C1, G1 et Q1 sont renseignés (date de dernière mise à jour). Cliquer pour compléter.",cible:"#src"},
     {t:"Hypothèses générales",html:"Objet, durée d'utilisation, classe de conséquences, matériaux, limites de déformation, remarques.",cible:"#cGen"},
     {t:"Documents de référence",html:"« ➕ Document » : plans, CCTP, notes, rapports, fiches fabricants, mails ou comptes rendus (type, référence, désignation, indice, date, émetteur). Ils sont repris dans la note d'hypothèses et dans les notes de calcul S1 et du cahier.",cible:"#cDocs"},
     {t:"Choisir le modèle et sortir la note",html:"Simplifiée (rédigée), classique (tableaux et schémas) ou complète (détail des calculs) ; sections au choix (dont documents de référence et tableau des unités) ; sortie par les boutons « Word » et « Imprimer / PDF » de l'en-tête.",cible:"#cOpt"}],
   faq:[{q:"D'où viennent les valeurs ?",r:"De la dernière saisie de chaque outil dans ce navigateur. Pour C1, ouvrir l'outil sur le site du projet met à jour vent, neige et séisme."},
-    {q:"La trame FIP ?",r:"L'export Word suit la trame FIP des documents : page de garde (adresse FIP, client, site, projet et phase, titre, logo du client, tableau des révisions 0 à 5, mention d'approbation tacite à 10 jours, N° de document et révision), en-tête (client, projet, titre, logo FIP) et pied de page (Rév, N° de document, Page x de y). Les champs viennent de l'affaire du cahier de supportage."}]});</script>
+    {q:"La trame METAL CAO 3D ?",r:"L'export Word suit la trame METAL CAO 3D des documents : page de garde (logos, titre, fiche client / site / projet / phase / N° de document / révision, suivi des révisions), en-tête (logo METAL CAO 3D, titre, client et projet) et pied de page (N° de document, révision, page). Les champs viennent de l'affaire du cahier de supportage."}]});</script>
 </body>
 </html>

@@ -8,8 +8,8 @@ OUT=sys.argv[1]
 wb=Workbook()
 F=lambda **k: Font(name="Arial", size=k.pop("size",10), **k)
 BLEU=F(color="0000FF"); NOIR=F(); GRAS=F(bold=True); VERT=F(color="008000")
-TITRE=F(bold=True,size=14,color="114088"); ENT=F(bold=True,color="FFFFFF")
-FENT=PatternFill("solid",fgColor="114088"); FJ=PatternFill("solid",fgColor="FFF2CC"); FEX=PatternFill("solid",fgColor="E2EFDA"); FLOT=PatternFill("solid",fgColor="DDEBF7")
+TITRE=F(bold=True,size=14,color="17456b"); ENT=F(bold=True,color="FFFFFF")
+FENT=PatternFill("solid",fgColor="17456b"); FJ=PatternFill("solid",fgColor="FFF2CC"); FEX=PatternFill("solid",fgColor="E2EFDA"); FLOT=PatternFill("solid",fgColor="DDEBF7")
 fin=Side(style="thin",color="BFBFBF"); BORD=Border(left=fin,right=fin,top=fin,bottom=fin)
 EUR='#,##0.00 "€";-#,##0.00 "€";-'; PCT='0.0%'; H='0.00 "h"'
 def entete(ws,row,cols,widths):
@@ -26,8 +26,8 @@ def st(ws,cell,val,font=NOIR,fill=None,fmt=None,wrap=False):
 
 # ---------------- Lisez-moi ----------------
 ws=wb.active; ws.title="Lisez-moi"
-L=["Base de prix FIP – modèle v0 (installation générale)","",
-"Objet : bibliothèque de prix pour les estimations APS / APD et, à terme, la génération des DPGF / DQE et du CCTP par l'utilitaire FIP.",
+L=["Base de prix METAL CAO 3D – modèle v0 (installation générale)","",
+"Objet : bibliothèque de prix pour les estimations APS / APD et, à terme, la génération des DPGF / DQE et du CCTP par l'utilitaire METAL CAO 3D.",
 "Lots : TUY tuyauterie · SUP supportage · CAL calorifuge · CM structure métallique · CHA chaudronnerie (réservoirs, cuves) · EIA électricité, instrumentation, automatisme · GC génie civil · GEN généraux de chantier.","",
 "LÉGENDE",
 "Cellules jaunes, texte bleu : valeurs à saisir (prix, temps, taux, coefficients).",
@@ -44,7 +44,7 @@ L=["Base de prix FIP – modèle v0 (installation générale)","",
 "1. Un code unique par ouvrage (ex. TUY-T-100 = tube DN100). Ne pas réutiliser un code supprimé.",
 "2. Toujours renseigner la source (devis, affaire, catalogue) et la date de valeur : sans date, un prix n'est pas actualisable.",
 "3. Prix hors taxes, rendus chantier France métropolitaine, sauf mention contraire en remarque.",
-"4. CONFIDENTIEL : une fois rempli, ce fichier se range sur le réseau / SharePoint FIP. Ne jamais le déposer dans le dépôt GitHub des calculettes (site public).",
+"4. CONFIDENTIEL : une fois rempli, ce fichier se range sur le réseau / SharePoint METAL CAO 3D. Ne jamais le déposer dans le dépôt GitHub des calculettes (site public).",
 "5. L'utilitaire de chiffrage lira ce fichier tel quel : ne pas renommer les onglets ni les colonnes."]
 for i,t in enumerate(L,1):
     c=ws.cell(row=i,column=1,value=t); c.font=TITRE if i==1 else (GRAS if t in("LÉGENDE","ONGLETS","RÈGLES") else NOIR); c.alignment=Alignment(wrap_text=True)
@@ -122,8 +122,8 @@ O.freeze_panes="E2"; O.auto_filter.ref=f"A1:R{nO}"
 dv=DataValidation(type="list",formula1='"TUY,SUP,CAL,CM,CHA,EIA,GC,GEN"',allow_blank=True); O.add_data_validation(dv); dv.add(f"B2:B{nO+200}")
 dvu=DataValidation(type="list",formula1='"ml,m²,m³,kg,u,h,j,forfait,t"',allow_blank=True); O.add_data_validation(dvu); dvu.add(f"E2:E{nO+200}")
 dvm=DataValidation(type="list",formula1=f"={MO_RNG[0]}",allow_blank=True); O.add_data_validation(dvm); dvm.add(f"H2:H{nO+200}")
-O["I1"].comment=Comment("Taux lu dans Paramètres selon la catégorie de main d'œuvre (colonne H).","FIP")
-O["N1"].comment=Comment("Prix de vente = déboursé sec × K (onglet Paramètres).","FIP")
+O["I1"].comment=Comment("Taux lu dans Paramètres selon la catégorie de main d'œuvre (colonne H).","METAL CAO 3D")
+O["N1"].comment=Comment("Prix de vente = déboursé sec × K (onglet Paramètres).","METAL CAO 3D")
 
 # ---------------- Ouvrages composés ----------------
 C=wb.create_sheet("Ouvrages composés")

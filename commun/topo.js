@@ -116,7 +116,7 @@ const TOPO = (() => {
       noeuds: [["Nœud", "X (m)", "Y (m)", "Z (m)", "Commentaire"], ...t.N.map((n) => [n.n, r4(n.x), r4(n.y), r4(n.z), (t.AP.find((a) => a.n === n.n) || {}).lib || ""])],
       barres: [["Barre", "Nœud 1", "Nœud 2", "Section", "Matériau", "Longueur (m)", "Relâchements", "Élément"], ...t.B.map((b) => [b.n, b.i, b.j, b.section, b.mat || "", r4(b.L), b.rel || "", b.lib])],
       appuis: [["Nœud", "Liaison", ...DDL, "Commentaire"], ...t.AP.map((a) => [a.n, a.type, ...a.c.map((v) => (v === 1 ? "bloqué" : v > 1 ? r4(v) : "libre")), a.lib])],
-      cas: [["Cas", "Nom", "Nature", "Identifiant FIP"], ...(d.cas || []).map((c, i) => [i + 1, c.nom, nat(c), c.id])],
+      cas: [["Cas", "Nom", "Nature", "Identifiant METAL CAO 3D"], ...(d.cas || []).map((c, i) => [i + 1, c.nom, nat(c), c.id])],
       charges,
       combis: [["Combinaison", "Type", ...ids.map((id, i) => `Cas ${i + 1} (${id})`), "Remarque"], ...(d.combis || []).map((c) => [c.nom, c.type || "", ...ids.map((id) => (c.f && c.f[id] ? r4(c.f[id]) : "")), c.note || ""])],
       hors: [...new Set(hors)],
@@ -129,7 +129,7 @@ const TOPO = (() => {
       ["Repère", "Global, Z vertical ascendant ; X1 / X2 : abscisses en m depuis le nœud 1 de la barre."],
       ["Procédure (à valider dans votre version de Robot)", "1. Créer les matériaux et sections avec les noms de la feuille Barres (Robot exige des noms identiques à sa base). 2. Tableau Nœuds : coller X, Y, Z. 3. Tableau Barres : coller nœud 1, nœud 2, section, matériau ; appliquer les relâchements indiqués. 4. Appuis : créer les types de liaison de la feuille Appuis et les affecter aux nœuds. 5. Cas de charge : créer les cas dans l'ordre de la feuille Cas, puis coller les charges (tableau des charges). 6. Combinaisons : créer les combinaisons manuelles avec les coefficients de la feuille Combinaisons."],
       ...(d.notes || []).map((n) => ["Remarque", n]), ...(L.hors.length ? [["Attention", "Charges non localisées sur une barre pour les cas : " + L.hors.join(", ")]] : []),
-      ["Statut", "Prédimensionnement (APS/APD) – non valable pour exécution. Export généré par FIP Études " + (typeof CALC_VERSION !== "undefined" ? CALC_VERSION : "") + " le " + new Date().toLocaleString("fr-FR") + "."]], [44, 140]);
+      ["Statut", "Prédimensionnement (APS/APD) – non valable pour exécution. Export généré par METAL CAO 3D Études " + (typeof CALC_VERSION !== "undefined" ? CALC_VERSION : "") + " le " + new Date().toLocaleString("fr-FR") + "."]], [44, 140]);
     add("Nœuds", L.noeuds, [8, 12, 12, 12, 36]); add("Barres", L.barres, [8, 9, 9, 30, 10, 13, 36, 30]); add("Appuis", L.appuis, [8, 32, 10, 10, 10, 10, 10, 10, 34]);
     add("Cas", L.cas, [6, 60, 16, 14]); add("Charges", L.charges, [6, 44, 34, 7, 9, 9, 14, 14, 14, 11, 11, 11, 9]); add("Combinaisons", L.combis, [50, 12, ...L.combis[0].slice(2).map(() => 12)]);
     XLSX.writeFile(wb, (d.fichier || "export") + "_Robot.xlsx", { compression: true }); return L;
@@ -160,7 +160,7 @@ const TOPO = (() => {
     const noeudA = (b, x) => { const P = pieces.find((p) => p.b === b && Math.abs(p.x1 - x) < 2e-4); if (P) return P.i; const Q = pieces.find((p) => p.b === b && Math.abs(p.x2 - x) < 2e-4); return Q ? Q.j : null; };
     const L = [], pad = (v, w) => String(v).padStart(w), date = new Date(), dt = `${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")}/${String(date.getFullYear()).slice(2)}`;
     const nsec = [];
-    L.push(";+---------------------------+-------------------------+---------------------+", `;! Fichier: ${ASCII(d.fichier || "FIP").slice(0, 16).padEnd(16)}! Date: ${dt}    ! FIP Etudes ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""}      !`, ";+---------------------------+-------------------------+---------------------+");
+    L.push(";+---------------------------+-------------------------+---------------------+", `;! Fichier: ${ASCII(d.fichier || "METAL CAO 3D").slice(0, 16).padEnd(16)}! Date: ${dt}    ! METAL CAO 3D ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""}    !`, ";+---------------------------+-------------------------+---------------------+");
     L.push(`; ${ASCII(d.titre || "")}`, `; ${ASCII(d.repere || "")}`, "; Predimensionnement (APS/APD) - non valable pour execution. Fichier a verifier a l'ouverture dans Robot.",
       "; Poids propre des profiles inclus dans le cas G (charges reparties) : ne pas ajouter le poids propre automatique de Robot.",
       "; Combinaisons manuelles en fin de fichier (COMbinaison) ; combinaisons sismiques en nature ELU (comme Robot), libelle prefixe SIS.", ...(d.notes || []).map((n) => "; " + ASCII(n)), "ROBOT97", "", "PORtique SPAtial", "", "NUMérotation DIScontinue", "", `NOEuds ${nodes.length}  ELEments ${pieces.length}`, "", "UNItés", "Longueur=m\tForce=daN", "");
@@ -174,7 +174,7 @@ const TOPO = (() => {
     const liste = (ids, suf) => { const out = []; for (let k = 0; k < ids.length; k += 25) out.push(" " + ids.slice(k, k + 25).join(" ") + " " + suf); return out; };
     Object.entries(parMat).forEach(([mat, S]) => { L.push(`"${mat}"`); Object.entries(S).forEach(([sec, ids]) => L.push(...liste(ids, sec.startsWith(" ") ? sec.trim() : sec))); });
     if (jar.size) L.push("; Jarrets exportes avec la section constante de la traverse - a definir en section variable (jarret) dans Robot : " + [...jar].join(", "));
-    if (nsec.length) L.push("; Sections a verifier dans la base Robot (noms FIP) : " + [...new Set(nsec)].map(ASCII).join(", "));
+    if (nsec.length) L.push("; Sections a verifier dans la base Robot (noms METAL CAO 3D) : " + [...new Set(nsec)].map(ASCII).join(", "));
     // appuis : ddl LIBRES listés (relevé sur le fichier de référence : rotules « RX RY RZ ») ; ressorts → bloqués (signalés)
     const DL = ["UX", "UY", "UZ", "RX", "RY", "RZ"], grp = {}, ress = [];
     const appui = (id, c) => { const lib = DL.filter((_, k) => c[k] === 0).join(" "); (grp[lib] = grp[lib] || []).push(id); if (c.some((v) => v > 1)) ress.push(`N${id} : ` + DL.map((d0, k) => (c[k] > 1 ? `${d0} k = ${Math.round(c[k])} kN.m/rad` : "")).filter(Boolean).join(", ")); };
