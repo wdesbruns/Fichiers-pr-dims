@@ -1,6 +1,6 @@
 /* =====================================================================
    DESSIN INDUSTRIEL — planches de plans (vues orthogonales, faces cachées, cotation ISO)
-   FIP Études — moteur générique (S1, cahier de supportage, futur export DXF)
+   METAL CAO 3D Études — moteur générique (S1, cahier de supportage, futur export DXF)
    Unités : modèle en m ; planche en mm (viewBox = format papier).
    Conventions : projection européenne (ISO 5456-2, méthode E) ; traits ISO 128 (fort 0,5 / fin 0,25 / axe mixte fin) ;
    cotation ISO 129 (flèches pleines, cote au-dessus de la ligne, lisible de bas et de droite) ; écritures ISO 3098 (h = 3,5 / 2,5 mm).
@@ -13,7 +13,7 @@ const DESSIN = (() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const F = "Arial,Helvetica,sans-serif", TF = 0.5, TFin = 0.25, SEG = 0.04;
   const FORMATS = { A2: [594, 420], A3: [420, 297], A4: [297, 210] };
-  /* gabarits FIP (commun/data/gabarit-a2.js, gabarit-a3.js) : A2 et A3 ; A4 = cartouche simplifié */
+  /* gabarits METAL CAO 3D (commun/data/gabarit-a2.js, gabarit-a3.js) : A2 et A3 ; A4 = cartouche simplifié */
   const gabFor = (fmt) => (fmt === "A2" ? (typeof GABARIT_A2 !== "undefined" ? GABARIT_A2 : null) : fmt === "A4" ? null : typeof GABARIT_A3 !== "undefined" ? GABARIT_A3 : null);
   const ECHELLES = [1, 2, 5, 10, 20, 50, 100];                                  // échelles recommandées NF EN ISO 5455
   /* Vues : u → droite, v → haut, w → vers l'observateur */
@@ -97,6 +97,9 @@ const DESSIN = (() => {
   const CAL = { fort: "CONTOUR", fin: "FIN", axe: "AXES", tirets: "CACHE", cache: "CACHE", fantome: "PIECES_VOISINES" };   // calques DXF
   const STY = { fort: `stroke="#000" stroke-width="${TF}"`, fin: `stroke="#000" stroke-width="${TFin}"`, axe: `stroke="#000" stroke-width="${TFin}" stroke-dasharray="8 1.5 1 1.5"`,
     tirets: `stroke="#000" stroke-width="${TFin}" stroke-dasharray="3 1.5"`, fantome: `stroke="#000" stroke-width="${TFin}" stroke-dasharray="10 1.5 1 1.5 1 1.5"`, cache: `stroke="#000" stroke-width="${TFin}" stroke-dasharray="3 1.5"` };
+  /* coupure d'un texte en lignes de n caractères au plus, aux espaces, sans couper une formule « min(…) » / « max(…) » (3.18) */
+  const couperTexte = (t, n) => { const P = String(t).replace(/\b(min|max)\([^)]*\)/g, (m) => m.replace(/ /g, "\u0001")).split(" "), R = []; let l = "";
+    P.forEach((m) => { if (l && (l + " " + m).length > n) { R.push(l); l = m; } else l = l ? l + " " + m : m; }); if (l) R.push(l); return (R.length ? R : [""]).map((x) => x.replace(/\u0001/g, " ")); };
   const txt = (x, y, s, o = {}) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="${F}" font-size="${o.h || 3.5}" ${o.b ? 'font-weight="700"' : ""} text-anchor="${o.a || "start"}" ${o.rot ? `transform="rotate(${o.rot} ${x.toFixed(2)} ${y.toFixed(2)})"` : ""} fill="#000">${esc(s)}</text>`;
   const fleche = (x, y, dx, dy) => { const L = 3, l = 0.75, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n; return `<path d="M${x},${y} L${x - ux * L - uy * l},${y - uy * L + ux * l} L${x - ux * L + uy * l},${y - uy * L - ux * l}Z" fill="#000"/>`; };
   /* cote linéaire ISO : points a, b (planche), direction 'h' ou 'v', ligne de cote à la coordonnée c (y pour 'h', x pour 'v') */
@@ -148,10 +151,10 @@ const DESSIN = (() => {
   /* spec : { format:'A3'|'A4', vues:[{id, col, lig}], solides:[...], aides:[{type:'axe'|'tirets'|'fin', pts:[[x,y,z]...], vues?}], cercles:[{c, r, n, style, vues?}],
              sols:[{a, b, mat:[x,y,z] (côté matière), vues?}], murs:[{rect:[[...]...] (4 pts), vues?}], cotes:[{vue, a, b, dir, cote:'haut'|'bas'|'gauche'|'droite', niv, txt}],
              reperes:[{vue, p, n}], etiquettes:[{vue, p, txt, dx, dy}], nomenclature:[[rep, qte, des, mat, long, masse]], tableau:{titre, cols, rows}, cartouche:{...}, notes:[...] } */
-  /* ---------- gabarit FIP A3 (commun/data/gabarit-a3.js) : cadre, cartouche et tableau des révisions à attributs ----------
+  /* ---------- gabarit METAL CAO 3D A3 (commun/data/gabarit-a3.js) : cadre, cartouche et tableau des révisions à attributs ----------
      K (cartouche) : client1, client2, titre (ou titres[3]), projet, doc, lot, chrono, page, rev, bonPour, revisions:[{rev, desc, par, verif, appr, date}] */
   const avecGabarit = (spec) => !!gabFor(spec.format || "A3") && !(spec.cartouche && spec.cartouche.provisoire === true);
-  /* cartouche FIP « Titre 1 / 2 / 3 » : champs PROJECT_TITLE, DOC_TITLE_1-3, CTR_DOC_REF (n° du document), SHEET (folio), SCALE, FORMAT, TYPE (code document), DISC (lot) et 6 lignes de révisions
+  /* cartouche METAL CAO 3D « Titre 1 / 2 / 3 » : champs PROJECT_TITLE, DOC_TITLE_1-3, CTR_DOC_REF (n° du document), SHEET (folio), SCALE, FORMAT, TYPE (code document), DISC (lot) et 6 lignes de révisions
      K : projectTitle (sinon client1 – client2), titres[3] (sinon titre coupé), ctrDoc (sinon projet-doc-lot-chrono-page-rev), folio, projet, doc, lot, chrono, page, rev, revisions:[{rev, desc, par, verif, date}] */
   function valeursGabarit(K, ech, fmt) {
     const coupe = (t, n) => { const L = []; let l = ""; String(t || "").split(" ").forEach((m) => { if ((l + " " + m).trim().length > n) { if (l.trim()) L.push(l.trim()); l = m; } else l += " " + m; }); if (l.trim()) L.push(l.trim()); return L; };
@@ -160,11 +163,11 @@ const DESSIN = (() => {
     const V = { PROJECT_TITLE: K.projectTitle ?? [K.client1 ?? K.client ?? "", K.client2 ?? ""].filter(Boolean).join(" - "), DOC_TITLE_1: tit[0] || "", DOC_TITLE_2: tit[1] || "", DOC_TITLE_3: tit.slice(2).join(" "),
       CTR_DOC_REF: doc, SHEET: K.folio || p2(K.page || 1) + "/01", SCALE: ech ? "1:" + ech : "SANS", FORMAT: fmt || "A3", TYPE: K.doc || "PLN", DISC: K.lot || "" };
     const R = (K.revisions || []).slice(-6);
-    for (let i = 0; i < 6; i++) { const r = R[i] || {}; Object.assign(V, { ["REV_" + i]: R[i] ? String(r.rev ?? i) : i ? "" : "0", ["DATE_" + i]: r.date || "", ["REV_MEMO_" + i]: R[i] ? r.desc || "" : i ? "" : "Création du document", ["ISSUE_" + i]: r.par || "", ["CHECK_" + i]: r.verif || "" }); }
+    for (let i = 0; i < 6; i++) { const r = R[i] || {}; Object.assign(V, { ["REV_" + i]: R[i] ? String(r.rev ?? i) : i ? "" : "0", ["DATE_" + i]: r.date || "", ["REV_MEMO_" + i]: R[i] ? r.desc || "" : i ? "" : "Création du document", ["ISSUE_" + i]: r.par || "", ["CHECK_" + i]: r.verif || "", ["APPR_" + i]: r.appr || "" }); }
     return V;
   }
   /* hauteur de texte réduite pour tenir dans la case (largeur limite en mm, ≈ 0,6 h par caractère) */
-  const LIM = { PROJECT_TITLE: 70, DOC_TITLE_1: 160, DOC_TITLE_2: 160, DOC_TITLE_3: 160, REV_MEMO: 76, CTR_DOC_REF: 56, DISC: 24, SHEET: 20 };
+  const LIM = { PROJECT_TITLE: 70, DOC_TITLE_1: 160, DOC_TITLE_2: 160, DOC_TITLE_3: 160, REV_MEMO: 78, CTR_DOC_REF: 70, TYPE: 15, DISC: 15, SHEET: 20, DATE: 23, ISSUE: 16, CHECK: 16, APPR: 16 };
   const hAj = (tag, h, t) => { const L = LIM[tag.replace(/_\d$/, "")], n = String(t ?? "").length; return L && n ? Math.min(h, +(L / (n * 0.8)).toFixed(2)) : h; };
   function gabaritSVG(V, PH, fmt, logo) {
     const G = gabFor(fmt), anc = ["start", "middle", "end"], fs = (h) => +(h / 0.72).toFixed(2);
@@ -181,8 +184,8 @@ const DESSIN = (() => {
       B.a.forEach((a) => { const v = V[a[0]] ?? ""; s += T(a[2], a[3], hAj(a[0], a[4], v), a[5], a[6], v, a[0]); });
       if (B.logo) B.logo.forEach((g) => { s += `<path d="${g.loops.map((L) => "M" + L.map((p) => X(p[0]) + "," + Y(p[1])).join("L") + "Z").join("")}" fill="#${g.rgb}" fill-rule="evenodd"/>`; });
     }
-    // logo du client dans la case « LOGO CLIENT » du cartouche (bloc C : x −180…−135, y 74…98 mm)
-    if (logo && G.C) { const [ox, oy] = G.C.o; s += `<image data-logo="1" href="${esc(logo)}" x="${(ox - 178).toFixed(2)}" y="${(PH - oy - 96).toFixed(2)}" width="41" height="20" preserveAspectRatio="xMidYMid meet"/>`; }
+    // logo du client dans la case « CLIENT » du cartouche (C.cli : x, y, largeur, hauteur en mm)
+    if (logo && G.C) { const [ox, oy] = G.C.o, [lx, ly, lw, lh] = G.C.cli; s += `<image data-logo="1" href="${esc(logo)}" x="${(ox + lx).toFixed(2)}" y="${(PH - oy - ly - lh).toFixed(2)}" width="${lw}" height="${lh}" preserveAspectRatio="xMidYMid meet"/>`; }
     return s + "</g>";
   }
 
@@ -190,7 +193,7 @@ const DESSIN = (() => {
     const GAB = avecGabarit(spec), [PW, PH] = FORMATS[spec.format] || FORMATS.A3, mL = GAB ? 10 : 20, mA = 10, zx0 = mL, zx1 = PW - mA, zy0 = mA, zy1 = PH - mA;
     // bloc cartouche + nomenclature + tableau (coin inférieur droit)
     const A4 = spec.format === "A4", TH = A4 ? { hl: 4.8, f: 2.4, ft: 3, nt: 2.2, bd: 11, b1: 4, b2: 2.1 } : { hl: 6, f: 2.8, ft: 3.5, nt: 2.5, bd: 13, b1: 5, b2: 2.5 };   // tailles selon le format
-    const nom = spec.nomenclature || [], tabs = (spec.tableaux || []).concat(spec.tableau ? [spec.tableau] : []).filter((t) => t && t.rows && t.rows.length), lgN = A4 ? 5 : 6, wB = Math.min(GAB ? 170 : 180, zx1 - zx0), hCart = GAB ? 144 : 36, hNom = nom.length ? (nom.length + 1) * lgN : 0;
+    const nom = spec.nomenclature || [], tabs = (spec.tableaux || []).concat(spec.tableau ? [spec.tableau] : []).filter((t) => t && t.rows && t.rows.length), lgN = A4 ? 5 : 6, wB = Math.min(GAB ? 170 : 180, zx1 - zx0), hCart = GAB ? gabFor(spec.format || "A3").C.h : 36, hNom = nom.length ? (nom.length + 1) * lgN : 0;
     const coupeTxt = (t, n) => { const L = []; let l = ""; String(t).split(" ").forEach((m) => { if ((l + " " + m).trim().length > n) { L.push(l.trim()); l = m; } else l += " " + m; }); if (l.trim()) L.push(l.trim()); return L; };
     const ncTab = Math.floor(wB / (A4 ? 1.22 : 1.38));
     tabs.forEach((t) => { t._note = t.note ? coupeTxt(t.note, ncTab) : []; });
@@ -198,7 +201,7 @@ const DESSIN = (() => {
     const bloc = { x0: zx1 - wB, y0: zy1 - hB, x1: zx1, y1: zy1 };
     const coupeR = (R, B) => B && R[0] < B.x1 && R[2] > B.x0 && R[1] < B.y1 && R[3] > B.y0;
     const lignesNotes = [], ncN = Math.max(30, Math.floor((bloc.x0 - zx0 - 6) / 1.35));      // notes coupées à la largeur disponible
-    (spec.notes || []).forEach((n) => { let l = ""; String(n).split(" ").forEach((m) => { if ((l + " " + m).trim().length > ncN) { lignesNotes.push(l.trim()); l = m; } else l += " " + m; }); if (l.trim()) lignesNotes.push(l.trim()); });
+    (spec.notes || []).forEach((n) => { couperTexte(n, ncN).forEach((l) => lignesNotes.push(l)); });
     const hNotes = lignesNotes.length ? lignesNotes.length * 3.4 + 4 : 0;
     /* deux dispositions du bloc : « pile » (bandeau + tableaux au-dessus de la nomenclature) ou « côte » (bandeau + tableaux à gauche de la nomenclature, si la largeur le permet) */
     const hPile = hTab + (tabs.length ? 1 : 0) + hTp, blocA = { x0: zx1 - wB, y0: zy1 - hCart - hNom, x1: zx1, y1: zy1 };
@@ -346,7 +349,7 @@ const DESSIN = (() => {
       const yh = yN + lgN * rows.length; s += ligne(bloc.x0, yh, bloc.x1, yh, TF); C.forEach((c, i) => { s += txt(xs[i] + c[0] * kx / 2, yh + lgN * 0.68, c[1], { a: "middle", h: A4 ? 2.2 : 2.5, b: 1 }); });
     }
     const K = spec.cartouche || {}, yc = bloc.y1 - hCart, xc = bloc.x0;
-    if (GAB) {   // gabarit FIP A3 : cadre, cartouche et révisions (blocs à attributs dans le DXF)
+    if (GAB) {   // gabarit METAL CAO 3D A3 : cadre, cartouche et révisions (blocs à attributs dans le DXF)
       s += `</g>` + gabaritSVG(valeursGabarit(K, ech, spec.format || "A3"), PH, spec.format || "A3", K.logo) + `<g data-c="TEXTE" data-ep="1">` + lignesNotes.map((l, i) => txt(zx0 + 3, zy1 - 3 - (lignesNotes.length - 1 - i) * 3.4, l, { h: 2.5 })).join("") + "</g>";
       return { svg: s + "</svg>", echelle: ech, format: spec.format || "A3" };
     }
@@ -355,8 +358,8 @@ const DESSIN = (() => {
     const cel = (x, y, wd, hd, lab, val, o = {}) => ligne(x, y, x + wd, y) + ligne(x, y, x, y + hd) + txt(x + 1.2, y + 2.6, lab, { h: 1.8 }) + txt(x + (o.c ? wd / 2 : 1.5), y + hd - 1.6, val, { h: o.h || 2.8, b: o.b, a: o.c ? "middle" : "start" });
     const w1 = 45, w2 = wB - w1;
     if (K.logo) s += `<image href="${esc(K.logo)}" x="${xc + 2}" y="${yc + 2}" width="${w1 - 4}" height="12" preserveAspectRatio="xMidYMid meet"/>`;
-    else s += txt(xc + w1 / 2, yc + 10, "FIP", { a: "middle", h: 7, b: 1 });
-    s += txt(xc + w1 / 2, yc + 17.5, "France Ingénierie Process", { a: "middle", h: 2 });
+    else s += txt(xc + w1 / 2, yc + 10, "METAL CAO 3D", { a: "middle", h: 4.5, b: 1 });
+    if (K.logo) s += txt(xc + w1 / 2, yc + 17.5, "METAL CAO 3D", { a: "middle", h: 2 });
     s += cel(xc + w1, yc, w2 / 2, 9, "Affaire", K.affaire || "—") + cel(xc + w1 + w2 / 2, yc, w2 / 2, 9, "Client / site", K.client || "—");
     s += cel(xc + w1, yc + 9, w2, 10, "Désignation", K.titre || "—", { h: 3.5, b: 1 });
     const w3 = w2 / 4; [["Échelle", "1:" + ech], ["Format", (spec.format || "A3") + " paysage"], ["Date", K.date || new Date().toLocaleDateString("fr-FR")], ["Indice / phase", [K.indice, spec.statut ? spec.statut.phase || "APS/APD" : ""].filter(Boolean).join(" – ") || "—"]].forEach(([l, v], i) => { s += cel(xc + w1 + w3 * i, yc + 19, w3, 8.5, l, v); });
@@ -367,10 +370,10 @@ const DESSIN = (() => {
     s += `<line x1="${sx - 1}" y1="${sy}" x2="${sx + 17.5}" y2="${sy}" ${STY.axe}/>`;
     s += `</g><g data-c="TEXTE" data-ep="1">`;
     s += lignesNotes.map((l, i) => txt(zx0 + 3, zy1 - 3 - (lignesNotes.length - 1 - i) * 3.4, l, { h: 2.5 })).join("");   // notes à gauche du cartouche
-    s += txt(zx1 - 1, zy0 - 2, K.provisoire === false ? "" : "Cartouche simplifié A4 – le gabarit FIP est en A3", { a: "end", h: 2 }) + "</g>";
+    s += txt(zx1 - 1, zy0 - 2, K.provisoire === false ? "" : "Cartouche simplifié A4 – le gabarit METAL CAO 3D est en A3", { a: "end", h: 2 }) + "</g>";
     return { svg: s + "</svg>", echelle: ech, format: spec.format || "A3" };
   }
-  /* ---------- page de garde / sommaire du cahier (gabarit FIP) ----------
+  /* ---------- page de garde / sommaire du cahier (gabarit METAL CAO 3D) ----------
      spec : { format, cartouche:K, cols:[…], lignes:[[…]…], largeurs:[…], docsRef:[…], notes:[…] } — tableau à gauche (colonnes de lignes de hauteur constante), documents de référence et notes générales à droite */
   function sommaire(spec) {
     const [PW, PH] = FORMATS[spec.format] || FORMATS.A3, G = gabFor(spec.format || "A3"), zx0 = 10, zy0 = 10, zy1 = PH - 10, K = spec.cartouche || {};
@@ -387,18 +390,20 @@ const DESSIN = (() => {
       B.forEach((r, j) => { const yy = y0 + hl * (j + 1); s += ligne(x0, yy, x0 + wT, yy); r.forEach((c, i) => { s += txt(x0 + xs[i] + lw[i] / sw * wT / 2, yy + hl * 0.68, c, { a: "middle", h: 2.8 * kA }); }); }); });
     s += "</g>";
     // documents de référence et notes générales (au-dessus du cartouche, partie droite)
-    const T = [], tit = (t) => T.push({ t, b: 1 }), puce = (t) => T.push({ t: "•  " + t });
-    if ((spec.docsRef || []).length) { tit("DOCUMENTS PROJET DE REFERENCE :"); spec.docsRef.forEach((d) => T.push({ t: d })); T.push({ t: "" }); }
+    /* 3.18 : textes coupés à la largeur disponible jusqu'au bord du cadre (largeur moyenne d'un caractère ≈ 0,54·h), retrait sous la puce */
+    const x1 = Math.max(zx0 + 8 + blocs.length * (wT + 4), PW * 0.55), ncT = Math.max(30, Math.floor((PW - 10 - 6 - x1) / (0.54 * 3.5)));
+    const T = [], tit = (t) => T.push({ t, b: 1 }), puce = (t) => couperTexte(t, ncT - 3).forEach((l, i) => T.push(i ? { t: l, dx: 3.2 } : { t: "•  " + l }));      // lignes de suite alignées sous le texte de la puce
+    if ((spec.docsRef || []).length) { tit("DOCUMENTS PROJET DE REFERENCE :"); spec.docsRef.forEach((d) => couperTexte(d, ncT).forEach((l) => T.push({ t: l }))); T.push({ t: "" }); }
     if ((spec.notes || []).length) { tit("NOTES GENERALES :"); spec.notes.forEach(puce); }
-    const x1 = Math.max(zx0 + 8 + blocs.length * (wT + 4), PW * 0.55), y1 = zy1 - 144 - 14 - T.length * 5.2;
-    s += `<g data-c="TEXTE">` + T.map((l, i) => txt(x1, y1 + i * 5.2, l.t, { h: 3.5, b: l.b }) + (l.b ? ligne(x1, y1 + i * 5.2 + 1, x1 + l.t.length * 2.6, y1 + i * 5.2 + 1) : "")).join("") + "</g>";
+    const y1 = Math.max(zy0 + 8, zy1 - (G ? G.C.h : 144) - 14 - T.length * 5.2);
+    s += `<g data-c="TEXTE">` + T.map((l, i) => txt(x1 + (l.dx || 0), y1 + i * 5.2, l.t, { h: 3.5, b: l.b }) + (l.b ? ligne(x1, y1 + i * 5.2 + 1, x1 + l.t.length * 2.6, y1 + i * 5.2 + 1) : "")).join("") + "</g>";
     const V = valeursGabarit(K, null, spec.format || "A3");
     s += gabaritSVG(V, PH, spec.format || "A3", K.logo);
     return { svg: s + "</svg>", echelle: 1, format: spec.format || "A3" };
   }
   /* =====================================================================
      EXPORT DXF 2000 (AC1015, ASCII, mm) depuis une ou plusieurs planches vectorielles (spec.vecteur = true)
-     Une présentation (layout A3/A4) par folio : cadre, cartouche FIP (blocs à attributs), tableaux, nomenclature et notes
+     Une présentation (layout A3/A4) par folio : cadre, cartouche METAL CAO 3D (blocs à attributs), tableaux, nomenclature et notes
      dans l'espace papier ; vues (géométrie, cotes, repères) dans l'espace objet en vraie grandeur (mm), vues par une
      fenêtre à l'échelle du folio (1:éch). Folios côte à côte dans l'espace objet.
      pages : [{ svg, nom }] — nom = nom de la présentation (ex. « F01 ST-01 »).
@@ -440,7 +445,7 @@ const DESSIN = (() => {
         for (const n of el.children) {
           const tag = n.tagName.toLowerCase(), c = calque(n, L);
           if (["defs", "pattern", "image", "title"].includes(tag)) continue;
-          if (tag === "g" && n.getAttribute("data-gabarit")) { const V = {}; n.querySelectorAll("[data-att]").forEach((t) => { V[t.getAttribute("data-att")] = t.textContent; }); fo.ins.push(V); fo.gf = n.getAttribute("data-gabarit"); continue; }   // gabarit FIP : blocs + attributs (papier)
+          if (tag === "g" && n.getAttribute("data-gabarit")) { const V = {}; n.querySelectorAll("[data-att]").forEach((t) => { V[t.getAttribute("data-att")] = t.textContent; }); fo.ins.push(V); fo.gf = n.getAttribute("data-gabarit"); continue; }   // gabarit METAL CAO 3D : blocs + attributs (papier)
           const spN = sp === "P" || n.getAttribute("data-ep") || ["CARTOUCHE", "CADRE"].includes(n.getAttribute("data-c")) ? "P" : "M";
           if (tag === "g") { marche(n, n.getAttribute("data-c") || L, spN); continue; }
           const at = (q) => +n.getAttribute(q) || 0, fill = n.getAttribute("fill") || "", stroke = n.getAttribute("stroke");
@@ -484,7 +489,7 @@ const DESSIN = (() => {
     const brM = H(), layM = H(), blkM = [H(), H()];
     FOL.forEach((fo, i) => { fo.br = H(); fo.lay = H(); fo.blk = [H(), H()]; fo.nomBloc = i === 0 ? "*Paper_Space" : "*Paper_Space" + (i - 1); });
     const gf = (FOL.find((fo) => fo.ins.length) || {}).gf, GBX = gf ? gabFor(gf) : null, GB = !!GBX;
-    const NOMS = { F: "FIP - FORMAT " + (gf || "A3"), C: "CARTOUCHE", R: "Révision", LOGO: "LOGOS FIP" }, BLK = {}, KS = GBX ? ["F", "C", "R"].filter((k2) => GBX[k2]) : [];   // noms du gabarit AutoCAD FIP (DXF 2000 : noms longs admis)
+    const NOMS = { F: "METAL CAO 3D - FORMAT " + (gf || "A3"), C: "CARTOUCHE", R: "Révision", LOGO: "LOGOS METAL CAO 3D" }, BLK = {}, KS = GBX ? ["F", "C", "R"].filter((k2) => GBX[k2]) : [];   // noms du gabarit AutoCAD METAL CAO 3D (DXF 2000 : noms longs admis)
     if (GB) ["LOGO", ...KS].forEach((k2) => { BLK[k2] = { br: H(), blk: [H(), H()] }; });
     const out = [], w = (s) => out.push(s);
     const ent0 = (t, h, own, L, papier, x = "") => `0\n${t}\n5\n${h}\n330\n${own}\n100\nAcDbEntity\n${papier ? "67\n1\n" : ""}8\n${L}${x}`;
@@ -512,8 +517,8 @@ const DESSIN = (() => {
       L.push({ t: "VIEWPORT", d: { c: [cx, cy], w: x1 - x0, h: hz, st: 2, id: 2, vc: [fo.oxm + cx * fo.k, cy * fo.k], vh: hz * fo.k, fl: 49248 } });   // 49248 = 32768 + 16384 (zoom verrouillé) + 96 (icône SCU)
       if (GB) fo.ins.forEach((V) => KS.forEach((k2) => { const B = GBX[k2], X = B.o[0], Y = B.o[1];
         L.push({ t: "INSERT", L: "CARTOUCHE", d: { nom: NOMS[k2], p: [X, Y], att: B.a.map((a) => ({ tag: a[0], p: [X + a[2], Y + a[3]], h: hAj(a[0], a[4], V[a[0]] ?? ""), ha: a[5], va: a[6], t: V[a[0]] ?? "" })) } }); }));
-      if (GB && IMG && fo.ins.length && GBX.C) { const [ox, oy] = GBX.C.o, sc = Math.min(41 / IMG.w, 20 / IMG.h), W = IMG.w * sc, Hh = IMG.h * sc;
-        const d = { h: H(), hr: H(), p: [ox - 178 + (41 - W) / 2, oy + 76 + (20 - Hh) / 2], s: sc, w: IMG.w, hp: IMG.h }; IMGS.push(d); L.push({ t: "IMAGE", L: "CARTOUCHE", d }); }
+      if (GB && IMG && fo.ins.length && GBX.C) { const [ox, oy] = GBX.C.o, [lx, ly, lw, lh] = GBX.C.cli, sc = Math.min(lw / IMG.w, lh / IMG.h), W = IMG.w * sc, Hh = IMG.h * sc;
+        const d = { h: H(), hr: H(), p: [ox + lx + (lw - W) / 2, oy + ly + (lh - Hh) / 2], s: sc, w: IMG.w, hp: IMG.h }; IMGS.push(d); L.push({ t: "IMAGE", L: "CARTOUCHE", d }); }
       ENT.filter((e) => e.sp === "P" && e.f === i).forEach((e) => L.push(e));
       return L; });
     const modele = ENT.filter((e) => e.sp === "M");

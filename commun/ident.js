@@ -4,8 +4,8 @@
    enregistrée par module (localStorage « fip.ident.<cle> ») ; bouton de reprise depuis l'affaire du cahier
    ou de la note d'hypothèses (même navigateur). IDENT.lire() : objet affaire au format du cahier
    (num, intitule, client, site, doc, indice, date, phase, realise, controle, approuve, repere, lot, bonPour, motif,
-   logo, revs), utilisé par l'export Word (trame FIP : page de garde, révisions, en-tête, pied de page),
-   le cartouche des plans (gabarit FIP A3) et l'en-tête d'impression.
+   logo, revs), utilisé par l'export Word (trame METAL CAO 3D : page de garde, révisions, en-tête, pied de page),
+   le cartouche des plans (gabarit METAL CAO 3D A3) et l'en-tête d'impression.
    IDENT.revisions(a) : tableau des révisions [{rev, desc, par, verif, appr, date}] (archives + indice en cours).
    IDENT.editeurRevs(el, get, set) et IDENT.logoChamp(...) : réutilisés par le cahier de supportage.
    ===================================================================== */
@@ -18,7 +18,9 @@ const IDENT = (() => {
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const lireCle = () => { try { return JSON.parse(localStorage.getItem("fip.ident." + cle)) || null; } catch (e) { return null; } };
   const ecrire = (o) => { try { localStorage.setItem("fip.ident." + cle, JSON.stringify(o)); } catch (e) { alert("Enregistrement impossible (logo trop lourd ?)."); } };
-  const affaireCahier = () => { try { const o = JSON.parse(localStorage.getItem("fip.cahier")); return o && o.affaire ? o.affaire : null; } catch (e) { return null; } };
+  const glob = (a) => typeof SUIVI !== "undefined" ? SUIVI.appliquer(a) : a;      // identification globale du projet (accueil, commun/suivi.js)
+  const affaireCahier = () => { let a = null; try { const o = JSON.parse(localStorage.getItem("fip.cahier")); a = o && o.affaire ? o.affaire : null; } catch (e) { }
+    if (typeof SUIVI !== "undefined") { const g = SUIVI.ident(); if (a || Object.keys(g).length) return SUIVI.appliquer(a || {}, g); } return a; };
   const dateFr = (d) => { if (!d) return ""; const t = new Date(d); return isNaN(t) ? String(d) : t.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit" }); };
   /* indice suivant : 0 → 1, A → B, B2 → B3 */
   const suivant = (i) => { const s = String(i ?? "").trim(); if (!s) return "0"; const m = /^(.*?)(\d+)$/.exec(s); if (m) return m[1] + (+m[2] + 1); if (/^[A-Y]$/i.test(s)) return String.fromCharCode(s.charCodeAt(0) + 1); return s + "1"; };
@@ -52,20 +54,24 @@ const IDENT = (() => {
     zone.addEventListener("click", (e) => { if (e.target.closest("[data-ls]")) { set(""); rendre(); } });
     rendre(); return rendre;
   }
-  function lire() { if (!el) return lireCle() || {}; const o = { ...extra }; CHAMPS.forEach(([k]) => { const i = el.querySelector(`[data-id="${k}"]`); if (i) o[k] = i.value; }); return o; }
+  function lire() { if (!el) return glob(lireCle() || {}); const o = { ...extra }; CHAMPS.forEach(([k]) => { const i = el.querySelector(`[data-id="${k}"]`); if (i) o[k] = i.value; }); return o; }
   function remplir(o) { CHAMPS.forEach(([k]) => { const i = el.querySelector(`[data-id="${k}"]`); if (i && o[k] != null && o[k] !== "") i.value = o[k]; }); if (o.revs) extra.revs = o.revs; if (o.logo != null && o.logo !== "") extra.logo = o.logo; }
   function init(c) {
     cle = c.cle; el = document.getElementById(c.cible); if (!el) return;
     const opt = (L) => L.map((v) => `<option>${v}</option>`).join("");
-    el.innerHTML = `<h2>Identification</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px">${CHAMPS.map(([k, l, t]) => `<div><label>${l}</label>${t === "sel" ? `<select data-id="${k}">${opt(PHASES)}</select>` : t === "bp" ? `<select data-id="${k}">${opt(BON_POUR)}</select>` : `<input data-id="${k}" ${t === "date" ? 'type="date"' : ""}>`}</div>`).join("")}</div>
-      <div data-logo style="margin-top:6px"></div><div data-revs></div>
-      <div class="actions noprint" style="margin-top:6px"><button type="button" class="sec" data-rep>↺ Reprendre l'affaire enregistrée (cahier / note d'hypothèses)</button></div><div class="note">Champs repris dans la trame FIP de la note de calcul (page de garde, tableau des révisions, en-tête et pied de page Word) et dans le cartouche des plans. Saisie propre à ce module.</div>`;
-    const o = lireCle(); if (o) remplir(o); else { const a = affaireCahier(); remplir({ phase: "APS", indice: "0", bonPour: "CONSULTATION", date: new Date().toISOString().slice(0, 10), repere: c.repere || "", ...(a || {}) }); }
-    const maj = () => { ecrire(lire()); if (c.change) c.change(); };
+    const PROJ = ["num", "intitule", "client", "site", "phase"], champ = ([k, l, t]) => `<div><label>${l}</label>${t === "sel" ? `<select data-id="${k}">${opt(PHASES)}</select>` : t === "bp" ? `<select data-id="${k}">${opt(BON_POUR)}</select>` : `<input data-id="${k}" ${t === "date" ? 'type="date"' : ""}>`}</div>`;
+    const glob = typeof SUIVI !== "undefined";                                     // projet relié : champs du projet repris de l'accueil (lecture seule ici)
+    el.innerHTML = `<h2>Identification</h2>${glob ? `<div class="msg info" data-projet style="margin:0 0 6px"></div>` : ""}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px">${CHAMPS.filter((c) => !glob || !PROJ.includes(c[0])).map(champ).join("")}</div>
+      ${glob ? `<div hidden>${CHAMPS.filter((c) => PROJ.includes(c[0])).map(champ).join("")}</div>` : ""}<div data-logo style="margin-top:6px" ${glob ? "hidden" : ""}></div><div data-revs></div>
+      <div class="actions noprint" style="margin-top:6px" ${glob ? "hidden" : ""}><button type="button" class="sec" data-rep>↺ Reprendre l'affaire enregistrée (cahier / note d'hypothèses)</button></div><div class="note">Champs repris dans la trame METAL CAO 3D de la note de calcul (page de garde, tableau des révisions, en-tête et pied de page Word) et dans le cartouche des plans. ${glob ? "N° de document, indice, date, repère, lot, motif et auteurs : propres à ce module." : "Saisie propre à ce module."}</div>`;
+    const o = lireCle(); if (o) remplir(glob(o)); else { const a = affaireCahier(); remplir({ phase: "APS", indice: "0", bonPour: "CONSULTATION", date: new Date().toISOString().slice(0, 10), repere: c.repere || "", ...(a || {}) }); }
+    const maj = () => { const a = lire(); ecrire(a); if (typeof SUIVI !== "undefined") SUIVI.majIdent(a); if (c.change) c.change(); };   // champs du projet reportés dans l'identification globale
     const rRevs = editeurRevs(el.querySelector("[data-revs]"), lire, (a, champs) => { extra.revs = a.revs || []; if (champs) remplirForce(a); maj(); });
     const rLogo = logoChamp(el.querySelector("[data-logo]"), () => extra.logo, (l) => { extra.logo = l; maj(); });
     function remplirForce(a) { ["indice", "motif", "date"].forEach((k) => { const i = el.querySelector(`[data-id="${k}"]`); if (i) i.value = a[k] ?? ""; }); }
     el.addEventListener("input", (e) => { if (e.target.closest("[data-id]")) { maj(); if (/^(indice|motif|realise|controle|approuve|date)$/.test(e.target.dataset.id)) rRevs(); } });
+    const resume = () => { const z = el.querySelector("[data-projet]"); if (!z) return; const a = lire(); z.innerHTML = `<b>Projet</b> : ${esc([a.num, a.intitule].filter(Boolean).join(" – ") || "—")}${a.client ? " · " + esc(a.client) : ""}${a.site ? " · " + esc(a.site) : ""}${a.phase ? " · phase " + esc(a.phase) : ""}${a.logo ? " · logo client ✓" : ""} — identification saisie à l'<a href="../accueil.html">accueil</a>.`; };
+    resume();
     el.querySelector("[data-rep]").onclick = () => { const a = affaireCahier(); if (!a) { alert("Aucune affaire enregistrée dans ce navigateur."); return; } remplir(a); maj(); rRevs(); rLogo(); };
   }
   const libelle = (a) => [a.num, a.intitule].filter(Boolean).join(" – ") + (a.repere ? ` · ${a.repere}` : "") + (a.doc ? ` · note ${a.doc}${a.indice ? " ind. " + a.indice : ""}` : "") + (a.phase ? ` · ${a.phase}` : "");

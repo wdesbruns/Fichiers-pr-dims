@@ -48,7 +48,7 @@ function ndcUI() {
     w.document.close(); $("ndcHors").innerHTML = ""; setTimeout(() => w.print(), 500); };
 }
 const ndcTitre = () => (NDC.niveau === "simple" ? "Note de calcul simplifiée" : "Note de calcul") + " – support " + ((NDC.ident && NDC.ident.repere) || $("repere").value || "");
-const NDC_CSS = `.ndc{font-size:12.5px;line-height:1.45;color:#171a1e;max-width:190mm;margin:auto}.ndc h1{font-size:19px;color:#114088;margin:0 0 6px}.ndc h2{font-size:15px;color:#114088;border-left:4px solid #e30009;padding-left:8px;margin:16px 0 6px}
+const NDC_CSS = `.ndc{font-size:12.5px;line-height:1.45;color:#171a1e;max-width:190mm;margin:auto}.ndc h1{font-size:19px;color:#17456b;margin:0 0 6px}.ndc h2{font-size:15px;color:#17456b;border-left:4px solid #d9640a;padding-left:8px;margin:16px 0 6px}
   .ndc h3{font-size:13px;margin:10px 0 4px}.ndc table{width:100%;border-collapse:collapse;margin:4px 0 8px}.ndc td,.ndc th{border:1px solid #d5dae1;padding:3px 6px;vertical-align:top;font-size:12px}.ndc th{background:#eef1f5;text-align:left}
   .ndc .n{text-align:right;white-space:nowrap}.ndc .ok{color:#1d7a36;font-weight:700}.ndc .ko{color:#c0141c;font-weight:700}.ndc .lay,.ndc .lay>tbody>tr>td{border:0;padding:0 4px}.ndc svg{max-width:100%;height:auto}
   .ndc .form td:first-child{width:28%;font-weight:600}.ndc .exe{border:2px solid #171a1e;padding:4px 8px;font-weight:700;text-align:center;margin:6px 0}.ndc .pied{font-size:10.5px;color:#5f6670;margin-top:8px}
@@ -58,24 +58,24 @@ const NDC_CSS = `.ndc{font-size:12.5px;line-height:1.45;color:#171a1e;max-width:
 const z0 = (v) => (Math.abs(v) < 0.005 ? 0 : v);
 const ok = (r) => r <= 1 ? `<span class="ok">✔ ${f(r * 100, 0)} %</span>` : `<span class="ko">✘ ${f(r * 100, 0)} %</span>`;
 function ndcIdent(D, V) {
-  const K = CAHIER.existe() ? CAHIER.lire().affaire : {}, ph = K.phase || "APS/APD";
+  const K = CAHIER.affaire(), ph = K.phase || "APS/APD";
   const I = NDC.ident || {};
   const L = [["Affaire", CAHIER.libAffaire ? (CAHIER.libAffaire(K) || $("affaire").value || "—") : ($("affaire").value || "—"), "Support", `${I.repere || $("repere").value || "—"} – ${TYPES[D.typ].n}`],
-    ["Client / site", [K.client, K.site].filter(Boolean).join(" – ") || "—", "Quantité", String(I.qte ?? ($("qte").value || "1"))], ["Lignes / isométrique", I.lignes || $("zone").value || "—", "Phase", ph],
+    ["Client / site", [K.client, K.site].filter(Boolean).join(" – ") || "—", "Quantité", String(I.qte ?? ($("qte").value || "1"))], ["Lignes / isométrique", I.lignes || $("zone").value || (I.filtre === undefined ? lignesTuy() : "") || "—", "Phase", ph],
     ["Rédacteur", $("auteur").value || K.realise || "—", "Date", new Date().toLocaleDateString("fr-FR")]];
   return `<table>${L.map((r) => `<tr><th style="width:18%">${r[0]}</th><td>${escH(r[1])}</td><th style="width:16%">${r[2]}</th><td>${escH(r[3])}</td></tr>`).join("")}</table>`;
 }
 const ndcExe = (ph) => `<div class="exe">NOTE DE PRÉDIMENSIONNEMENT – PHASE ${escH(ph || "APS/APD")} – NON VALABLE POUR EXÉCUTION</div>`;
 function ndcHyp(D, V, court) {
   const T = V.Gm.T, L = [];
-  L.push(["G – permanentes", "oui", `Poids propre des profilés (automatique) ; tuyauteries en service : ${T.map((t, i) => `${escH(t.nom)} q = ${f(t.P.qop, 3)} kN/m × ${f(+t.portee || 0, 2)} m${+t.Gsup ? ` + ${f(+t.Gsup, 2)} kN` : ""} → G = ${f(V.CC.detail[i].G, 2)} kN`).join(" ; ")}`, "NF EN 1991-1-1"]);
+  L.push(["G – permanentes", "oui", `Poids propre des profilés (automatique) ; tuyauteries en service : ${T.map((t, i) => `${escH(nomT(t, (NDC.ident || {}).filtre))} q = ${f(t.P.qop, 3)} kN/m × ${f(+t.portee || 0, 2)} m${+t.Gsup ? ` + ${f(+t.Gsup, 2)} kN` : ""} → G = ${f(V.CC.detail[i].G, 2)} kN`).join(" ; ")}`, "NF EN 1991-1-1"]);
   L.push(["Q – exploitation", "—", "Support de tuyauterie sans accès ni stockage : pas de charge d'exploitation (équipements portés intégrés à G).", "NF EN 1991-1-1 §6"]);
-  L.push(["T – température", D.cT ? "oui" : "non", D.cT ? `Frottement μ·G : ${T.map((t) => `${escH(t.nom)} μ = ${f(+t.mu || 0, 2)} (${t.fonc === "guide" ? "guidé" : t.fonc === "fixe" ? "point fixe" : "glissant"})`).join(" ; ")} ; efforts de point fixe saisis ou estimés. Action variable : ψ<sub>0</sub> = 0,6 ; ψ<sub>1</sub> = 0,5 ; ψ<sub>2</sub> = 0.` : "—", "NF EN 1990 Tab. A1.1 + AN"]);
+  L.push(["T – température", D.cT ? "oui" : "non", D.cT ? `Frottement μ·G : ${T.map((t) => `${escH(t.nom)} μ = ${f(+t.mu || 0, 2)} (${escH(LIBERTES.libelle(t.fonc))})`).join(" ; ")} ; efforts sur les axes bloqués saisis (étude de flexibilité) ou estimés (point fixe). Action variable : ψ<sub>0</sub> = 0,6 ; ψ<sub>1</sub> = 0,5 ; ψ<sub>2</sub> = 0.` : "—", "NF EN 1990 Tab. A1.1 + AN"]);
   L.push(["W – vent", D.cW ? "oui" : "non", D.cW ? `q<sub>p</sub>(z) = ${f(D.qp, 3)} kN/m² ; tuyaux c<sub>f</sub> = ${f(D.cft, 2)} (sur D calorifugé) ; profilés c<sub>f</sub> ${D.cfp == null ? "selon AN fig. 7.39 à 7.50 (largeur projetée)" : "= " + f(D.cfp, 2)} ; directions ±X, ±Y. ψ<sub>0</sub> = 0,6.` : "—", "NF EN 1991-1-4 + AN (C1)"]);
   L.push(["S – neige", D.cS ? "oui" : "non", D.cS ? `s<sub>k</sub> = ${f(D.sk, 2)} kN/m² ; μ = ${f(D.mus, 2)} sur D calorifugé ; altitude ${D.altN ? "> 1000 m" : "≤ 1000 m"} (ψ<sub>0</sub> = ${D.altN ? "0,7" : "0,5"}).` : "—", "NF EN 1991-1-3 + AN (C1)"]);
-  L.push(["E – séisme", D.cE ? "oui" : "non", D.cE ? `Éléments non structuraux : S<sub>a</sub> = α·S·[3(1 + z/H)/(1 + (1 − T<sub>a</sub>/T<sub>1</sub>)²) − 0,5] = ${f(V.CC.Sa, 3)} (α·S = ${f(D.aS, 3)} ; z/H = ${f(D.zH, 2)} ; T<sub>a</sub>/T<sub>1</sub> = ${f(D.TaT, 2)}) ; F<sub>a</sub> = S<sub>a</sub>·γ<sub>a</sub>/q<sub>a</sub>·G = ${f(V.CC.kE, 3)}·G (γ<sub>a</sub> = ${f(D.ga, 1)} ; q<sub>a</sub> = ${f(D.qa, 1)}) ; directions X et Y, 100 % / 30 %. Composante verticale non prise en compte.` : "—", "NF EN 1998-1 §4.3.5 + AN ; arrêté du 22/10/2010"]);
+  L.push(["E – séisme", D.cE ? "oui" : "non", D.cE ? `Éléments non structuraux : S<sub>a</sub> = α·S·[3(1 + z/H)/(1 + (1 − T<sub>a</sub>/T<sub>1</sub>)²) − 0,5] = ${f(V.CC.Sa, 3)} (α·S = ${f(D.aS, 3)}${D.sis && D.sis.reg === 'icpe' ? ` – séisme ICPE des équipements critiques (C1 : arrêté du 4/10/2010 modifié, section II, ${f(D.sis.ic.retour, 0)} ans, a<sub>g</sub> = ${f(D.sis.ic.ag, 2)} m/s² sans γ<sub>I</sub>, S = ${f(D.sis.ic.S, 2)} ; q<sub>a</sub>, γ<sub>a</sub> à vérifier)` : ''} ; z/H = ${f(D.zH, 2)} ; T<sub>a</sub>/T<sub>1</sub> = ${f(D.TaT, 2)}) ; F<sub>a</sub> = S<sub>a</sub>·γ<sub>a</sub>/q<sub>a</sub>·G = ${f(V.CC.kE, 3)}·G (γ<sub>a</sub> = ${f(D.ga, 1)} ; q<sub>a</sub> = ${f(D.qa, 1)}) ; transmis selon les libertés de chaque appui : direction libre → frottement min(k<sub>E</sub> ; μ)·G, direction bloquée → effort complet (le long du tuyau : k<sub>E</sub>·q·L<sub>E</sub>, L<sub>E</sub> longueur de ligne tenue axialement) – ${V.CC.detail.map((d) => d.E ? `${escH(d.nom)} : E<sub>X</sub> = ${f(d.E.x, 2)} kN (${d.E.fx}), E<sub>Y</sub> = ${f(d.E.y, 2)} kN (${d.E.fy})` : '').filter(Boolean).join(' ; ')} ; directions X et Y, 100 % / 30 %. Composante verticale non prise en compte.` : "—", "NF EN 1998-1 §4.3.5 + AN ; arrêté du 22/10/2010"]);
   L.push(["EP – épreuve", D.cEP ? "oui" : "non", D.cEP ? "Lignes à fluide moins dense que l'eau : situation d'épreuve où l'eau (classée Q) remplace le fluide de service ; combinaisons γ<sub>G</sub>·(G − G<sub>fl</sub>) + γ<sub>Q</sub>·E<sub>P</sub>, non combinées aux autres actions variables. Lignes à fluide aussi dense que l'eau : épreuve couverte par G." : "—", "—"]);
-  if (["crap", "sand"].includes(document.getElementById("fix").value)) L.push(["Structure existante (profilé crapauté ou pris en sandwich)", "hors périmètre", `Le profilé existant ${escH(document.getElementById("crProf").value)} qui porte le support n'est pas vérifié par cette note : flexion locale de la semelle, effort tranchant, résistance et stabilité de l'élément, et transmission des efforts à l'ouvrage restent à justifier par le titulaire de l'ouvrage existant, avec les réactions d'appui de la présente note. ${document.getElementById("fix").value === "sand" ? "Serrage des tiges et contre-plaque : tiges vérifiées en traction et cisaillement, contre-plaque non dimensionnée." : "Glissement des crapauds : valeurs du catalogue ou frottement (NF EN 1993-1-8 §3.9)."}`, "NF EN 1993-1-1 §6.2 ; NF EN 1993-1-8 Tab. 3.4 et §3.9"]);
+  if (["crap", "sand"].includes(document.getElementById("fix").value)) L.push(["Structure existante (profilé crapauté ou pris en sandwich)", "hors périmètre", `Le profilé existant ${escH(document.getElementById("crProf").value)} qui porte le support n'est pas vérifié par cette note : flexion locale de la semelle, effort tranchant, résistance et stabilité de l'élément, et transmission des efforts à l'ouvrage restent à justifier par le titulaire de l'ouvrage existant, avec les réactions d'appui de la présente note. ${document.getElementById("fix").value === "sand" ? "Serrage des tiges et contre-plaque : tiges vérifiées en traction et cisaillement, contre-plaque non dimensionnée." : `Glissement des crapauds : valeurs du catalogue ou frottement (NF EN 1993-1-8 §3.9.1, μ = ${String(document.getElementById("crMu").value).replace(".", ",")}, k<sub>s</sub> = ${String(document.getElementById("crKs").value).replace(".", ",")} selon les trous, Tab. 3.6).`}`, "NF EN 1993-1-1 §6.2 ; NF EN 1993-1-8 Tab. 3.4 et §3.9"]);
   if (court) return L.filter((l) => l[1] === "oui").map((l) => `<b>${l[0]}</b>`).join(" · ");
   return `<table><tr><th>Action</th><th>Prise en compte</th><th>Valeurs retenues</th><th>Référence</th></tr>${L.map((l) => `<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td>${l[2]}</td><td>${l[3]}</td></tr>`).join("")}</table>
     <div class="pied">Coefficients partiels : γ<sub>G</sub> = 1,35 / 1,00 ; γ<sub>Q</sub> = 1,50 (NF EN 1990 éq. 6.10 + AN) ; situation sismique G + A<sub>Ed</sub> (6.12b) ; γ<sub>M0</sub> = γ<sub>M1</sub> = 1,00 ; γ<sub>M2</sub> = 1,25 (NF EN 1993-1-1/NA, 1993-1-8/NA).</div>`;
@@ -91,7 +91,8 @@ function ndcLiaisons(D, V) {
   const surBarre = (P, o) => { const v = P.map((x, k) => x - o.A[k]), s = v[0] * o.dir[0] + v[1] * o.dir[1] + v[2] * o.dir[2]; return s > -1e-6 && s < o.L + 1e-6 && Math.hypot(...v.map((x, k) => x - s * o.dir[k])) < 1e-6; };
   Gm.B.forEach((b, bi) => Gm.B.forEach((o, oi) => { if (oi <= bi || ![b.A, b.B].some((P) => surBarre(P, o)) && ![o.A, o.B].some((P) => surBarre(P, b))) return;
     L.push(`<tr><td>${escH(b.lib)} / ${escH(o.lib)}</td><td>${b.art || o.art ? "Articulation (bielle : effort normal seul, rotations libres)" : "Assemblage rigide (encastrement, soudé)"}</td></tr>`); }));
-  Gm.T.forEach((t) => L.push(`<tr><td>${escH(t.nom)} → ${escH(Gm.B[t.bi].lib)}</td><td>Bras rigide (excentricité e = ${f(t.e * 1000, 0)} mm) ; ${t.fonc === "fixe" ? "point fixe : efforts dans les 3 directions" : t.fonc === "guide" ? "guidé : frottement axial + effort latéral" : "glissant : frottement μ·G axial"}</td></tr>`));
+  (Gm.rigInfo || []).forEach((l) => L.push(`<tr><td>${escH(l.lib)}</td><td>Liaison rigide d'excentricité (longueur ${f(l.L * 1000, 0)} mm) : ${l.k === "face" ? "traverse fixée au nu du montant, assemblage rigide" : l.k === "pied" ? "montant posé sur la traverse, pied encastré par 4 boulons (2 paires)" : "traverse posée sur la tête du montant, assemblage rigide"}</td></tr>`));
+  Gm.T.forEach((t) => L.push(`<tr><td>${escH(t.nom)} → ${escH(Gm.B[t.bi].lib)}</td><td>Bras rigide (excentricité e = ${f(t.e * 1000, 0)} mm) ; ${escH(LIBERTES.libelle(t.fonc))} (${escH(LIBERTES.txt(t.fonc))}) : frottement μ·G sur Lo libre, efforts saisis sur les axes bloqués</td></tr>`));
   return h + `<h3>Liaisons intérieures</h3><table><tr><th>Liaison</th><th>Modélisation</th></tr>${L.join("")}</table>`;
 }
 function ndcDDC(D, V, mode) {
@@ -149,18 +150,18 @@ const lay2 = (a, b) => `<table class="lay"><tr><td style="width:50%">${a}</td><t
 
 /* ---------- document ---------- */
 async function ndcRendre(horsEcran) {
-  calc(); const { D, V } = dernier, K = CAHIER.existe() ? CAHIER.lire().affaire : {}, ph = K.phase || "APS/APD", simple = NDC.niveau === "simple";
+  calc(); const { D, V } = dernier, K = CAHIER.affaire(), ph = K.phase || "APS/APD", simple = NDC.niveau === "simple";
   const S = (k) => NDC.niveau === "complet" || (NDC.niveau === "perso" && NDC.sec[k]);
   const lg = V.lignes, verdict = V.gov.r <= 1, masse = V.Gm.B.reduce((s, b) => s + b.p.m * b.L, 0), fx = fixations(D, V);
   let h = `<div class="ndc ${simple ? "simple" : ""}"><h1>${escH(ndcTitre())}</h1>${ndcIdent(D, V)}${ndcExe(ph)}`;
   const tabVerif = `<table><tr><th>Critère</th><th>Barre / combinaison</th><th class="n">Taux</th></tr>${lg.map((l) => `<tr><td>${l.n.replace(/ – .*$/, "")}</td><td>${l.n.replace(/^.* – /, "")}<br><span class="pied">${escH(l.comb)}</span></td><td class="n">${ok(l.r)}</td></tr>`).join("")}
-    ${fx.filter((o) => ((o.mode === "tige" || o.mode === "sand") && o.I && o.I.v > 0) || (o.mode === "crap" && o.rT != null)).map((o) => `<tr><td>Fixations ${o.mode === "tige" ? "(tiges)" : o.mode === "sand" ? "(tiges, sandwich)" : "(crapauds)"}</td><td>${escH(o.ap.lib)}</td><td class="n">${ok(Math.max(o.rT || 0, o.rS || 0, o.I?.v || 0))}</td></tr>`).join("")}</table>`;
+    ${fx.filter((o) => ((o.mode === "tige" || o.mode === "sand") && o.I && o.I.v > 0) || ((o.mode === "crap" || o.app) && o.rT != null)).map((o) => `<tr><td>Fixations ${o.app ? (o.mode === "sand" ? "(console en applique, sandwich)" : "(console en applique, crapauds)") : o.mode === "tige" ? "(tiges)" : o.mode === "sand" ? "(tiges, sandwich)" : "(crapauds)"}</td><td>${escH(o.ap.lib)}</td><td class="n">${ok(Math.max(o.rT || 0, o.rS || 0, o.I?.v || 0))}</td></tr>`).join("")}</table>`;
   const synth = `<div style="font-size:16px;font-weight:800;margin:4px 0;color:${verdict ? "#1d7a36" : "#c0141c"}">${verdict ? "✔ SUPPORT VÉRIFIÉ" : "✘ SUPPORT NON VÉRIFIÉ"} – taux maxi ${f(V.gov.r * 100, 0)} %</div>
     <div class="pied">Critère dimensionnant : ${V.gov.n.replace(/<[^>]+>/g, "")}</div>`;
   if (simple) {
     h += lay2(vueFace(D, V, { num: false }), synth + tabVerif);
     h += `<table><tr><th style="width:22%">Profilés</th><td>${V.Gm.B.map((b) => `${escH(b.lib)} : <b>${escH(b.p.n)}</b>`).join(" · ")} — ${$("nuance").value} — masse ≈ ${f(masse, 1)} kg</td></tr>
-      <tr><th>Tuyauteries</th><td>${V.Gm.T.map((t, i) => `${escH(t.nom)} : ${escH(t.P.desc)}, portée ${f(+t.portee || 0, 2)} m, G = ${f(V.CC.detail[i].G, 2)} kN`).join("<br>")}</td></tr>
+      <tr><th>Tuyauteries</th><td>${V.Gm.T.map((t, i) => `${escH(nomT(t, (NDC.ident || {}).filtre))} : ${escH(t.P.desc)}, portée ${f(+t.portee || 0, 2)} m, G = ${f(V.CC.detail[i].G, 2)} kN`).join("<br>")}</td></tr>
       <tr><th>Actions</th><td>${ndcHyp(D, V, true)}${D.cW ? ` (q<sub>p</sub> = ${f(D.qp, 2)} kN/m²)` : ""}${D.cE ? ` (S<sub>a</sub> = ${f(V.CC.Sa, 2)})` : ""} — combinaisons NF EN 1990 6.10${D.cE ? " et 6.12b" : ""} (${V.res.length} ELU, ${V.CAR.length} ELS)</td></tr>
       <tr><th>Modèle</th><td>Barres 3D élastique 1<sup>er</sup> ordre ; platines ${D.platine === "rigide" ? "encastrées" : "semi-rigides"} ; NF EN 1993-1-1 + AN (γ<sub>M0</sub> = γ<sub>M1</sub> = 1,0)</td></tr></table>`;
     const env = enveloppe(V), sis = V.res.some((r) => r.c.type === "Sismique");
@@ -169,7 +170,7 @@ async function ndcRendre(horsEcran) {
     if (!NDC.sansCommun && typeof NOTES !== "undefined") { const dl = NOTES.liste();
       if (dl.length) h += `<div class="pied"><b>Documents de référence</b> : ${dl.map((d) => escH([d.ref, d.ind && "ind. " + d.ind].filter(Boolean).join(" ") + (d.titre ? " – " + d.titre : ""))).join(" ; ")}.</div>`;
       h += `<div class="pied"><b>Unités</b> : longueurs m (sections et cotes en mm), forces kN, moments kN·m, charges kN/m et kN/m², contraintes MPa, déplacements mm, taux en % ; repère X axe des tuyaux, Y transversal, Z vertical ascendant.</div>`; }
-    h += `<div class="pied">Références : NF EN 1990, 1991-1-1/-3/-4, 1993-1-1, 1993-1-8, 1998-1 et leurs annexes nationales françaises. Outil FIP Études S1 ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""} – résultats à vérifier par un ingénieur qualifié.</div></div>`;
+    h += `<div class="pied">Références : NF EN 1990, 1991-1-1/-3/-4, 1993-1-1, 1993-1-8, 1998-1 et leurs annexes nationales françaises. Outil METAL CAO 3D Études S1 ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""} – résultats à vérifier par un ingénieur qualifié.</div></div>`;
   } else {
     let n = 0; const T2 = (t) => `<h2>${++n}. ${t}</h2>`;
     h += T2("Synthèse") + synth + tabVerif;
@@ -192,7 +193,7 @@ async function ndcRendre(horsEcran) {
     if (S("verif")) h += T2("Vérifications") + (NDC.formules === "detail" ? ndcFormules(D, V) : $("rRatios").innerHTML + $("rBarres").innerHTML) + `<h3>Entraxes entre tuyauteries</h3>` + tableEntraxes(D, V);
     if (S("fix")) h += T2("Fixations sur l'ouvrage") + tableFix(D, V);
     if (S("alert")) { const A = alertes(D, V); h += T2("Alertes de conception, hypothèses et limites") + (A.length ? `<table>${A.map((a) => `<tr><td style="width:5%">${a.niv === "bloq" ? "⛔" : a.niv === "warn" ? "⚠" : "ℹ"}</td><td><b>${a.titre}</b><br>${a.txt}<br><span class="pied">${a.ref || ""}</span></td></tr>`).join("")}</table>` : "<p>Aucune alerte de conception.</p>") + $("rNotes").innerHTML; }
-    h += `<div class="pied">Outil FIP Études S1 ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""} – note générée le ${new Date().toLocaleString("fr-FR")} – résultats à vérifier par un ingénieur qualifié.</div></div>`;
+    h += `<div class="pied">Outil METAL CAO 3D Études S1 ${typeof CALC_VERSION !== "undefined" ? CALC_VERSION : ""} – note générée le ${new Date().toLocaleString("fr-FR")} – résultats à vérifier par un ingénieur qualifié.</div></div>`;
   }
   const hote = horsEcran ? $("ndcHors") : $("ndcCorps"); hote.innerHTML = h;
   return hote.firstElementChild;

@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=2.99"></script>
+<script src="../commun/auth.js?v=4.03"></script>
+<script src="../commun/suivi.js?v=4.03"></script>
+<script src="../commun/projet.js?v=4.03"></script>
 <script>calcProteger("../");</script>
-<title>FIP Études — P1 Poutre sur deux appuis</title>
-<link rel="icon" href="../commun/img/picto-fip.png">
+<title>METAL CAO 3D Études — P1 Poutre sur deux appuis</title>
+<link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=2.99">
-<script src="../commun/data/profils.js?v=2.99"></script>
-<script src="../commun/acier.js?v=2.99"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.03">
+<script src="../commun/data/profils.js?v=4.03"></script>
+<script src="../commun/acier.js?v=4.03"></script>
 </head>
 <body>
 <header>
-  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-fip.png" alt="FIP"><span>FIP<em>Études</em></span></a>
+  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-metal-cao-3d.png" alt="METAL CAO 3D"><span>METAL CAO<em>3D Études</em></span></a>
   <a href="../accueil.html" class="back">← Accueil</a>
   <div style="flex:1 1 auto">
     <h1><span class="code">P1</span>Poutre acier sur deux appuis</h1>
@@ -80,7 +82,7 @@
 </section>
 
 <section id="res">
-  <div class="printhead"><img src="../commun/img/logo-fip.png" alt="FIP"><strong>Note de calcul — poutre acier sur deux appuis</strong><br><span id="phInfo"></span></div>
+  <div class="printhead"><img src="../commun/img/logo-metal-cao-3d.png" alt="METAL CAO 3D"><strong>Note de calcul — poutre acier sur deux appuis</strong><br><span id="phInfo"></span></div>
   <div class="card" id="rHero"></div>
   <div class="card"><h2>Schéma statique et charges</h2><div class="grid2"><div id="rSchema"></div><div id="rSection"></div></div></div>
   <div class="card"><h2>Vérifications (taux = sollicitation / résistance)</h2><div id="rRatios"></div></div>
@@ -200,7 +202,7 @@ function verifier(p,D){
   if(!maintien) lignes.push({k:'LT',n:'Déversement M<sub>y,Ed</sub> ≤ M<sub>b,Rd</sub> = χ<sub>LT</sub>·W·f<sub>y</sub>/γ<sub>M1</sub>',ref:'§6.3.2.1-6.3.2.2 (cas général)',val:f(eL.A.Mmax,2)+' kNm',lim:f(eL.MbRd,2)+' kNm',r:eL.rLT,comb:eL.c.nom,e:eL});
   lignes.push({k:'W',n:'Flèche totale w<sub>max</sub> ≤ L/'+D.util.wmax,ref:'NA §7.2.1 – ELS caractéristique',val:f(eT.wtot,1)+' mm',lim:f(wlim,1)+' mm',r:eT.wtot/wlim,comb:eT.c.nom,e:eT});
   if(w3lim) lignes.push({k:'W3',n:'Flèche due aux variables w<sub>3</sub> ≤ L/'+D.util.w3,ref:'NA §7.2.1 – ELS caractéristique sans G',val:f(eW.wvar,1)+' mm',lim:f(w3lim,1)+' mm',r:eW.wvar/w3lim,comb:eW.c.nom.replace(/^1·G \+ /,''),e:eW});
-  if(D.local.f) lignes.push({k:'F',n:'Fréquence propre f<sub>1</sub> ≥ '+D.local.f+' Hz',ref:'NA §7.2.3(1)B, Tab. 3 – masse G + 0,2·Q, f = 17,75/√δ',val:f(res.QP.f,2)+' Hz',lim:'≥ '+f(D.local.f,1)+' Hz',r:D.local.f/res.QP.f,comb:res.QP.c.nom});
+  if(D.local.f) lignes.push({k:'F',n:'Fréquence propre f<sub>1</sub> ≥ '+D.local.f+' Hz',ref:'NA §7.2.3(1)B, Tab. 3 – masse G + 0,2·Q ; f = 17,75/√δ (formule approchée, hors AN)',val:f(res.QP.f,2)+' Hz',lim:'≥ '+f(D.local.f,1)+' Hz',r:D.local.f/res.QP.f,comb:res.QP.c.nom});
   const gov=lignes.reduce((a,b)=>b.r>a.r?b:a); gov.gov=true;
   return Object.assign(res,{lignes,gov,eM,eV,eL,eT,eW,wlim,w3lim,Ldev,maintien});
 }
@@ -215,7 +217,7 @@ function calc(){
   $('rHero').innerHTML=`<div class="hero">
     <div class="kpi ${ok?'ok':'ko'}"><div class="l">Verdict — ${escH(p.n)} ${$('nuance').value}</div><div class="v">${ok?'● CONFORME':'▲ NON VÉRIFIÉ'}</div></div>
     <div class="kpi"><div class="l">Taux maximal</div><div class="v">${f(Rz.gov.r*100,0)} %</div></div>
-    <div class="kpi"><div class="l">Critère dimensionnant</div><div class="v" style="font-size:15px;color:var(--fip-rouge)">▲ ${Rz.gov.n}</div></div>
+    <div class="kpi"><div class="l">Critère dimensionnant</div><div class="v" style="font-size:15px;color:var(--mc-rouge)">▲ ${Rz.gov.n}</div></div>
     <div class="kpi"><div class="l">Réaction max ELU</div><div class="v">${f(Math.max(...Rz.ELU.map(e=>Math.max(Math.abs(e.A.RA),Math.abs(e.A.RB)))),2)} kN</div></div></div>
     ${alerteTaux(Rz.lignes)}
     ${Rz.R.cl.cl===4?'<div class="msg bad">Section de classe 4 en flexion : calcul non couvert par cet outil (EN 1993-1-5).</div>':''}
@@ -224,22 +226,22 @@ function calc(){
   $('rSection').innerHTML=svgSection(p)+`<div class="note">${escH(Rz.R.cl.txt)}</div>`;
   $('rRatios').innerHTML=barresRatios(Rz.lignes);
   const e=Rz.gov.k==='LT'?Rz.eL:Rz.gov.k==='V'?Rz.eV:Rz.eM;
-  $('rDiag').innerHTML=`<div class="note">ELU : ${escH(e.c.nom)}</div>`+svgDiagramme(e.A.xs,e.A.V,{titre:'Effort tranchant V (kN)',unite:'kN',couleur:'#0098db'})
-    +svgDiagramme(e.A.xs,e.A.M,{titre:'Moment fléchissant M (kNm)',unite:'kNm',couleur:'#114088',inverse:true})
+  $('rDiag').innerHTML=`<div class="note">ELU : ${escH(e.c.nom)}</div>`+svgDiagramme(e.A.xs,e.A.V,{titre:'Effort tranchant V (kN)',unite:'kN',couleur:'#3f8db8'})
+    +svgDiagramme(e.A.xs,e.A.M,{titre:'Moment fléchissant M (kNm)',unite:'kNm',couleur:'#17456b',inverse:true})
     +`<div class="note">ELS caractéristique : ${escH(Rz.eT.c.nom)}</div>`+svgDiagramme(Rz.eT.A.xs,Rz.eT.A.W,{titre:'Flèche w (mm)',unite:'mm',couleur:'#e30009',inverse:true});
   reactions(p,D,Rz); donneesCalc(p,D,Rz); combosTab(Rz); notes(D,Rz);
 }
 function schema(D){
   const W=560,x0=50,x1=510,y=95,L=D.L,X=a=>x0+a/L*(x1-x0);
   const qmax=Math.max(...ACT.map(a=>Math.abs(D.q[a])),1e-9), qtot=ACT.reduce((s,a)=>s+Math.max(0,D.q[a]),0);
-  let s=`<svg viewBox="0 0 ${W} 190" style="width:100%;max-width:${W}px"><defs><marker id="fl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#0098db"/></marker><marker id="fr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#e30009"/></marker><marker id="fk" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7z" fill="#171a1e"/></marker></defs>`;
-  for(let i=0;i<=18;i++){const xx=x0+i*(x1-x0)/18;s+=`<line x1="${xx}" y1="${y-42}" x2="${xx}" y2="${y-6}" stroke="#0098db" stroke-width="1.2" marker-end="url(#fl)"/>`;}
-  s+=`<line x1="${x0}" y1="${y-42}" x2="${x1}" y2="${y-42}" stroke="#0098db"/><text x="${x0}" y="${y-48}" font-size="11" fill="#0098db" font-weight="700">G = ${f(D.q.G,2)} · Q = ${f(D.q.Q,2)}${D.q.S?' · S = '+f(D.q.S,2):''}${D.q.W1?' · W1 = '+f(D.q.W1,2):''}${D.q.W2?' · W2 = '+f(D.q.W2,2):''} kN/m</text>`;
+  let s=`<svg viewBox="0 0 ${W} 190" style="width:100%;max-width:${W}px"><defs><marker id="fl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#3f8db8"/></marker><marker id="fr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#e30009"/></marker><marker id="fk" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7z" fill="#171a1e"/></marker></defs>`;
+  for(let i=0;i<=18;i++){const xx=x0+i*(x1-x0)/18;s+=`<line x1="${xx}" y1="${y-42}" x2="${xx}" y2="${y-6}" stroke="#3f8db8" stroke-width="1.2" marker-end="url(#fl)"/>`;}
+  s+=`<line x1="${x0}" y1="${y-42}" x2="${x1}" y2="${y-42}" stroke="#3f8db8"/><text x="${x0}" y="${y-48}" font-size="11" fill="#3f8db8" font-weight="700">G = ${f(D.q.G,2)} · Q = ${f(D.q.Q,2)}${D.q.S?' · S = '+f(D.q.S,2):''}${D.q.W1?' · W1 = '+f(D.q.W1,2):''}${D.q.W2?' · W2 = '+f(D.q.W2,2):''} kN/m</text>`;
   D.pts.forEach(t=>{const Pt=ACT.reduce((s,a)=>s+t.P[a],0);s+=`<line x1="${X(t.a)}" y1="${y-78}" x2="${X(t.a)}" y2="${y-6}" stroke="#e30009" stroke-width="2.4" marker-end="url(#fr)"/><text x="${X(t.a)+4}" y="${y-68}" font-size="10" fill="#e30009" font-weight="700">P = ${f(Pt,2)} kN</text>`;});
   s+=`<rect x="${x0}" y="${y-5}" width="${x1-x0}" height="10" fill="#cfd8e3" stroke="#171a1e"/>
     <polygon points="${x0},${y+5} ${x0-10},${y+22} ${x0+10},${y+22}" fill="none" stroke="#171a1e" stroke-width="1.4"/><line x1="${x0-14}" y1="${y+24}" x2="${x0+14}" y2="${y+24}" stroke="#171a1e"/>
     <polygon points="${x1},${y+5} ${x1-10},${y+22} ${x1+10},${y+22}" fill="none" stroke="#171a1e" stroke-width="1.4"/><circle cx="${x1-5}" cy="${y+27}" r="2.5" fill="none" stroke="#171a1e"/><circle cx="${x1+5}" cy="${y+27}" r="2.5" fill="none" stroke="#171a1e"/>
-    <text x="${x0-4}" y="${y+40}" font-size="11" font-weight="700" fill="#114088" text-anchor="middle">A</text><text x="${x1+4}" y="${y+40}" font-size="11" font-weight="700" fill="#114088" text-anchor="middle">B</text>
+    <text x="${x0-4}" y="${y+40}" font-size="11" font-weight="700" fill="#17456b" text-anchor="middle">A</text><text x="${x1+4}" y="${y+40}" font-size="11" font-weight="700" fill="#17456b" text-anchor="middle">B</text>
     <line x1="${x0}" y1="${y+52}" x2="${x1}" y2="${y+52}" stroke="#171a1e" marker-start="url(#fk)" marker-end="url(#fk)"/><text x="${(x0+x1)/2}" y="${y+66}" font-size="12" text-anchor="middle" font-weight="700">L = ${f(L,2)} m · bande ${f(D.bande,2)} m</text>`;
   const Ld=Math.min(num('Ldev',L),L);
   if(!$('maintien').checked&&Ld<L){for(let a=Ld;a<L-1e-6;a+=Ld)s+=`<line x1="${X(a)}" y1="${y-8}" x2="${X(a)}" y2="${y+8}" stroke="#e30009" stroke-width="2"/>`;s+=`<text x="${(x0+x1)/2}" y="${y+84}" font-size="10.5" fill="#e30009" text-anchor="middle">│ maintiens latéraux tous les ${f(Ld,2)} m (longueur de déversement)</text>`;}
@@ -291,12 +293,12 @@ function optimiser(){
 }
 init();
 </script>
-<script src="../commun/cahier.js?v=2.99"></script>
+<script src="../commun/cahier.js?v=4.03"></script>
 <script>CAHIER.remplir({affaire:'affaire',ndc:'doc',auteur:'realise'});</script>
-<script src="../commun/replier.js?v=2.99"></script>
-<script src="../commun/aide.js?v=2.99"></script>
-<script src="aide-poutre.js?v=2.99"></script>
-<script src="../commun/export.js?v=2.99"></script>
+<script src="../commun/replier.js?v=4.03"></script>
+<script src="../commun/aide.js?v=4.03"></script>
+<script src="aide-poutre.js?v=4.03"></script>
+<script src="../commun/export.js?v=4.03"></script>
 <script>EXPORT.init({code:'P1',titre:'Poutre acier sur deux appuis',
   zones:()=>[...document.querySelectorAll('#res > .card')], donnees:()=>[document.getElementById('form')],
   avant:()=>calc(), nom:()=>document.getElementById('repere').value||document.getElementById('affaire').value});</script>

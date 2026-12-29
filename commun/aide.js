@@ -12,22 +12,22 @@ const AIDE = (() => {
   const BASE = (document.currentScript && document.currentScript.src.replace(/commun\/aide\.js.*$/, "")) || "../";
   const urlRef = (id) => BASE + "referentiel/#" + id;
   const css = `
-.aide-q{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:4px;border-radius:50%;background:#e7eef8;color:#114088;font:700 10px/1 Inter,Arial,sans-serif;cursor:help;vertical-align:middle;border:1px solid #b9cbe6;flex:none}
-.aide-q:hover{background:#114088;color:#fff}
+.aide-q{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:4px;border-radius:50%;background:#e7eef8;color:#17456b;font:700 10px/1 Inter,Arial,sans-serif;cursor:help;vertical-align:middle;border:1px solid #b9cbe6;flex:none}
+.aide-q:hover{background:#17456b;color:#fff}
 .aide-pop{position:fixed;z-index:9999;max-width:320px;background:#171a1e;color:#fff;font:400 12.5px/1.45 Inter,Arial,sans-serif;padding:8px 10px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .aide-pan{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:9998;background:#fff;box-shadow:-8px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .2s}
 .aide-pan.on{transform:none}
-.aide-pan header{padding:12px 14px;border-bottom:3px solid #114088;display:flex;align-items:center;gap:8px}
+.aide-pan header{padding:12px 14px;border-bottom:3px solid #17456b;display:flex;align-items:center;gap:8px}
 .aide-pan header h2{font-size:16px;margin:0;flex:1}
 .aide-pan .corps{overflow:auto;padding:12px 14px;font-size:13.5px;line-height:1.5}
-.aide-pan h3{font-size:13px;color:#114088;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;border-left:3px solid #e30009;padding-left:7px}
+.aide-pan h3{font-size:13px;color:#17456b;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 6px;border-left:3px solid #e30009;padding-left:7px}
 .aide-pan ol{padding-left:0;list-style:none;counter-reset:e;margin:0}
 .aide-pan ol>li{counter-increment:e;border:1px solid #e1e5ea;border-radius:8px;padding:8px 10px 8px 38px;margin:6px 0;position:relative}
-.aide-pan ol>li:before{content:counter(e);position:absolute;left:9px;top:8px;width:20px;height:20px;border-radius:50%;background:#114088;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:20px}
+.aide-pan ol>li:before{content:counter(e);position:absolute;left:9px;top:8px;width:20px;height:20px;border-radius:50%;background:#17456b;color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:20px}
 .aide-pan ol>li b.t{display:block;margin-bottom:2px}
 .aide-pan details{border-bottom:1px solid #eef0f3;padding:6px 0}.aide-pan summary{cursor:pointer;font-weight:600;color:#171a1e}
 .aide-pan input.cherche{width:100%;padding:8px 10px;border:1px solid #cfd4db;border-radius:6px;font:inherit}
-.aide-pan .res{margin-top:8px}.aide-pan .res .it{border-left:3px solid #0098db;background:#f4f8fd;padding:6px 8px;margin:6px 0;border-radius:4px}
+.aide-pan .res{margin-top:8px}.aide-pan .res .it{border-left:3px solid #3f8db8;background:#f4f8fd;padding:6px 8px;margin:6px 0;border-radius:4px}
 .aide-pan button.montrer{padding:2px 8px;font-size:11px;margin-top:4px}
 .aide-ref{margin-left:6px;text-decoration:none;font-size:13px;vertical-align:middle;letter-spacing:0;text-transform:none}.aide-ref:hover{filter:brightness(1.2)}
 .aide-flash{outline:3px solid #e30009!important;outline-offset:3px;transition:outline-color .4s}
@@ -99,7 +99,7 @@ const AIDE = (() => {
   function init(c) {
     cfg = c; const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     construire();
-    const hd = document.querySelector("header");
+    const hd = document.querySelector(c.entete || "header");                       // c.entete : conteneur des boutons (accueil)
     if (hd) { const b = document.createElement("button"); b.type = "button"; b.className = "sec noprint"; b.textContent = "❓ Aide"; b.title = "Tutoriel, questions fréquentes et recherche dans l'aide";
       b.onclick = () => panneau.classList.toggle("on"); const p = hd.querySelector(":scope > button, :scope > a.noprint"); if (p) p.before(b); else hd.appendChild(b); }
     poserBulles(); poserLiens(); let att = false; new MutationObserver(() => { if (att) return; att = true; requestAnimationFrame(() => { att = false; poserBulles(); poserLiens(); }); }).observe(document.body, { childList: true, subtree: true });

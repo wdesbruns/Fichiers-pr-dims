@@ -1,6 +1,6 @@
 /* =====================================================================
    NOTATIONS DES PROFILÉS : glossaire des grandeurs + schémas cotés par famille
-   FIP Études — notations NF EN 1993-1-1 §1.7 et fig. 1.1 (axes y-y fort, z-z faible ; u-u, v-v principaux des cornières)
+   METAL CAO 3D Études — notations NF EN 1993-1-1 §1.7 et fig. 1.1 (axes y-y fort, z-z faible ; u-u, v-v principaux des cornières)
    ===================================================================== */
 const NOTPROF = (() => {
   /* clé : [symbole HTML, signification, unité] */
@@ -39,7 +39,7 @@ const NOTPROF = (() => {
     az: ["α<sub>z</sub>", "Facteur d'imperfection de la courbe de flambement autour de z (Tab. 6.1 et 6.2)", "—"],
     aLT: ["α<sub>LT</sub>", "Facteur d'imperfection de la courbe de déversement (Tab. 6.3 et 6.4)", "—"],
   };
-  const COUL = { trait: "#171a1e", rempl: "#cfd8e3", cote: "#114088", y: "#e30009", z: "#0098db", u: "#7b3fa0", v: "#2a9d3a" };
+  const COUL = { trait: "#171a1e", rempl: "#cfd8e3", cote: "#17456b", y: "#e30009", z: "#3f8db8", u: "#7b3fa0", v: "#2a9d3a" };
   const fleche = (id, c) => `<marker id="${id}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7z" fill="${c}"/></marker>`;
   const DEFS = `<defs>${fleche("sxa", COUL.cote)}</defs>`;
   const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 12}" fill="${o.c || COUL.cote}" font-weight="${o.fw || 700}" text-anchor="${o.a || "middle"}" font-style="${o.it ? "italic" : "normal"}" paint-order="stroke" stroke="#fff" stroke-width="3">${s}</text>`;
@@ -140,7 +140,7 @@ const NOTPROF = (() => {
   }
   /* point d'interrogation avec la signification (survol / focus clavier ou tactile) */
   const bulle = (k) => { const g = GLOSS[k]; if (!g) return ""; return `<span class="qm" tabindex="0" role="note" aria-label="${g[1].replace(/<[^>]+>/g, "")}" data-tip="${(g[0] + " : " + g[1] + " (" + g[2] + ")").replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">?</span>`; };
-  const CSS = `.qm{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e1e8f2;color:#114088;font-size:10px;font-weight:700;font-style:normal;text-align:center;line-height:14px;margin-left:4px;cursor:help;position:relative;vertical-align:1px}
+  const CSS = `.qm{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e1e8f2;color:#17456b;font-size:10px;font-weight:700;font-style:normal;text-align:center;line-height:14px;margin-left:4px;cursor:help;position:relative;vertical-align:1px}
   .qm:hover::after,.qm:focus::after{content:attr(data-tip);position:absolute;top:19px;left:50%;transform:translateX(-50%);white-space:normal;width:260px;background:#171a1e;color:#fff;padding:7px 9px;border-radius:6px;font-size:11.5px;font-weight:400;line-height:1.4;z-index:20;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   th:last-child .qm:hover::after,th:last-child .qm:focus::after,th:nth-last-child(2) .qm:hover::after,th:nth-last-child(2) .qm:focus::after{left:auto;right:-6px;transform:none}
   th:nth-child(2) .qm:hover::after,th:nth-child(2) .qm:focus::after{left:-6px;transform:none}

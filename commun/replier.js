@@ -19,7 +19,7 @@ const REPLIER = (() => {
   function init() {
     const st = document.createElement("style");
     st.textContent = `.repliable>h2{cursor:pointer;user-select:none;position:relative;padding-right:26px}
-.repliable>h2::after{content:"−";position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px;line-height:18px;text-align:center;border:1px solid var(--line,#d6dbe1);border-radius:4px;color:var(--fip-bleu,#114088);font-size:14px;font-weight:700;background:#fff;letter-spacing:0}
+.repliable>h2::after{content:"−";position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px;line-height:18px;text-align:center;border:1px solid var(--line,#d6dbe1);border-radius:4px;color:var(--mc-bleu,#17456b);font-size:14px;font-weight:700;background:#fff;letter-spacing:0}
 .repliable.replie>h2::after{content:"+"}
 .repliable.replie>:not(h2){display:none!important}.card.repliable.replie{padding-bottom:4px}.card.repliable.replie>h2{margin-bottom:6px}
 @media print{.repliable>h2::after{display:none}.repliable.replie>:not(h2):not(.noprint){display:revert!important}}`;

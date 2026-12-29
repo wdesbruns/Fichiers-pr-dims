@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=2.99"></script>
+<script src="../commun/auth.js?v=4.03"></script>
+<script src="../commun/suivi.js?v=4.03"></script>
+<script src="../commun/projet.js?v=4.03"></script>
 <script>calcProteger("../");</script>
-<title>FIP Études — RC Rapport de calcul</title>
-<link rel="icon" href="../commun/img/picto-fip.png">
+<title>METAL CAO 3D Études — RC Rapport de calcul</title>
+<link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=2.99">
-<script src="../commun/apps.js?v=2.99"></script>
-<script src="../commun/cahier.js?v=2.99"></script>
-<script src="../commun/acier.js?v=2.99"></script>
-<script src="../climat/data/zonage.js?v=2.99"></script>
-<script src="../commun/data/tuyauterie.js?v=2.99"></script>
-<script src="../commun/charges.js?v=2.99"></script>
-<script src="../commun/notes.js?v=2.99"></script>
-<script src="../commun/ident.js?v=2.99"></script>
-<script src="../commun/pictos-s1.js?v=2.99"></script>
-<script src="../commun/projet.js?v=2.99"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.03">
+<script src="../commun/apps.js?v=4.03"></script>
+<script src="../commun/cahier.js?v=4.03"></script>
+<script src="../commun/acier.js?v=4.03"></script>
+<script src="../climat/data/zonage.js?v=4.03"></script>
+<script src="../commun/data/tuyauterie.js?v=4.03"></script>
+<script src="../commun/charges.js?v=4.03"></script>
+<script src="../commun/notes.js?v=4.03"></script>
+<script src="../commun/ident.js?v=4.03"></script>
+<script src="../commun/pictos-s1.js?v=4.03"></script>
 <style>
   main{grid-template-columns:minmax(300px,380px) 1fr}
   .src{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px}.src .ok{color:#1d7a36;font-weight:700}.src .ko{color:#b26a00;font-weight:700}
-  .rc{font-size:12.5px;line-height:1.5;background:#fff}.rc h1{font-size:20px;color:#114088;margin:0 0 6px}
-  .rc h2{font-size:15px;color:#114088;border-left:4px solid #e30009;padding-left:8px;margin:18px 0 6px}.rc h3{font-size:13.5px;margin:12px 0 4px}
+  .rc{font-size:12.5px;line-height:1.5;background:#fff}.rc h1{font-size:20px;color:#17456b;margin:0 0 6px}
+  .rc h2{font-size:15px;color:#17456b;border-left:4px solid #d9640a;padding-left:8px;margin:18px 0 6px}.rc h3{font-size:13.5px;margin:12px 0 4px}
   .rc table{width:100%;border-collapse:collapse;margin:4px 0 8px}.rc td,.rc th{border:1px solid #d5dae1;padding:3px 6px;font-size:12px;vertical-align:top}.rc th{background:#eef1f5;text-align:left}
   .rc .n{text-align:right}.rc .pied{font-size:10.5px;color:#5f6670}.rc svg{max-width:100%;height:auto}.rc .noprint,.rc .actions,.rc select,.rc button{display:none!important}
   #iframeS1{position:absolute;left:-10000px;top:0;width:1200px;height:900px;border:0}
@@ -35,7 +36,7 @@
 </head>
 <body>
 <header>
-  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-fip.png" alt="FIP"><span>FIP<em>Études</em></span></a>
+  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-metal-cao-3d.png" alt="METAL CAO 3D"><span>METAL CAO<em>3D Études</em></span></a>
   <a href="../accueil.html" class="back">← Accueil</a>
   <div style="flex:1 1 auto">
     <h1><span class="code">RC</span>Rapport de calcul</h1>
@@ -52,7 +53,7 @@
     <label>Modèle</label><select id="niv"><option value="simple">Simplifié (synthèses et taux)</option><option value="complet" selected>Complet (détail des vérifications)</option><option value="perso">Au choix (sections ci-dessous)</option></select>
     <div id="secs" style="margin-top:6px"></div>
     <div class="actions"><button type="button" id="voir">👁 Mettre à jour l'aperçu</button></div>
-    <div class="note">Sorties : boutons « Word » (trame FIP : page de garde avec logos FIP et client, tableau des révisions, sommaire, en-tête et pied de page) et « Imprimer / PDF » en haut de page. Plan aligné sur la trame FIP des notes de calcul (§1 Introduction à §15 Annexes).</div></div>
+    <div class="note">Sorties : boutons « Word » (trame METAL CAO 3D : page de garde avec logos METAL CAO 3D et client, tableau des révisions, sommaire, en-tête et pied de page) et « Imprimer / PDF » en haut de page. Plan aligné sur la trame METAL CAO 3D des notes de calcul (§1 Introduction à §15 Annexes).</div></div>
   <div class="card" id="cSup"><h2>Notes détaillées des supports</h2>
     <div class="row"><div><label>Note par support</label><select id="sNiv"><option value="simple">Simplifiée (1 page par support)</option><option value="complet">Complète</option></select></div>
       <div><label>Configurations</label><select id="sConf"><option value="pire">La plus sollicitée de chaque type</option><option value="toutes">Toutes les configurations</option></select></div></div>
@@ -92,7 +93,7 @@ function rendre(){ sources();
   x+=`<div class="pied">Prédimensionnement (phase ${h(I.phase||'APS/APD')}) – résultats et descentes de charges non valables pour exécution.</div>`;
   const r=C&&C.res, RA=(A1&&A1.resume)||{}, H=A1&&A1.html&&Object.fromEntries(Object.entries(A1.html).map(([k,v])=>[k,bas(v)])), sadef=/SADEF|ZED|SIGMA|Σ/i.test(RA.panne||''), vide='<p><i>Sans objet.</i></p>';
   const catQ=Q?(Q.zones||[]).concat(Q.gardecorps||[]).map(z=>z.cat):[];
-  /* plan aligné sur la trame FIP des notes de calcul (1 Introduction … 15 Annexes) */
+  /* plan aligné sur la trame METAL CAO 3D des notes de calcul (1 Introduction … 15 Annexes) */
   x+=T2('Introduction')+`<p>${h($('objet').value).replace(/\n/g,'<br>')||'<i>Objet à décrire (carte « Contenu du rapport »).</i>'}</p>`;
   x+=T2('Objectif du document')+`<p>La présente note de calcul a pour but de justifier le prédimensionnement ${[A1?'de l\'ossature (toiture isolée)':'',K&&K.types.length?'des supports de tuyauterie':'',AS.length?'des assemblages':''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' et $1')||'des ouvrages'} de l'affaire citée au §1${I.phase?`, en phase ${h(I.phase)}`:''}.</p>`;
   if(S('regl')){ x+=T2('Règlements utilisés')+'<ul>'+[['NF EN 1990 et NF EN 1990/NA','Bases de calcul des structures',1],['NF EN 1991-1-1 et NF P 06-111-2 (AN)','Poids volumiques, poids propres, charges d\'exploitation',G||Q||A1],['NF EN 1991-1-3 et NF EN 1991-1-3/NA','Charges de neige',(r&&r.neige)||A1],['NF EN 1991-1-4 et NF EN 1991-1-4/NA','Actions du vent',(r&&r.vent)||A1],['NF EN 1998-1 et NF EN 1998-1/NA','Calcul des structures pour leur résistance aux séismes',(r&&r.seisme)||(RA&&RA.seis)],['NF EN 1993-1-1 et NF EN 1993-1-1/NA','Calcul des structures en acier – règles générales',1],['NF EN 1993-1-3 et NF EN 1993-1-3/NA','Profilés et plaques formés à froid',sadef],['NF EN 1993-1-8 et NF EN 1993-1-8/NA','Calcul des assemblages',AS.length||(K&&K.types.length)],['NF E 85-015','Moyens d\'accès permanents industriels : escaliers, échelles, garde-corps',catQ.some(c=>/^(E85|ESC-I)/.test(c))],['NF EN ISO 14122-2 et -3','Moyens d\'accès permanents aux machines',catQ.some(c=>c==='PASS'||c==='ISO')]].filter(z=>z[2]).map(([n,t])=>`<li><b>${n}</b> – ${t}</li>`).join('')+'</ul>'; }
@@ -101,15 +102,15 @@ function rendre(){ sources();
   if(S('regl')&&cpl){ x+=T2('Caractéristiques des matériaux')+`<p>Acier (NF EN 1993-1-1 §3.2.6) : E = 210 000 N/mm² ; G ≈ 81 000 N/mm² ; ν = 0,3 ; α = 12×10<sup>-6</sup> K<sup>-1</sup> ; ρ = 7 850 kg/m³.</p>
       <table><tr><th>Nuance</th><th class="n">f<sub>y</sub> (N/mm²) t ≤ 40 mm</th><th class="n">f<sub>u</sub> (N/mm²)</th><th>Référence</th></tr><tr><td>S235</td><td class="n">235</td><td class="n">360</td><td class="pied">NF EN 1993-1-1 Tab. 3.1 (NF EN 10025-2)</td></tr><tr><td>S275</td><td class="n">275</td><td class="n">430</td><td class="pied">NF EN 1993-1-1 Tab. 3.1</td></tr><tr><td>S355</td><td class="n">355</td><td class="n">490</td><td class="pied">NF EN 1993-1-1 Tab. 3.1</td></tr>${sadef?'<tr><td>S390GD (profilés à froid)</td><td class="n">390</td><td class="n">460</td><td class="pied">NF EN 1993-1-3 Tab. 3.1b (NF EN 10346)</td></tr>':''}</table>
       <p class="pied">Coefficients partiels (NF EN 1993-1-1/NA, NF EN 1993-1-8/NA) : γ<sub>M0</sub> = 1,00 ; γ<sub>M1</sub> = 1,00 ; γ<sub>M2</sub> = 1,25.</p>`;
-    x+=T2('Logiciels utilisés')+`<ul><li>FIP Études ${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''} (outils internes FIP, qualification : manuel technique) : ${[A1?'A1 toiture isolée':'',K&&K.types.length?'S1 / cahier de supportage':'',AS.length?'AS1 assemblages':'',(C||G||Q)?'C1, G1, Q1 hypothèses':''].filter(Boolean).join(', ')||'—'}.</li></ul>`; }
+    x+=T2('Logiciels utilisés')+`<ul><li>METAL CAO 3D Études ${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''} (outils internes METAL CAO 3D, qualification : manuel technique) : ${[A1?'A1 toiture isolée':'',K&&K.types.length?'S1 / cahier de supportage':'',AS.length?'AS1 assemblages':'',(C||G||Q)?'C1, G1, Q1 hypothèses':''].filter(Boolean).join(', ')||'—'}.</li></ul>`; }
   if(S('hyp')){ x+=T2('Hypothèses de charge');
     if(cpl){ x+=T3('Chargement permanent')+(G?CH.noteG(G,'simple'):vide);
       x+=T3('Chargement d\'exploitation')+(Q?CH.noteQ(Q,'simple'):vide);
-      x+=T3('Chargement climatique')+(r&&(r.vent||r.neige)?'<ul>'+(r.neige?`<li>Neige (NF EN 1991-1-3 + AN) : région ${h(r.neige.zone)}, s<sub>k</sub> = ${f(r.neige.sk,2)} kN/m²${r.neige.sAd?`, s<sub>Ad</sub> = ${f(r.neige.sAd,2)} kN/m²`:''}.</li>`:'')+(r.vent?`<li>Vent (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}, q<sub>p</sub> = ${f(r.vent.qp,3)} kN/m² (z<sub>e</sub> = ${f(r.vent.ze,1)} m).</li>`:'')+'</ul>':vide);
+      x+=T3('Chargement climatique')+(r&&(r.vent||r.neige)?'<ul>'+(r.neige?`<li>Neige (NF EN 1991-1-3 + AN) : région ${h(r.neige.zone)}, s<sub>k</sub> = ${f(r.neige.sk,2)} kN/m²${r.neige.sAd?`, s<sub>Ad</sub> = ${f(r.neige.sAd,2)} kN/m²`:''}.</li>`:'')+(r.vent?`<li>Vent (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}${r.vent.vb0imp?`, v<sub>b,0</sub> = ${r.vent.vb0.toLocaleString('fr-FR',{maximumFractionDigits:2})} m/s imposé par le projet`:''}, q<sub>p</sub> = ${f(r.vent.qp,3)} kN/m² (z<sub>e</sub> = ${f(r.vent.ze,1)} m).</li>`:'')+'</ul>':vide);
       x+=T3('Chargement sismique')+(r&&r.seisme?`<p>NF EN 1998-1 + AN : zone ${r.seisme.zone}, a<sub>g</sub> = ${f(r.seisme.ag,2)} m/s², sol ${h(r.seisme.sol)}.</p>`:vide);
       x+='<p class="pied">Hypothèses détaillées dans la note d\'hypothèses de l\'affaire (outil NH).</p>'; }
     else { const r=C&&C.res; x+=`<p>Hypothèses détaillées dans la note d'hypothèses de l'affaire (outil NH). Synthèse :</p><ul>`+
-      (r&&r.vent?`<li>Vent (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}, q<sub>p</sub> = ${f(r.vent.qp,3)} kN/m² (z<sub>e</sub> = ${f(r.vent.ze,1)} m).</li>`:'')+
+      (r&&r.vent?`<li>Vent (NF EN 1991-1-4 + AN) : zone ${h(r.vent.zone)}${r.vent.vb0imp?`, v<sub>b,0</sub> = ${r.vent.vb0.toLocaleString('fr-FR',{maximumFractionDigits:2})} m/s imposé par le projet`:''}, q<sub>p</sub> = ${f(r.vent.qp,3)} kN/m² (z<sub>e</sub> = ${f(r.vent.ze,1)} m).</li>`:'')+
       (r&&r.neige?`<li>Neige (NF EN 1991-1-3 + AN) : région ${h(r.neige.zone)}, s<sub>k</sub> = ${f(r.neige.sk,2)} kN/m²${r.neige.sAd?`, s<sub>Ad</sub> = ${f(r.neige.sAd,2)} kN/m²`:''}.</li>`:'')+
       (r&&r.seisme?`<li>Séisme (NF EN 1998-1 + AN) : zone ${r.seisme.zone}, a<sub>g</sub> = ${f(r.seisme.ag,2)} m/s², sol ${h(r.seisme.sol)}.</li>`:'')+'</ul>'+(!r&&!G&&!Q?'<p><i>Hypothèses non renseignées (C1, G1, Q1).</i></p>':''); } }
   if(S('crit')){ x+=T2('Critères de vérification')+`<ul><li>ELU : taux de travail ≤ 100 % – résistance des sections (NF EN 1993-1-1 §6.2), stabilité des barres : flambement, déversement, flexion composée (§6.3.1 à §6.3.3, annexe B).</li>
@@ -143,7 +144,7 @@ function rendre(){ sources();
   if(S('concl')){ x+=T2('Conclusion'); const max=synth.reduce((m,s)=>Math.max(m,s[1].r||0),0);
     x+=synth.length?`<table><tr><th>Élément</th><th class="n">Taux maxi</th><th>Critère dimensionnant</th></tr>${synth.map(([e,g])=>`<tr><td>${h(e)}</td><td class="n">${barre(g.r||0)}</td><td class="pied">${h(String(g.n||'').replace(/<[^>]+>/g,''))}</td></tr>`).join('')}</table><p><b style="color:${max<=1?'#1d7a36':'#c0141c'}">${max<=1?'✔ Tous les éléments récapitulés sont vérifiés':'✘ Certains éléments ne sont pas vérifiés'} (taux maxi ${f(max*100,0)} %).</b> Résultats de prédimensionnement à confirmer en phase d'exécution.</p>`:'<p><i>Aucun résultat à récapituler.</i></p>'; }
   if(cpl&&A1&&H&&S('a1')) x+=T2('Annexes')+T3('Hypothèses et limites du modèle A1')+H.hyp;
-  x+=`<p class="pied">Rapport généré par FIP Études (${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''}) le ${new Date().toLocaleString('fr-FR')} – à valider par l'ingénieur responsable de l'affaire.</p>`;
+  x+=`<p class="pied">Rapport généré par METAL CAO 3D Études (${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''}) le ${new Date().toLocaleString('fr-FR')} – à valider par l'ingénieur responsable de l'affaire.</p>`;
   $('rc').innerHTML=x; }
 /* ---------- notes détaillées des supports : moteur S1 (iframe même origine), comme le cahier ---------- */
 let api=null, NSUP=null;
@@ -158,7 +159,7 @@ async function notesSupports(){ const K=CAHIER.existe()?CAHIER.lire():null, L=K?
   for(const T of L){ A.charger(T.etat);
     const confs=$('sConf').value==='toutes'?T.configs:[T.configs.reduce((a,c)=>(c.resume?.taux||0)>(a.resume?.taux||0)?c:a,T.configs[0])];
     for(const c of confs){ $('etatSup').textContent=`⏳ Note ${++i} : ${CAHIER.repere(T,c)}…`; A.appliquerCotes({...(T.cotes0||{}),...(c.cotes||{})});
-      P.push(await A.ndc({...o,sansCommun:true,ident:{repere:CAHIER.repere(T,c),qte:+c.qte||0,lignes:c.lignes||''}})); } }
+      P.push(await A.ndc({...o,sansCommun:true,ident:{repere:CAHIER.repere(T,c),qte:+c.qte||0,lignes:c.lignes||'',filtre:CAHIER.lignesConf(T,c)}})); } }
   NSUP={html:P.map((x,k)=>(k?'<div class="saut" style="break-before:page"></div>':'')+x).join(''),css:A.ndcCSS(),n:P.length,t:Date.now()};
   $('etatSup').textContent=`${P.length} note(s) générée(s) le ${new Date().toLocaleString('fr-FR')}.`; return NSUP; }
 $('genSup').onclick=async()=>{ const b=$('genSup'); b.disabled=true; try{ await notesSupports(); rendre(); }catch(e){ $('etatSup').textContent='Génération impossible : '+e.message; } finally{ b.disabled=false; } };
@@ -166,20 +167,20 @@ $('genSup').onclick=async()=>{ const b=$('genSup'); b.disabled=true; try{ await 
 async function avantExport(){ if(($('niv').value!=='perso'||etat.secs.supdet!==false)&&!NSUP) { try{ await notesSupports(); }catch(e){} } rendre(); }
 async function imprimerRC(){ await avantExport(); const w=window.open('','_blank'); if(!w) return;
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Rapport de calcul</title><link rel="stylesheet" href="../commun/calc.css"><style>${document.querySelector('style').textContent}@page{size:A4;margin:12mm}body{background:#fff}</style></head><body><div class="rc">${$('rc').innerHTML}</div></body></html>`); w.document.close(); setTimeout(()=>w.print(),600); }
-rendre(); PROJET.barre('projet');
+rendre(); PROJET.barre('projet','../');
 </script>
-<script src="../commun/replier.js?v=2.99"></script>
-<script src="../commun/export.js?v=2.99"></script>
+<script src="../commun/replier.js?v=4.03"></script>
+<script src="../commun/export.js?v=4.03"></script>
 <script>EXPORT.init({code:'RC',titre:'Rapport de calcul',excel:false,avant:()=>avantExport(),zones:()=>[document.getElementById('rc')],affaire:()=>IDENT.lire(),nom:()=>{ const K=IDENT.lire(); return K.doc||K.num||'ouvrage'; }});</script>
-<script src="../commun/aide.js?v=2.99"></script>
+<script src="../commun/aide.js?v=4.03"></script>
 <script>AIDE.init({titre:"Aide – RC Rapport de calcul",manuel:"rc",intro:"RC assemble le rapport de calcul de l'ouvrage à partir des résultats enregistrés par les modules : hypothèses (C1, G1, Q1, NH), ossature (A1, futur bâtiment fermé), supportage (cahier, S1) et assemblages (AS1). Modèle simplifié, complet ou au choix ; sortie Word ou PDF.",
-  etapes:[{t:"Identification",html:"Champs de la trame FIP : client, site, projet, phase, N° de document, révision et motif, auteur / vérifié / approuvé, logo du client (page de garde Word) ; « 📌 Archiver l'indice » alimente le tableau des révisions.",cible:"#cIdent"},
+  etapes:[{t:"Identification",html:"Champs de la trame METAL CAO 3D : client, site, projet, phase, N° de document, révision et motif, auteur / vérifié / approuvé, logo du client (page de garde Word) ; « 📌 Archiver l'indice » alimente le tableau des révisions.",cible:"#cIdent"},
     {t:"Sources",html:"État des résultats disponibles dans ce navigateur et liens vers les modules pour les compléter : A1 enregistre à chaque calcul, AS1 par « Ajouter au rapport de calcul ».",cible:"#cSrc"},
     {t:"Contenu",html:"Objet, modèle (simplifié : synthèses et taux ; complet : détail des vérifications ; au choix : sections cochées).",cible:"#cOpt"},
     {t:"Notes des supports",html:"Options des notes détaillées des supports (modèle, configurations, DDC, formules) et génération.",cible:"#cSup"},
     {t:"Assemblages",html:"Liste des attaches enregistrées depuis AS1 ; ✕ pour en retirer une.",cible:"#cAs"}],
-  faq:[{q:"Projeteur et calculateur sur deux postes ?",r:"« ⬇ Exporter le projet » enregistre toutes les données d'affaire du navigateur (cahier, hypothèses, A1, AS1, rapport, identifications) dans un fichier .json ; l'autre poste l'importe (« ⬆ Importer un projet »), fait sa part, puis réexporte. L'import remplace le projet en cours du navigateur. Fichier à conserver sur le réseau FIP / SharePoint."},
-    {q:"Le plan du rapport ?",r:"Celui de la trame FIP des notes de calcul : 1 Introduction, 2 Objectif, 3 Règlements utilisés (déduits des modules employés), 4 Documents de référence, 5 Unités, 6 Caractéristiques des matériaux, 7 Logiciels, 8 Hypothèses de charge (8.1 à 8.4), 9 Critères de vérification, 10 Modèles de calculs, 11 Chargements, 12 Combinaisons, 13 Résultats (globaux, barres, supports, assemblages, descentes de charges), 14 Conclusion, 15 Annexes. Le modèle simplifié omet 5, 6, 7, 11 et 12. Le sommaire Word se met à jour à l'ouverture (accepter la mise à jour des champs)."},
+  faq:[{q:"Projeteur et calculateur sur deux postes ?",r:"« ⬇ Exporter le projet » enregistre toutes les données d'affaire du navigateur (cahier, hypothèses, A1, AS1, rapport, identifications) dans un fichier .json ; l'autre poste l'importe (« ⬆ Importer un projet »), fait sa part, puis réexporte. L'import remplace le projet en cours du navigateur. Fichier à conserver sur le réseau METAL CAO 3D / SharePoint."},
+    {q:"Le plan du rapport ?",r:"Celui de la trame METAL CAO 3D des notes de calcul : 1 Introduction, 2 Objectif, 3 Règlements utilisés (déduits des modules employés), 4 Documents de référence, 5 Unités, 6 Caractéristiques des matériaux, 7 Logiciels, 8 Hypothèses de charge (8.1 à 8.4), 9 Critères de vérification, 10 Modèles de calculs, 11 Chargements, 12 Combinaisons, 13 Résultats (globaux, barres, supports, assemblages, descentes de charges), 14 Conclusion, 15 Annexes. Le modèle simplifié omet 5, 6, 7, 11 et 12. Le sommaire Word se met à jour à l'ouverture (accepter la mise à jour des champs)."},
     {q:"Pourquoi séparer rapport de calcul et cahier de supportage ?",r:"Le cahier gère les supports, le repérage, les quantités et les plans ; le rapport récapitule les calculs de l'ouvrage (ossature, supportage, assemblages) dans un document unique, avec la même identification."},
     {q:"Les notes détaillées des supports ?",r:"Section « Supportage – notes de calcul détaillées » : une note par support type (configuration la plus sollicitée) ou par configuration, simplifiée ou complète, calculée par le moteur S1 à partir du cahier de supportage ; bouton « ⚙ Générer » ou génération automatique à l'export. Le cahier conserve la gestion des supports, les quantités, les plans et le DXF."}]});</script>
 </body>

@@ -164,10 +164,10 @@ const CV = (() => {
     const pente = Math.max(Math.abs(T.a), 5) * Math.PI / 180, sgn = T.a >= 0 ? -1 : 1;
     const el = cas.map(([t, c1, c2], i) => { const X0 = 10 + (i % 2) * 190, Y0 = 34 + Math.floor(i / 2) * 92, w = 150, hh = Math.tan(pente) * w / 2 * sgn * 0.8, ym = Y0 + 42;
       const fl = (xa, xb, ya, yb, c) => { if (!c) return `<text x="${(xa + xb) / 2}" y="${(ya + yb) / 2 - 10}" font-size="9" text-anchor="middle" fill="#5f6670">0</text>`;
-        const n = 4, col = c > 0 ? "#e30009" : "#114088"; let s = ""; for (let k = 0; k < n; k++) { const t2 = (k + 0.5) / n, x = xa + (xb - xa) * t2, y = ya + (yb - ya) * t2, L = 16 * Math.min(Math.abs(c), 2) / 1.3 + 6;
+        const n = 4, col = c > 0 ? "#e30009" : "#17456b"; let s = ""; for (let k = 0; k < n; k++) { const t2 = (k + 0.5) / n, x = xa + (xb - xa) * t2, y = ya + (yb - ya) * t2, L = 16 * Math.min(Math.abs(c), 2) / 1.3 + 6;
           s += c > 0 ? `<line x1="${x}" y1="${y - L - 2}" x2="${x}" y2="${y - 3}" stroke="${col}" stroke-width="1.6"/><path d="M${x - 3},${y - 7} L${x},${y - 2} L${x + 3},${y - 7}z" fill="${col}"/>` : `<line x1="${x}" y1="${y - 2}" x2="${x}" y2="${y - L - 2}" stroke="${col}" stroke-width="1.6"/><path d="M${x - 3},${y - L + 2} L${x},${y - L - 3} L${x + 3},${y - L + 2}z" fill="${col}"/>`; }
         return s + `<text x="${(xa + xb) / 2}" y="${Math.min(ya, yb) - 26}" font-size="9" text-anchor="middle" fill="${col}" font-weight="700">${fxs(c)}</text>`; };
-      return `<text x="${X0}" y="${Y0 - 6}" font-size="9.5" font-weight="700" fill="#114088">${t}</text><polyline points="${X0},${ym} ${X0 + w / 2},${ym + hh} ${X0 + w},${ym}" fill="none" stroke="#171a1e" stroke-width="2.4"/>
+      return `<text x="${X0}" y="${Y0 - 6}" font-size="9.5" font-weight="700" fill="#17456b">${t}</text><polyline points="${X0},${ym} ${X0 + w / 2},${ym + hh} ${X0 + w},${ym}" fill="none" stroke="#171a1e" stroke-width="2.4"/>
         <line x1="${X0 + w / 2}" y1="${ym + hh}" x2="${X0 + w / 2}" y2="${ym + 34}" stroke="#8a929c" stroke-width="2"/>${fl(X0, X0 + w / 2, ym, ym + hh, c1)}${fl(X0 + w / 2, X0 + w, ym + hh, ym, c2)}`; }).join("");
     return `<svg viewBox="0 0 380 220" style="width:100%;max-width:440px">${el}</svg>`;
   }
@@ -190,7 +190,7 @@ const CV = (() => {
   /* ---------- schémas SVG ---------- */
   const COUL = (v) => v === null || v === undefined ? "#eef0f3" : v >= 0 ? `rgba(227,0,9,${Math.min(0.12 + Math.abs(v) / 3, 0.6)})` : `rgba(17,64,136,${Math.min(0.12 + Math.abs(v) / 3, 0.6)})`;
   const fx = (v) => v === null || v === undefined ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",");
-  const fleche = (x, y, txt) => `<g><line x1="${x - 42}" y1="${y}" x2="${x - 6}" y2="${y}" stroke="#0098db" stroke-width="2.4"/><path d="M${x - 6},${y - 5} L${x + 2},${y} L${x - 6},${y + 5}z" fill="#0098db"/><text x="${x - 44}" y="${y - 6}" font-size="10" fill="#0098db" font-weight="700">${txt || "vent"}</text></g>`;
+  const fleche = (x, y, txt) => `<g><line x1="${x - 42}" y1="${y}" x2="${x - 6}" y2="${y}" stroke="#3f8db8" stroke-width="2.4"/><path d="M${x - 6},${y - 5} L${x + 2},${y} L${x - 6},${y + 5}z" fill="#3f8db8"/><text x="${x - 44}" y="${y - 6}" font-size="10" fill="#3f8db8" font-weight="700">${txt || "vent"}</text></g>`;
   function rectZones(X0, Y0, W, H, defs, val) {             // defs : [[zone, x, y, w, h]] en fraction de W, H
     return defs.map(([z, x, y, w, h]) => { const v = val[z];
       return `<rect x="${X0 + x * W}" y="${Y0 + y * H}" width="${w * W}" height="${h * H}" fill="${COUL(v)}" stroke="#171a1e" stroke-width=".8"/>` +
@@ -273,7 +273,7 @@ const CV = (() => {
     const W = 380, H = 210, X0 = 64, X1 = 350, Yb = 112, k = 20, y = (v) => Yb - v * k;
     const x01 = X0 + 0.1 * (X1 - X0), pts = `${X0},${Yb} ${X0},${y(c[1])} ${x01},${y(c[1])} ${x01},${y(c[2])} ${X1},${y(c[3])} ${X1},${Yb}`;
     const xr = X0 + T.X * (X1 - X0);
-    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px"><text x="6" y="14" font-size="11" font-weight="700" fill="#114088">${titre}</text>
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px"><text x="6" y="14" font-size="11" font-weight="700" fill="#17456b">${titre}</text>
       <polygon points="${pts}" fill="${COUL(c[0])}" stroke="#171a1e" stroke-width=".8"/><line x1="${X0}" y1="${Yb}" x2="${X1}" y2="${Yb}" stroke="#171a1e" stroke-width="2.5"/>
       <text x="${X0 - 3}" y="${y(c[1]) + (c[1] >= 0 ? 4 : 0)}" font-size="10" text-anchor="end" font-weight="700">c₁ ${fx(c[1])}</text><text x="${x01 + 4}" y="${y(c[2]) + (c[2] >= 0 ? -4 : 12)}" font-size="10" font-weight="700">c₂ ${fx(c[2])}</text><text x="${X1 - 2}" y="${y(c[3]) + (c[3] >= 0 ? -4 : 12)}" font-size="10" text-anchor="end" font-weight="700">c₃ ${fx(c[3])}</text>
       <line x1="${xr}" y1="${Yb - 8}" x2="${xr}" y2="${Yb + 8}" stroke="#e30009" stroke-width="2.5"/><text x="${xr + 4}" y="${c[0] >= 0 ? Yb + 20 : Yb - 12}" font-size="10" fill="#e30009" font-weight="700">c<tspan font-size="7" dy="2">f</tspan><tspan dy="-2"> ${fx(c[0])} à X·d = ${String(T.X).replace(".", ",")}·d</tspan></text>

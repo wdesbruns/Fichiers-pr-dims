@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=2.99"></script>
-<script src="../commun/data/tuyauterie.js?v=2.99"></script>
+<script src="../commun/auth.js?v=4.03"></script>
+<script src="../commun/suivi.js?v=4.03"></script>
+<script src="../commun/projet.js?v=4.03"></script>
+<script src="../commun/data/tuyauterie.js?v=4.03"></script>
 <script>calcProteger("../");</script>
-<title>FIP Études — T1 Portée de tuyauterie</title>
-<link rel="icon" href="../commun/img/picto-fip.png">
+<title>METAL CAO 3D Études — T1 Portée de tuyauterie</title>
+<link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Charte FIP : bleu #114088 · rouge #e30009 · ciel #0098db */
-  --fip-bleu:#114088; --fip-rouge:#e30009; --fip-ciel:#0098db;
+  /* Charte METAL CAO 3D : bleu #17456b · rouge #e30009 · ciel #3f8db8 */
+  --mc-bleu:#17456b; --mc-orange:#d9640a; --mc-rouge:#e30009; --mc-ciel:#3f8db8;
   --bg:#f4f6f9; --card:#ffffff; --ink:#171a1e; --muted:#5f6670; --line:#dfe3ea;
-  --accent:#114088; --accent-soft:#eaf1fa; --ok:#1d8a3a; --ok-soft:#e6f4ea;
+  --accent:#17456b; --accent-soft:#eaf1fa; --ok:#1d8a3a; --ok-soft:#e6f4ea;
   --warn:#9a6200; --warn-soft:#fdf2dc; --bad:#e30009; --bad-soft:#fde8e8;
   --gov:#fdecec; --panel:#f7f8fa;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter","Lato",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-header{padding:12px 16px;border-bottom:3px solid var(--fip-bleu);background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding:12px 16px;border-bottom:3px solid var(--mc-bleu);background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 header h1{font-size:19px;margin:0;flex:1 1 auto;color:var(--ink)}
 header h1 .code{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400;margin-right:6px}
 header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding-right:12px;border-right:1px solid var(--line)}
 header .brand img{height:30px}
-header .brand span{font-weight:900;color:var(--fip-bleu);font-size:14px;line-height:1.1}
-header .brand em{font-style:normal;color:var(--fip-rouge);display:block}
+header .brand span{font-weight:900;color:var(--mc-bleu);font-size:14px;line-height:1.1}
+header .brand em{font-style:normal;color:var(--mc-orange);display:block}
 header .sub{color:var(--muted);font-size:12px}
 button{font:inherit;font-weight:700;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
 header a.back{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
@@ -38,11 +40,11 @@ main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;padding
 @media (max-width:900px){main{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px;overflow-x:auto}
 main>*{min-width:0}
-.card h2{font-size:15px;margin:0 0 10px;color:var(--fip-bleu);text-transform:uppercase;letter-spacing:.05em;font-size:13px;border-left:3px solid var(--fip-rouge);padding-left:8px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--mc-bleu);text-transform:uppercase;letter-spacing:.05em;font-size:13px;border-left:3px solid var(--mc-orange,#d9640a);padding-left:8px}
 .card h3{font-size:13px;margin:14px 0 6px}
 label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
 input,select{width:100%;font:inherit;padding:6px 8px;border:1px solid #cfd4db;border-radius:5px;background:#fff;color:#1f6fd1;font-weight:600}
-input:focus,select:focus{outline:none;border-color:var(--fip-bleu);box-shadow:0 0 0 3px rgba(17,64,136,.18)}
+input:focus,select:focus{outline:none;border-color:var(--mc-bleu);box-shadow:0 0 0 3px rgba(17,64,136,.18)}
 #form .card h2::after{content:"champs bleus à renseigner";float:right;text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted);font-weight:400;display:none}
 #form .card:first-child h2::after{display:inline}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -58,18 +60,18 @@ th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertic
 th{color:var(--muted);font-weight:600;font-size:12px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.gov td{background:var(--gov);font-weight:700}
-tr.gov td:first-child{box-shadow:inset 3px 0 0 var(--fip-rouge)}
+tr.gov td:first-child{box-shadow:inset 3px 0 0 var(--mc-rouge)}
 .badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600}
 .b-ok{background:var(--ok-soft);color:var(--ok)}
 .b-warn{background:var(--warn-soft);color:var(--warn)}
 .b-jaune{background:#fff3c4;color:#7a5d00}.msg.jaune{background:#fff6d1;color:#6b5200;border-left:3px solid #d4a300}
 .b-bad{background:var(--bad-soft);color:var(--bad)}
-.b-gov{background:var(--fip-rouge);color:#fff}
+.b-gov{background:var(--mc-rouge);color:#fff}
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:6px}
 .kpi{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg)}
-.kpi .v{font-size:22px;font-weight:900;color:var(--fip-bleu)}
+.kpi .v{font-size:22px;font-weight:900;color:var(--mc-bleu)}
 .kpi .l{font-size:12px;color:var(--muted)}
-.kpi.main{border-color:var(--fip-bleu);background:var(--accent-soft);border-left:4px solid var(--fip-bleu)}
+.kpi.main{border-color:var(--mc-bleu);background:var(--accent-soft);border-left:4px solid var(--mc-bleu)}
 .msg{padding:8px 10px;border-radius:6px;margin:6px 0;font-size:13px}
 .msg.warn{background:var(--warn-soft);color:var(--warn)}
 .msg.bad{background:var(--bad-soft);color:var(--bad)}
@@ -86,7 +88,7 @@ svg text{fill:var(--ink);font-family:inherit}
   header,#form,.noprint{display:none!important}
   main{display:block;padding:0}
   .card{border:1px solid #999;break-inside:avoid;margin-bottom:8px;padding:8px;overflow:visible}
-  .printhead{display:block;border-bottom:3px solid var(--fip-bleu);margin-bottom:8px;padding-bottom:6px;overflow:hidden}
+  .printhead{display:block;border-bottom:3px solid var(--mc-bleu);margin-bottom:8px;padding-bottom:6px;overflow:hidden}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   input,select{background:#fff}
   .kpi{background:#fff}
@@ -96,7 +98,7 @@ svg text{fill:var(--ink);font-family:inherit}
 </head>
 <body>
 <header>
-  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-fip.png" alt="FIP"><span>FIP<em>Études</em></span></a>
+  <a href="../accueil.html" class="brand" title="Retour à l'accueil"><img src="../commun/img/picto-metal-cao-3d.png" alt="METAL CAO 3D"><span>METAL CAO<em>3D Études</em></span></a>
   <a href="../accueil.html" class="back" title="Retour à l'accueil">← Accueil</a>
   <div style="flex:1 1 auto">
     <h1><span class="code">T1</span>Portée maximale entre supports de tuyauterie</h1>
@@ -175,6 +177,10 @@ svg text{fill:var(--ink);font-family:inherit}
     <label>Conditions d'appui (modèle de poutre)</label>
     <select id="model"></select>
     <h3>Critères</h3>
+    <label>Type de réseau (règle les critères ci-dessous)</label>
+    <select id="reseau"></select>
+    <div id="penteBox" style="display:none"><label>Pente de la ligne (%)</label><input id="pente" type="number" step="0.1" min="0.1" value="1"></div>
+    <div id="reseauNote" class="msg info small"></div>
     <label class="chk"><input type="checkbox" id="cS" checked disabled> Contrainte longitudinale soutenue (toujours vérifiée)</label>
     <label class="chk"><input type="checkbox" id="cD1" checked> Flèche absolue ≤ <input id="dlim" type="number" step="0.5" value="2.5" style="width:70px"> mm</label>
     <label class="chk"><input type="checkbox" id="cD2"> Flèche relative ≤ L / <input id="dratio" type="number" step="50" value="500" style="width:70px"></label>
@@ -185,7 +191,7 @@ svg text{fill:var(--ink);font-family:inherit}
 <!-- ======================= RÉSULTATS ======================= -->
 <section id="results">
   <div class="printhead">
-    <img src="../commun/img/logo-fip.png" alt="FIP">
+    <img src="../commun/img/logo-metal-cao-3d.png" alt="METAL CAO 3D">
     <strong>Note de calcul — portée entre supports de tuyauterie</strong><br>
     <span id="phInfo"></span>
   </div>
@@ -239,9 +245,16 @@ function initUI(){
   $('dn').value=PIPES.findIndex(p=>p.dn===100);
   MATS.forEach(m=>$('mat').add(new Option(m.name,m.id)));
   $('mat').value='P265GH';
-  FLUIDS.forEach((f,i)=>$('fluid').add(new Option(f.n+(f.r!==null?` (${f.r} kg/m³)`:''),i)));
+  FLUIDS_ORDRE.forEach(i=>{const f=FLUIDS[i];$('fluid').add(new Option(f.n+(f.r!==null?` (${f.r} kg/m³)`:''),i));});
   $('fluid').value=0; $('rhof').value=1000;
   Object.entries(MODELS).forEach(([k,m])=>$('model').add(new Option(m.n,k)));
+  RESEAUX_T1.forEach(r=>$('reseau').add(new Option(r.n,r.id)));
+  $('reseau').value='liq';
+  $('reseau').onchange=()=>{appliquerReseau();calc()};
+  $('pente').oninput=()=>{appliquerReseau();calc()};
+  // un critère modifié à la main fait passer le type de réseau sur « Personnalisé » (avant le recalcul)
+  ['cD1','cD2','cF','dlim','dratio','fmin'].forEach(id=>$(id).addEventListener('input',()=>{$('reseau').value='perso';appliquerReseau()}));
+  appliquerReseau();
   fillSch('40');
   $('dn').onchange=()=>{fillSch($('sch').value);calc()};
   $('sch').onchange=()=>{setPipe();calc()};
@@ -251,7 +264,7 @@ function initUI(){
     if(m.fam==='F'&&/S$/.test($('sch').value)) {fillSch('40');}
     calc();};
   $('fluid').onchange=()=>{const f=FLUIDS[$('fluid').value];if(f.r!==null)$('rhof').value=f.r;calc()};
-  $('rhof').oninput=()=>{const f=FLUIDS[$('fluid').value];if(f.r!==null&&+$('rhof').value!==f.r)$('fluid').value=FLUIDS.length-1;calc()};
+  $('rhof').oninput=()=>{const f=FLUIDS[$('fluid').value];if(f.r!==null&&+$('rhof').value!==f.r)$('fluid').value=FLUIDS.findIndex(x=>x.r===null);calc()};
   document.querySelectorAll('input,select').forEach(el=>{if(!el.onchange&&!el.oninput)el.addEventListener('input',calc)});
   document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{$('spanBox').style.display=mode()==='check'?'block':'none';calc()}));
   $('D').oninput=$('en').oninput=()=>{$('dn').value='custom';fillSch();calc()};
@@ -270,15 +283,27 @@ function setPipe(){
   const p=PIPES[$('dn').value];$('D').value=p.od;$('en').value=p.s[$('sch').value];
 }
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
+const reseau=()=>RESEAUX_T1.find(r=>r.id===$('reseau').value)||RESEAUX_T1[0];
+/* Type de réseau → critères actifs et limites (base : RESEAUX_T1, commun/data/tuyauterie.js). « Personnalisé » ne touche à rien. */
+function appliquerReseau(){
+  const r=reseau();
+  $('penteBox').style.display=r.d2===true?'block':'none';
+  if(r.id!=='perso'){
+    $('cD1').checked=r.d1!=null; if(r.d1!=null)$('dlim').value=r.d1;
+    $('cD2').checked=!!r.d2; if(r.d2)$('dratio').value=Math.round(T1_RATIO_PENTE(num('pente',1)));
+    $('cF').checked=r.f!=null; if(r.f!=null)$('fmin').value=r.f;
+  }
+  $('reseauNote').innerHTML=r.note+(r.ex?`<br><span class="note">Exemples : ${r.ex}.</span>`:'');
+}
 
 /* ======================== CALCUL ======================== */
 function allowable(m,T,code){
   const rp=interp(T,m.rp), rp20=m.rp[0];
   if(code==='CODETI'){
-    if(m.fam==='A'&&m.rp1){const r1=interp(T,m.rp1);return{f:r1/1.5,txt:`f = R<sub>p1,0,t</sub>/1,5 = ${fmt(r1,0)}/1,5`,ref:'EN 13480-3 §5.2.2.2 (aciers austénitiques, A ≥ 30 %) ; CODETI Div.1 Partie C, contraintes nominales de calcul'};}
-    if(m.fam==='A'){return{f:rp/1.5,txt:`f = R<sub>p0,2,t</sub>/1,5 = ${fmt(rp,0)}/1,5 (R<sub>p1,0</sub> non disponible, conservatif)`,ref:'EN 13480-3 §5.2.2.2 (approche conservative)'};}
+    if(m.fam==='A'&&m.rp1){const r1=interp(T,m.rp1);return{f:r1/1.5,txt:`f = R<sub>p1,0,t</sub>/1,5 = ${fmt(r1,0)}/1,5`,ref:'NF EN 13480-3:2024 §5.2.2.1, éq. (5.2.2-1) (aciers austénitiques, A ≥ 35 % ; pour 30 % ≤ A < 35 %, éq. (5.2.2-2) : min(R<sub>p1,0,t</sub>/1,5 ; R<sub>m,t</sub>/2,4)) ; CODETI Div.1 Partie C, contraintes nominales de calcul'};}
+    if(m.fam==='A'){return{f:rp/1.5,txt:`f = R<sub>p0,2,t</sub>/1,5 = ${fmt(rp,0)}/1,5 (R<sub>p1,0</sub> non disponible, conservatif)`,ref:'NF EN 13480-3:2024 §5.2.2.1 (approche conservative)'};}
     const f=Math.min(rp/1.5,m.Rm/2.4);
-    return{f,txt:`f = min(R<sub>eH,t</sub>/1,5 ; R<sub>m</sub>/2,4) = min(${fmt(rp,0)}/1,5 ; ${m.Rm}/2,4)`,ref:'EN 13480-3 §5.2.2.1 (aciers non austénitiques) ; CODETI Div.1 Partie C, contraintes nominales de calcul'};
+    return{f,txt:`f = min(R<sub>eH,t</sub>/1,5 ; R<sub>m</sub>/2,4) = min(${fmt(rp,0)}/1,5 ; ${m.Rm}/2,4)`,ref:'NF EN 13480-3:2024 §5.2.1.1, éq. (5.2.1-1) (aciers autres qu\'austénitiques) ; CODETI Div.1 Partie C, contraintes nominales de calcul'};
   }
   if(m.fam==='A'){const f=Math.min(m.Rm/3,2/3*rp20,0.9*rp);
     return{f,txt:`S<sub>h</sub> ≈ min(S<sub>T</sub>/3 ; 2/3·S<sub>Y</sub> ; 0,9·S<sub>Y,T</sub>) = min(${m.Rm}/3 ; 2/3·${rp20} ; 0,9·${fmt(rp,0)})`,ref:'ASME B31.3 §302.3.2(d)(e). Approximation : retenir de préférence la valeur du Tableau A-1'};}
@@ -308,9 +333,9 @@ function computeCase(inp,cas){
   const freq=L=>Math.PI/(2*L*L)*Math.sqrt(cas.E*1e9*I*1e-12/(cas.mtot+1e-9));
   const crit=[];
   crit.push({k:'S',n:'Contrainte longitudinale soutenue',lim:cas.f,unit:'MPa',val:sig,L:bisect(sig,cas.f),
-    ref:inp.code==='CODETI'?'EN 13480-3 §12.3.2, éq. (12.3.2-1) ; CODETI Div.1 Partie C, charges permanentes':'ASME B31.3 §302.3.5(c) et §320'});
+    ref:inp.code==='CODETI'?'NF EN 13480-3:2024 §12.3.2, éq. (12.3.2-1), terme de pression pris sous la forme p·d<sub>o</sub>/(4e) (conservatif) ; CODETI Div.1 Partie C, charges permanentes':'ASME B31.3 §302.3.5(c) et §320'});
   if(inp.cD1)crit.push({k:'D1',n:'Flèche absolue',lim:inp.dlim,unit:'mm',val:def,L:bisect(def,inp.dlim),ref:'Limite fixée par le projet (2,5 mm = base du Tableau 121.5 de l\'ASME B31.1)'});
-  if(inp.cD2){const r=L=>def(L)/(L*1000/inp.dratio);crit.push({k:'D2',n:`Flèche relative L/${inp.dratio}`,lim:1,unit:'',val:def,valLim:L=>L*1000/inp.dratio,L:bisect(r,1),ratioFn:r,ref:'Limite fixée par le projet'});}
+  if(inp.cD2){const r=L=>def(L)/(L*1000/inp.dratio);crit.push({k:'D2',n:`Flèche relative L/${inp.dratio}`,lim:1,unit:'',val:def,valLim:L=>L*1000/inp.dratio,L:bisect(r,1),ratioFn:r,ref:inp.pente?`Ligne en pente ${fmt(inp.pente,2)} % : δ ≤ i·L/4 (rotation d'appui 3,2·δ/L inférieure à la pente, pas de poche)`:'Limite fixée par le projet'});}
   if(inp.cF){const inv=L=>1/freq(L);crit.push({k:'F',n:'Fréquence propre f₁',lim:inp.fmin,unit:'Hz',val:freq,L:bisect(inv,1/inp.fmin),inverse:true,ref:'f₁ = (π/2L²)·√(EI/m), mode fondamental d\'une travée sur appuis simples (pratique : f₁ ≥ 3 à 5 Hz)'});}
   return{I,Z,q,sigP,crit,sig,def,freq};
 }
@@ -321,7 +346,7 @@ function calc(){
   const mod=MODELS[$('model').value];
   const D=num('D'),en=num('en'),c=num('c'),tol=num('tol'),T=num('T',20),Pbar=num('P');
   const ec=en*(1-tol/100)-c;
-  const inp={code,D,en,ec,mod,Pmpa:Pbar/10,Ppt:num('Ppt'),cD1:$('cD1').checked,dlim:num('dlim',2.5),cD2:$('cD2').checked,dratio:num('dratio',500),cF:$('cF').checked,fmin:num('fmin',4)};
+  const inp={code,D,en,ec,mod,Pmpa:Pbar/10,Ppt:num('Ppt'),cD1:$('cD1').checked,dlim:num('dlim',2.5),cD2:$('cD2').checked,dratio:num('dratio',500),cF:$('cF').checked,fmin:num('fmin',4),pente:reseau().d2===true?num('pente'):0};
   const rhof=num('rhof'),ti=num('ti'),rhoi=num('rhoi'),qadd=num('qadd');
   const msgs=[];
   if(!(D>0&&en>0&&ec>0&&2*en<D)){$('resMain').innerHTML='<div class="msg bad">Géométrie invalide : vérifier D, e<sub>n</sub>, c et la tolérance.</div>';return;}
@@ -361,6 +386,8 @@ function calc(){
     cr.valAt=valAt;cr.limAt=limAt;cr.ratio=ratio;
   }));
   if(res[0].sigP>=fT)msgs.push(['bad','La contrainte de pression seule P·D/(4e) atteint ou dépasse l\'admissible : l\'épaisseur est insuffisante vis-à-vis de la pression.']);
+  if(reseau().d2===true&&!(num('pente')>0))msgs.push(['bad','Ligne en pente : saisir une pente strictement positive (en %).']);
+  if(!inp.cD1&&!inp.cD2)msgs.push(['warn','Aucun critère de flèche actif : la portée n\'est limitée que par la contrainte'+(inp.cF?' et la fréquence':'')+'. À réserver aux lignes sans exigence de vidange ni d\'aspect.']);
   if(Lmax>=59.9)msgs.push(['info','Portée > 60 m : aucun critère actif n\'est limitant dans la plage étudiée.']);
 
   // ---- réactions (kN) à la portée retenue
@@ -391,7 +418,7 @@ function render(o){
     h+=`<div class="kpi"><div class="l">Portée maxi admissible</div><div class="v">${fmt(o.Lmax,2)} m</div></div>`;
   }else{
     h+=`<div class="kpi main"><div class="l">Portée maximale L<sub>max</sub></div><div class="v">${fmt(o.Lmax,2)} m</div><div class="l">retenue (arrondie) : <b>${fmt(o.Lret,1)} m</b></div></div>`;
-    h+=`<div class="kpi"><div class="l">Critère dimensionnant</div><div class="v" style="font-size:16px;color:var(--fip-rouge)">▲ ${o.gov.n}</div><span class="badge b-gov">${o.gov.cas.n}</span></div>`;
+    h+=`<div class="kpi"><div class="l">Critère dimensionnant</div><div class="v" style="font-size:16px;color:var(--mc-rouge)">▲ ${o.gov.n}</div><span class="badge b-gov">${o.gov.cas.n}</span></div>`;
   }
   h+=`<div class="kpi"><div class="l">Descente de charge maxi sur appui intermédiaire (L = ${fmt(o.Lret,2)} m)</div><div class="v">${fmt(o.Rint.vide+Math.max(o.Rint.fl,o.doHydro?o.Rint.wat:0)+o.Ppt,2)} kN</div></div>`;
   h+=`</div>`;
@@ -435,7 +462,7 @@ function render(o){
   const r0=o.res[0];
   t+=`<h3>Détail : contrainte longitudinale soutenue</h3>
   <div class="small">${o.code==='CODETI'
-    ?`σ<sub>1</sub> = p<sub>c</sub>·d<sub>o</sub>/(4·e) + 0,75·i·M<sub>A</sub>/Z ≤ f<sub>h</sub>, avec 0,75·i ≥ 1, donc facteur 1 pour un tube droit (EN 13480-3 §12.3.2)`
+    ?`σ<sub>1</sub> = p<sub>c</sub>·d<sub>o</sub>/(4·e) + 0,75·i·M<sub>A</sub>/Z ≤ f<sub>h</sub>, avec 0,75·i ≥ 1, donc facteur 1 pour un tube droit (NF EN 13480-3:2024 §12.3.2). L'édition 2024 écrit le terme de pression i<sub>QA</sub>·Q<sub>xA</sub>/A<sub>c</sub> avec Q<sub>xA</sub> = p<sub>c</sub>·π·d<sub>i</sub>²/4 pour un tube droit sans compensateur, soit p<sub>c</sub>·d<sub>i</sub>²/(d<sub>o</sub>² − d<sub>i</sub>²), un peu inférieur à p<sub>c</sub>·d<sub>o</sub>/(4e) : T1 garde la forme p·d<sub>o</sub>/(4e), du côté de la sécurité ; f<sub>f</sub> = min(f ; f<sub>cr</sub>), hors fluage ici.`
     :`S<sub>L</sub> = P·D/(4·t) + M/Z ≤ S<sub>h</sub>, avec t = T − c (ASME B31.3 §302.3.5(c))`}<br>
   M = k<sub>M</sub>·q·L² + P·L/4 &nbsp;avec k<sub>M</sub> = ${fmt(o.mod.kM,4)} &nbsp;·&nbsp; σ<sub>pression</sub> = ${fmt(o.inp.Pmpa,2)}×${o.D}/(4×${fmt(o.ec,2)}) = <b>${fmt(r0.sigP,1)} MPa</b><br>
   Z (épaisseur e = ${fmt(o.ec,2)} mm) = ${fmt(r0.Z/1000,2)} cm³ · I (e<sub>n</sub>) = ${fmt(r0.I/1e4,1)} cm⁴<br>
@@ -467,14 +494,15 @@ function render(o){
   <tr><td>Matériau</td><td>${o.m.name} : R<sub>m</sub> = ${o.m.Rm} MPa, R<sub>p0,2</sub>(${o.T} °C) = ${fmt(interp(o.T,o.m.rp),0)} MPa${o.m.rp1?`, R<sub>p1,0</sub>(${o.T} °C) = ${fmt(interp(o.T,o.m.rp1),0)} MPa`:''}, E = ${fmt(o.ET,0)} GPa</td></tr>
   <tr><td>Conditions</td><td>T = ${o.T} °C, P = ${o.Pbar} bar</td></tr>
   <tr><td>Fluide</td><td>${FLUIDS[$('fluid').value].n} : ρ = ${o.rhof} kg/m³</td></tr>
-  <tr><td>Modèle</td><td>${o.mod.n}. ${o.mod.src}</td></tr></table>`;
+  <tr><td>Modèle</td><td>${o.mod.n}. ${o.mod.src}</td></tr>
+  <tr><td>Type de réseau</td><td>${reseau().n}${o.inp.pente?` : pente ${fmt(o.inp.pente,2)} %`:''}. Critères actifs : contrainte soutenue${o.inp.cD1?`, flèche absolue ≤ ${o.inp.dlim} mm`:''}${o.inp.cD2?`, flèche relative ≤ L/${o.inp.dratio}`:''}${o.inp.cF?`, fréquence propre ≥ ${o.inp.fmin} Hz`:''}.<div class="note">${reseau().note}</div></td></tr></table>`;
 
   // ---------- Notes
   $('resNotes').innerHTML=`<h2>Hypothèses et limites</h2><ul class="small">
   <li>Tube droit horizontal, travées égales, sans coude ni té dans la travée. Pour un coude entre deux supports, la pratique est de réduire la portée d'environ 25 %.</li>
   <li>Contrainte : seules les charges permanentes (poids et pression) sont prises en compte. La dilatation (EN 13480-3 §12.3.4, B31.3 §319), le séisme et le vent relèvent d'un calcul de flexibilité (CAESAR II, ROHR2…).</li>
   <li>Z est calculé avec l'épaisseur e<sub>n</sub> − c (et la tolérance si elle est saisie) ; I et les masses avec l'épaisseur nominale.</li>
-  <li>Cas « rempli d'eau » : admissible à 20 °C, pression d'épreuve non cumulée (simplification). En toute rigueur, vérifier selon EN 13480-5 / B31.3 §345.</li>
+  <li>Cas « rempli d'eau » : admissible à 20 °C, pression d'épreuve non cumulée (simplification). En toute rigueur (NF EN 13480-3:2024 §12.3.2, dernier alinéa), l'éq. (12.3.2-1) se vérifie avec p<sub>test</sub> (EN 13480-5:2024) et f<sub>f</sub> remplacé par 95 % R<sub>eH</sub> à la température d'essai ; ASME : B31.3 §345.</li>
   <li>Fréquence : la masse de la charge ponctuelle n'est pas incluse.</li>
   <li>Les caractéristiques matériaux et les dimensions de la base sont <b>indicatives</b>. Les contrôler sur les normes produit (EN 10216-2/-5, ASME BPVC II-D, B36.10M/B36.19M) et dans l'édition du CODETI applicable. En ASME, saisir de préférence la valeur S<sub>h</sub> du Tableau A-1 de la B31.3 dans le champ « contrainte admissible imposée ».</li>
   <li>Dans le CODETI Div.1, les règles correspondantes se trouvent en Partie C (calcul), avec la même structure de formules que l'EN 13480-3. Les numéros de paragraphe varient selon l'édition et sont à vérifier.</li></ul>`;
@@ -519,12 +547,12 @@ function schemaSVG(o){
 
 initUI();calc();
 </script>
-<script src="../commun/cahier.js?v=2.99"></script>
+<script src="../commun/cahier.js?v=4.03"></script>
 <script>CAHIER.remplir({affaire:'affaire',auteur:'realise'});</script>
-<script src="../commun/replier.js?v=2.99"></script>
-<script src="../commun/aide.js?v=2.99"></script>
-<script src="aide-t1.js?v=2.99"></script>
-<script src="../commun/export.js?v=2.99"></script>
+<script src="../commun/replier.js?v=4.03"></script>
+<script src="../commun/aide.js?v=4.03"></script>
+<script src="aide-t1.js?v=4.03"></script>
+<script src="../commun/export.js?v=4.03"></script>
 <script>EXPORT.init({code:'T1',titre:'Portée maximale entre supports de tuyauterie',
   zones:()=>[...document.querySelectorAll('#results > .card')], donnees:()=>[document.getElementById('form')],
   avant:()=>calc(), nom:()=>document.getElementById('ligne').value||document.getElementById('affaire').value});</script>

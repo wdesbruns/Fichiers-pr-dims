@@ -92,7 +92,7 @@ const CH = (() => {
     ["E2", "E2 – usage industriel (valeur du projet)", null, null, "projet", 1.0, 0.9, 0.8, "§6.3.2.3 : charges définies par le projet (process, équipements, chariots)"],
     ["F", "F – circulation et stationnement, véhicules ≤ 30 kN", 2.3, 15, "2 × 100 × 100 mm", 0.7, 0.7, 0.6, "Tab. 6.8(NF) – effets dynamiques couverts jusqu'à 20 km/h ; αA, αn applicables"],
     ["G", "G – circulation et stationnement, véhicules 30 à 160 kN", 5.0, 90, "2 × 200 × 200 mm", 0.7, 0.5, 0.3, "Tab. 6.8(NF) – effets dynamiques couverts jusqu'à 10 km/h ; véhicules lourds à spécifier pour le projet (AN 1.1(5))"],
-    ["PASS", "Passerelle, plate-forme industrielle (NF EN ISO 14122-2)", 2.0, 1.5, "200 × 200 mm", 0.7, 0.7, 0.6, "NF EN ISO 14122-2 §4.2 (minimum ; à majorer selon l'exploitation) ; passerelles industrielles hors machines : NF E 85-014 (non intégrée, valeurs à vérifier) ; ψ assimilés à C"],
+    ["PASS", "Passerelle, plate-forme industrielle (NF E 85-014, NF EN ISO 14122-2)", 2.0, 1.5, "200 × 200 mm", 0.7, 0.7, 0.6, "NF E 85-014 §4.5 (installations industrielles) et NF EN ISO 14122-2 §4.2.5 (accès aux machines) : mêmes valeurs, minimales, à convenir avec le client et à majorer selon l'exploitation ; ψ assimilés à C"],
     ["ESC-I", "Escalier et palier industriels – NF E 85-015", 2.0, 1.0, "100 × 100 mm", 0.7, 0.7, 0.6, "NF E 85-015 §5.1.2.1 ; marches : 1,5 kN sur 100 × 100 mm (§5.1.2.2) ; flèche du limon ≤ L/300 ; ψ assimilés à C"],
     ["ESC-I1", "Escalier industriel d'accès occasionnel, une seule personne de front – NF E 85-015", 1.5, 1.0, "100 × 100 mm", 0.7, 0.7, 0.6, "NF E 85-015 §5.1.2.1 (valeurs réduites) ; marches §5.1.2.2 ; ψ assimilés à C"],
     ["H-et", "H – toiture inaccessible sauf entretien, pente < 15 % avec étanchéité", 0.8, 1.5, "sur 10 m² (q) ; 50 × 50 mm (Q)", 0, 0, 0, "Tab. 6.10(NF) ; q et Q non simultanés ; non cumulée avec neige et vent (AN)"],
@@ -101,10 +101,10 @@ const CH = (() => {
     ["I-pays", "I – toiture accessible avec aménagement paysager", 3.0, null, "projet", 0.7, 0.7, 0.6, "AN §6.3.4.1 : minimum recommandé 3 kN/m² (Qk selon l'usage)"],
     ["perso", "Valeur du projet (cahier des charges)", null, null, "projet", 0.7, 0.7, 0.6, "Cahier des charges du maître d'ouvrage"],
   ].map(([c, n, qk, Qk, aire, p0, p1, p2, ref, verif]) => ({ c, n, qk, Qk, aire, psi: [p0, p1, p2], ref, verif: !!verif }));
-  /* charges horizontales sur garde-corps et parois : Tab. 6.12(NF) ; industrie NF E 85-015 §7.3.2 (vérifié) ; machines spéciales NF EN ISO 14122-3 §8.2.2 (vérifié) */
+  /* charges horizontales sur garde-corps et parois : Tab. 6.12(NF) ; industrie NF E 85-015 §7.3.2 (vérifié) ; machines spéciales NF EN ISO 14122-3 §8.2.2 (vérifié) ; bâtiment NF P 01-012:2024 §7.1 (vérifié en 3.93) */
   const GARDE_CORPS = [
     ["A", "Catégorie A (habitation)", 0.6, "Tab. 6.12(NF)"], ["B", "Catégories B et C1", 0.6, "Tab. 6.12(NF)"], ["C", "Catégories C2 à C4 et D", 1.0, "Tab. 6.12(NF)"], ["C5", "Catégorie C5 (foules)", 3.0, "Tab. 6.12(NF)"], ["E", "Catégorie E (stockage) – minimum", 2.0, "Tab. 6.12(NF) NOTE 1 : valeur minimale selon la destination"],
-    ["P01", "Garde-corps de bâtiment – NF P 01-012 (valeur de la norme à saisir)", null, "NF P 01-012", true],
+    ["P01", "Garde-corps de bâtiment – NF P 01-012 (2024) : qk selon la catégorie d'usage (0,6 / 1,0 / 3,0, à saisir)", null, "NF P 01-012 (nov. 2024) §7.1.1 Tab. 2 : q_k = 0,6 kN/m (A, B), 1,0 (C1 à C4, D), 3,0 (C5), identiques au Tab. 6.12(NF), appliqués à 1,0 m au-dessus de la zone d'activité ; §7.1.2 : 0,27 kN ponctuel vers l'intérieur au milieu de la travée ; §7.1.3 : 0,67 kN vertical sur la lisse haute ; §7.1 : vérification élastique sous γq = 1,5 et γm du matériau, ancrages compris ; chocs : NF P 01-013"],
     ["E85", "Garde-corps industriel – NF E 85-015 (30 daN/m)", 0.3, "NF E 85-015 §7.3.2.1 : Fmin,ser = 300·L N (flèche < 30 mm, résiduelle ≤ 3 mm) ; §7.3.2.2 : Fult = γM1 × 1,5 × Fmin,ser = 1,725 Fmin,ser (γM1 = 1,15 à défaut) ; §7.3.4 (calcul) : flèche ≤ 30 mm sous 1,2 Fmin,ser, comportement élastique sous 1,2 Fult"],
     ["ISO", "Accès aux machines (machine spéciale) – NF EN ISO 14122-3 (30 daN/m)", 0.3, "NF EN ISO 14122-3 §8.2.2 : FU = 300 N/m × L (flèche ≤ 30 mm) ; FS = 1,75 FU = 525 N/m × L"],
     ["perso", "Valeur du projet", null, "Cahier des charges"],
@@ -144,7 +144,7 @@ const CH = (() => {
       <pattern id="pIso" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0,4 Q4,0 8,4 T16,4" fill="none" stroke="#c59b00" stroke-width="1"/></pattern>
       <pattern id="pBet" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#6b7480"/><circle cx="6" cy="6" r="0.6" fill="#6b7480"/></pattern>
       <pattern id="pBois" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0,3 Q5,0 10,3" fill="none" stroke="#9b6b3c"/></pattern></defs>`;
-    s += `<text x="${x0}" y="16" font-weight="700" fill="#114088">${esc(titre || "Coupe du complexe")}</text>`;
+    s += `<text x="${x0}" y="16" font-weight="700" fill="#17456b">${esc(titre || "Coupe du complexe")}</text>`;
     let y = 30; const lbl = [];
     vis.forEach((l) => { const h = hEp(l), m = motif(l.m.fam);
       if (m === "tole") { let d = `M${x0},${y + h}`; for (let x = x0; x < x0 + w; x += 30) d += ` L${x + 6},${y + h} L${x + 10},${y + 2} L${x + 20},${y + 2} L${x + 24},${y + h}`; s += `<rect x="${x0}" y="${y}" width="${w}" height="${h}" fill="#eef1f5"/><path d="${d}" fill="none" stroke="#4a525c" stroke-width="1.4"/>`; }
@@ -167,6 +167,54 @@ const CH = (() => {
     const fl = typeof FLUIDS !== "undefined" && t.fluide != null && FLUIDS[+t.fluide] ? FLUIDS[+t.fluide].n.replace(/ \(négligé\)/, "") : "fluide";
     return { q: qServ, qVide, qServ, qEau, qEp, mt, mf, mw, mi, D, en, di, fl, rf, leger: rf < 1000,
       desc: `DN${P.dn} – Ø${fx(D, 1)} × ${fx(en, 2)} (sch ${t.sch}) – ${m.id}${rf ? ` – ${fl} ${fx(rf, 0)} kg/m³` : " – vide / gaz"}${ec ? ` – calorifuge ${ec} mm à ${fx(+t.rhoCal || 0, 0)} kg/m³` : ""}` };
+  }
+  /* ---------- lignes de tuyauterie du cahier de supportage (G1, 3.40) ----------
+     Liste guidée par le cahier : 1. nomenclature des supports posés (maquette : ligne, DN, fluide, épaisseur d'isolation),
+     2. colonne « Lignes / iso » des configurations ; une entrée par (ligne, DN). Propriétés du tube (schedule, matériau, fluide,
+     calorifuge) reprises du support S1 qui porte la ligne (tube de même nom, sinon de même DN, sinon tube unique du type) ;
+     sinon valeurs par défaut à compléter (sch 40, P265GH, eau, calorifuge de la maquette). Sans ligne repérée dans le cahier :
+     tubes des supports S1 (comportement antérieur à la 3.40, doublons de propriétés ignorés).
+     Retour : { lignes: [{ nom, dn, sch, mat, fluide, rhoF, ecal, rhoCal, origine, aCompleter }], source: 'cahier'|'s1'|'', sansDN: [noms] } */
+  function dnNum(v) {
+    if (typeof PIPES === "undefined" || v == null) return null; const s = String(v).trim(); if (!s) return null;
+    const m = s.match(/^(?:DN\s*)?(\d+(?:[.,]\d+)?)\s*(?:mm)?$/i);
+    if (m && !/["″]/.test(s)) { const n = +m[1].replace(",", "."); const P = PIPES.find((p) => p.dn === n); if (P) return P.dn; }
+    const k = (x) => String(x).replace(/["″]|''|NPS|in(ch)?|pouces?/gi, "").replace(/[\s-]+/g, " ").trim();
+    const P = PIPES.find((p) => k(p.nps) === k(s)); return P ? P.dn : null;
+  }
+  function lignesCahier(K) {
+    const R = { lignes: [], source: "", sansDN: [] }; if (!K || !Array.isArray(K.types)) return R;
+    const S1 = new Map(K.types.filter((t) => t.kind === "s1").map((t) => [t.id, t])), tubes = (t) => ((t && t.etat && t.etat.tuyaux) || []).filter((x) => x.mode === "base");
+    const M = new Map(), U = (x) => String(x || "").trim().toUpperCase();
+    /* tube d'un support S1 qui porte la ligne : nom de ligne (3.95), sinon repère court (études antérieures) */
+    const parNom = (tu, nom, dn) => { const ok = (x) => dn == null || +x.dn === dn; return tu.find((x) => x.ligne && U(x.ligne) === U(nom) && ok(x)) || tu.find((x) => U(x.nom) === U(nom) && ok(x)); };
+    const ent = (nom, dn) => { const k = U(nom) + "|" + (dn ?? ""); let e = M.get(k); if (!e) { e = { nom: String(nom).trim(), dn, types: new Set(), n: 0, ecal: null, src: new Set() }; M.set(k, e); } return e; };
+    ((K.nomenclature && K.nomenclature.items) || []).forEach((s) => { if (s.absent || !String(s.ligne || "").trim()) return;
+      const e = ent(s.ligne, dnNum(s.dn)); e.n++; e.src.add("nomenclature"); if (s.typeId) e.types.add(s.typeId); if (e.ecal == null && +s.isolEp > 0) e.ecal = +s.isolEp; });
+    K.types.forEach((T) => (T.configs || []).forEach((c) => String(c.lignes || "").split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).forEach((nom) => {
+      const ex = [...M.values()].filter((e) => U(e.nom) === U(nom)); if (ex.length) { ex.forEach((e) => e.types.add(T.id)); return; }
+      const tu = tubes(S1.get(T.id)), t = parNom(tu, nom) || (tu.length === 1 ? tu[0] : null);
+      const e = ent(nom, t ? +t.dn : null); e.types.add(T.id); e.src.add("configurations"); })));
+    if (M.size) { R.source = "cahier";
+      [...M.values()].forEach((e) => {
+        let best = null; const cands = [...e.types].map((id) => S1.get(id)).filter(Boolean);
+        const cherche = (L) => { for (const T of L) { const tu = tubes(T);
+          const t = parNom(tu, e.nom, e.dn) || (e.dn != null ? tu.find((x) => +x.dn === e.dn) : tu.length === 1 ? tu[0] : null);
+          if (t) return { T, t }; } return null; };
+        best = cherche(cands) || (() => { for (const T of S1.values()) { const t = parNom(tubes(T), e.nom, e.dn); if (t) return { T, t }; } return null; })();
+        const dn = e.dn ?? (best ? +best.t.dn : null); if (dn == null) { R.sansDN.push(e.nom); return; }
+        const src = [...e.src].join(" et ");
+        if (best) { const t = best.t; R.lignes.push({ nom: e.nom, dn, sch: t.sch, mat: t.mat, fluide: +t.fluide || 0, rhoF: +t.rho || 0, ecal: +t.ecal || 0, rhoCal: +t.rhoCal || 0,
+          origine: `cahier (${src}) ; tube du support ${best.T.nom}`, aCompleter: false }); }
+        else { const P = PIPES.find((p) => p.dn === dn), sch = P && P.s["40"] !== undefined ? "40" : P ? Object.keys(P.s)[0] : "40";
+          R.lignes.push({ nom: e.nom, dn, sch, mat: "P265GH", fluide: 0, rhoF: 1000, ecal: e.ecal || 0, rhoCal: 100,
+            origine: `cahier (${src}) ; aucun support S1 ne décrit la ligne : schedule, matériau, fluide et calorifuge par défaut`, aCompleter: true }); } });
+      return R; }
+    const vu = new Set();
+    S1.forEach((T) => tubes(T).forEach((t) => { const k = [t.dn, t.sch, t.mat, +t.rho || 0, +t.ecal || 0, +t.rhoCal || 0, U(t.ligne)].join("|"); if (vu.has(k)) return; vu.add(k); R.source = "s1";
+      R.lignes.push({ nom: t.ligne || t.nom || "DN" + t.dn, dn: +t.dn, sch: t.sch, mat: t.mat, fluide: +t.fluide || 0, rhoF: +t.rho || 0, ecal: +t.ecal || 0, rhoCal: +t.rhoCal || 0,
+        origine: `tube du support ${T.nom} (pas de ligne repérée dans le cahier)`, aCompleter: false }); }));
+    return R;
   }
   /* ---------- rendus pour la note d'hypothèses (niveau : simple | classique | complet) ---------- */
   const T = (cols, rows) => `<table><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr>${rows.join("")}</table>`;
@@ -222,11 +270,11 @@ const CH = (() => {
   }
   function schemaQ() {
     let s = `<svg viewBox="0 0 640 140" style="width:100%;max-width:640px" font-family="Inter,Arial,sans-serif" font-size="12"><path d="M30,100 L250,100 L300,60 L80,60z" fill="#eef1f5" stroke="#4a525c"/>`;
-    for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) s += flecheV(70 + i * 28 + j * 22, 12, 72 + j * 18 - j * 0, "#0098db", 1.1);
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) s += flecheV(70 + i * 28 + j * 22, 12, 72 + j * 18 - j * 0, "#3f8db8", 1.1);
     s += `<text x="165" y="125" text-anchor="middle" font-weight="700">q<tspan font-size="9" dy="3">k</tspan><tspan dy="-3"> réparti sur la zone (kN/m²)</tspan></text>`;
     s += `<path d="M350,100 L570,100 L620,60 L400,60z" fill="#eef1f5" stroke="#4a525c"/><rect x="478" y="74" width="16" height="10" fill="#e30009" opacity=".6"/>` + flecheV(486, 10, 76, "#e30009", 2.4);
     s += `<text x="498" y="30" fill="#e30009" font-weight="700">Q<tspan font-size="9" dy="3">k</tspan></text><text x="485" y="125" text-anchor="middle" font-weight="700">Q<tspan font-size="9" dy="3">k</tspan><tspan dy="-3"> concentrée, position la plus défavorable (non cumulée)</tspan></text></svg>`;
     return s;
   }
-  return { lire, ecrire, catalogue, DEFAUTS_CPX, poidsComplexe, ANNEXE_A, valA, medA, CAT_Q, tableRefQ, alphaA, alphaN, ALPHA_A, GARDE_CORPS, CLOISONS, symboles, coupeComplexe, schemaQ, qTuyau, noteG, noteQ, fx, esc, g, PLANCHERS };
+  return { lire, ecrire, catalogue, DEFAUTS_CPX, poidsComplexe, ANNEXE_A, valA, medA, CAT_Q, tableRefQ, alphaA, alphaN, ALPHA_A, GARDE_CORPS, CLOISONS, symboles, coupeComplexe, schemaQ, qTuyau, dnNum, lignesCahier, noteG, noteQ, fx, esc, g, PLANCHERS };
 })();

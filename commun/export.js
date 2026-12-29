@@ -4,6 +4,8 @@
    Utilisation dans une page :
      EXPORT.init({ code:'P1', titre:'…', zones:()=>[éléments], donnees:()=>[racines], avant:()=>{}, nom:()=>'repère' })
    ===================================================================== */
+/* société émettrice (page de garde des notes Word) : une ligne de texte par coordonnée, ex. ["12 rue …", "75000 VILLE", "Tel : …", "Mail : …"] */
+const SOCIETE = { nom: "METAL CAO 3D", coordonnees: [] };
 const EXPORT = (() => {
   const BASE = (document.currentScript && document.currentScript.src.replace(/export\.js.*$/, "")) || "../commun/";
   let cfg = null;
@@ -66,7 +68,7 @@ const EXPORT = (() => {
     const D = window.docx;
     const { Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ImageRun, ShadingType, AlignmentType, Header, Footer, PageNumber, BorderStyle, HeadingLevel, VerticalAlign, HeightRule } = D;
     const ENCRE = "171A1E";
-    let TRAME = false, nbTitres = 0;   // trame FIP (page de garde, révisions, en-tête et pied de page, sommaire) dès qu'une identification existe
+    let TRAME = false, nbTitres = 0;   // trame METAL CAO 3D (page de garde, révisions, en-tête et pied de page, sommaire) dès qu'une identification existe
     const runs = (node, fmt = {}) => {
       if (node.nodeType === 3) {
         const t = node.nodeValue.replace(/\s+/g, " "); if (!t.trim() && !fmt.garderEspace) return t ? [new TextRun({ text: " ", ...fmt })] : [];
@@ -103,15 +105,15 @@ const EXPORT = (() => {
             out.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: u8, transformation: { width: w, height: h } })] })); }
         }
         else if (tag === "TABLE") { out.push(await tableau(n)); out.push(new Paragraph({ text: "", spacing: { after: 60 } })); }
-        else if (tag === "H5") out.push(new Paragraph({ spacing: { before: 120, after: 60 }, keepNext: true, children: runs(n, { bold: true, color: "114088", size: 20 }) }));
-        else if (TRAME && /^H[1-4]$/.test(tag)) {                 // trame FIP : titres Word (sommaire) ; H1 = titre du document, porté par la page de garde
+        else if (tag === "H5") out.push(new Paragraph({ spacing: { before: 120, after: 60 }, keepNext: true, children: runs(n, { bold: true, color: "17456b", size: 20 }) }));
+        else if (TRAME && /^H[1-4]$/.test(tag)) {                 // trame METAL CAO 3D : titres Word (sommaire) ; H1 = titre du document, porté par la page de garde
           if (tag === "H1") continue;
           const lv = { H2: HeadingLevel.HEADING_1, H3: HeadingLevel.HEADING_2, H4: HeadingLevel.HEADING_3 }[tag]; nbTitres++;
-          out.push(new Paragraph({ heading: lv, keepNext: true, border: tag === "H2" ? { left: { style: BorderStyle.SINGLE, size: 18, color: "E30009", space: 6 } } : undefined, children: runs(n, { bold: true, color: "114088", size: tag === "H2" ? 26 : tag === "H3" ? 22 : 20 }) }));
+          out.push(new Paragraph({ heading: lv, keepNext: true, border: tag === "H2" ? { left: { style: BorderStyle.SINGLE, size: 18, color: "D9640A", space: 6 } } : undefined, children: runs(n, { bold: true, color: "17456b", size: tag === "H2" ? 26 : tag === "H3" ? 22 : 20 }) }));
         }
         else if (/^H[1-4]$/.test(tag) || tag === "SUMMARY") {
           const niv = tag === "H1" || tag === "H2" ? 26 : 22;
-          out.push(new Paragraph({ spacing: { before: 200, after: 80 }, keepNext: true, border: tag === "H2" ? { left: { style: BorderStyle.SINGLE, size: 18, color: "E30009", space: 6 } } : undefined, children: runs(n, { bold: true, color: "114088", size: niv }) }));
+          out.push(new Paragraph({ spacing: { before: 200, after: 80 }, keepNext: true, border: tag === "H2" ? { left: { style: BorderStyle.SINGLE, size: 18, color: "D9640A", space: 6 } } : undefined, children: runs(n, { bold: true, color: "17456b", size: niv }) }));
         }
         else if (tag === "UL" || tag === "OL") { for (const li of n.children) out.push(new Paragraph({ bullet: { level: 0 }, children: runs(li, { size: 18 }), spacing: { after: 40 } })); }
         else if (n.classList.contains("hero")) out.push(await tableHero(n));
@@ -146,11 +148,11 @@ const EXPORT = (() => {
 
     // ---- contenu
     const enfants = [];
-    let logo = null; try { logo = new Uint8Array(await (await fetch(BASE + "img/logo-fip.png")).arrayBuffer()); } catch (e) { }
+    let logo = null; try { logo = new Uint8Array(await (await fetch(BASE + "img/logo-metal-cao-3d.png")).arrayBuffer()); } catch (e) { }
     const titre = o.titre || cfg.titre;
-    const titreP = () => new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: titre, bold: true, size: 32, color: "114088" })] }), posTitre = enfants.length;
-    // cartouche d'affaire (cahier de supportage) — provisoire, en attendant la trame Word FIP
-    let aff = cfg.affaire ? cfg.affaire() : null; if (!aff && !o.zones) try { const o = JSON.parse(localStorage.getItem("fip.cahier")); if (o && o.affaire && (o.affaire.num || o.affaire.intitule || o.affaire.client)) aff = o.affaire; } catch (e) { }   // cfg.affaire : identification saisie dans le module (IDENT)
+    const titreP = () => new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: titre, bold: true, size: 32, color: "17456b" })] }), posTitre = enfants.length;
+    // cartouche d'affaire (cahier de supportage) — provisoire, en attendant la trame Word METAL CAO 3D
+    let aff = cfg.affaire ? cfg.affaire() : null; if (!aff && !o.zones) try { const c = JSON.parse(localStorage.getItem("fip.cahier")); let a = c && c.affaire || null; if (typeof SUIVI !== "undefined") a = SUIVI.appliquer(a || {}); if (a && (a.num || a.intitule || a.client)) aff = a; } catch (e) { }   // identification globale du projet appliquée   // cfg.affaire : identification saisie dans le module (IDENT)
     let logoClient = null, dimLogo = { width: 64, height: 32 };
     TRAME = !!aff && cfg.trame !== false && o.trame !== false;
     if (aff) {
@@ -158,7 +160,7 @@ const EXPORT = (() => {
       if (/^data:image\/png;base64,/.test(aff.logo || "")) { try { logoClient = Uint8Array.from(atob(aff.logo.split(",")[1]), (c) => c.charCodeAt(0)); } catch (e) { } }
       const dt = aff.date ? new Date(aff.date).toLocaleDateString("fr-FR") : "", lib = [aff.num, aff.intitule].filter(Boolean).join(" – ");
       const L = [["Affaire", lib, "Client", aff.client], ["Site", aff.site, "Phase", aff.phase], ["N° de document", aff.doc, "Indice / date", [aff.indice, dt].filter(Boolean).join(" du ")],
-        ["Réalisé", aff.realise, "Contrôlé", aff.controle], ["Approuvé", aff.approuve, "Outil", cfg.code + " – FIP Études"]].concat(aff.repere ? [["Repère", aff.repere, "", ""]] : []);
+        ["Réalisé", aff.realise, "Contrôlé", aff.controle], ["Approuvé", aff.approuve, "Outil", cfg.code + " – METAL CAO 3D Études"]].concat(aff.repere ? [["Repère", aff.repere, "", ""]] : []);
       const cel = (t, gras, w) => new TableCell({ width: { size: w, type: WidthType.PERCENTAGE }, shading: gras ? undefined : { type: ShadingType.CLEAR, fill: "EEF2F7", color: "auto" }, children: [new Paragraph({ children: [new TextRun({ text: String(t || "—"), size: 17, bold: !!gras, color: gras ? ENCRE : "5F6670" })] })] });
       if (!TRAME) { enfants.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: L.map((r) => new TableRow({ cantSplit: true, children: [cel(r[0], 0, 16), cel(r[1], 1, 34), cel(r[2], 0, 16), cel(r[3], 1, 34)] })) }));
         enfants.push(new Paragraph({ text: "", spacing: { after: 120 } })); }
@@ -167,7 +169,7 @@ const EXPORT = (() => {
     const info = document.getElementById("phInfo"); if (info && !o.zones && !TRAME) enfants.push(new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: net(info.textContent), size: 18, color: "5F6670" })] }));
     const donnees = o.zones ? [] : tableDonnees();
     if (donnees.length) {
-      enfants.push(new Paragraph({ spacing: { before: 120, after: 80 }, border: { left: { style: BorderStyle.SINGLE, size: 18, color: "E30009", space: 6 } }, children: [new TextRun({ text: "DONNÉES D'ENTRÉE", bold: true, color: "114088", size: 22 })] }));
+      enfants.push(new Paragraph({ spacing: { before: 120, after: 80 }, border: { left: { style: BorderStyle.SINGLE, size: 18, color: "D9640A", space: 6 } }, children: [new TextRun({ text: "DONNÉES D'ENTRÉE", bold: true, color: "17456b", size: 22 })] }));
       enfants.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: donnees.map(([g, v]) => new TableRow({ cantSplit: true, children: [
         new TableCell({ width: { size: 55, type: WidthType.PERCENTAGE }, children: [new Paragraph({ children: [new TextRun({ text: g, size: 17 })] })] }),
         new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: v, size: 17, bold: true, color: "1F6FD1" })] })] })] })) }));
@@ -177,15 +179,15 @@ const EXPORT = (() => {
     function wrap(t) { const d = document.createElement("div"); d.appendChild(t.cloneNode(true)); return d; }
 
     const piedSimple = () => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [
-      new TextRun({ text: "FIP Études – outil d'aide, résultats à vérifier par un ingénieur qualifié – page ", size: 14, color: "5F6670" }),
+      new TextRun({ text: "METAL CAO 3D Études – outil d'aide, résultats à vérifier par un ingénieur qualifié – page ", size: 14, color: "5F6670" }),
       new TextRun({ children: [PageNumber.CURRENT], size: 14, color: "5F6670" }), new TextRun({ text: " / ", size: 14, color: "5F6670" }),
       new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 14, color: "5F6670" })] })] });
     const styles = { default: { document: { run: { font: TRAME ? "Arial" : "Calibri", size: 20, color: ENCRE } } },
-      paragraphStyles: [1, 2, 3].map((k) => ({ id: "Heading" + k, name: "Heading " + k, basedOn: "Normal", next: "Normal", quickFormat: true, run: { bold: true, color: "114088", size: [26, 22, 20][k - 1] }, paragraph: { spacing: { before: k === 1 ? 240 : 160, after: 80 }, keepNext: true } })) };
+      paragraphStyles: [1, 2, 3].map((k) => ({ id: "Heading" + k, name: "Heading " + k, basedOn: "Normal", next: "Normal", quickFormat: true, run: { bold: true, color: "17456b", size: [26, 22, 20][k - 1] }, paragraph: { spacing: { before: k === 1 ? 240 : 160, after: 80 }, keepNext: true } })) };
     let sections;
     if (!TRAME) sections = [{
         properties: { page: { margin: { top: 1000, bottom: 900, left: 900, right: 900 } } },
-        headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: "114088", space: 4 } }, children: [
+        headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: "17456b", space: 4 } }, children: [
           ...(logoClient ? [new ImageRun({ type: "png", data: logoClient, transformation: dimLogo }), new TextRun({ text: "   " })] : []),
           ...(logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 92, height: 32 } })] : []),
           new TextRun({ text: "   " + cfg.code + " – " + titre, size: 16, color: "5F6670" })] })] }) },
@@ -193,37 +195,41 @@ const EXPORT = (() => {
         children: enfants,
       }];
     else {
-      /* ---- trame FIP : page de garde (adresse FIP, client, logos, site, projet, titre, révisions, n° de document), en-tête et pied de page ---- */
+      /* ---- trame METAL CAO 3D : page de garde, en-tête et pied de page ---- */
       const R = IDENT_REVS(aff).slice(-6), revEnCours = aff.indice ?? (R.length ? R[R.length - 1].rev : "0"), numDoc = aff.doc || aff.num || "", projetL = [aff.intitule || aff.num, aff.phase ? "Étude " + aff.phase : ""].filter(Boolean).join(" - ");
       const bord = { style: BorderStyle.SINGLE, size: 6, color: "000000" }, B4 = { top: bord, bottom: bord, left: bord, right: bord }, rien = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, B0 = { top: rien, bottom: rien, left: rien, right: rien };
       const P = (t, f = {}, al = AlignmentType.CENTER, sp = {}) => new Paragraph({ alignment: al, spacing: { before: 0, after: 0, ...sp }, children: [new TextRun({ text: String(t ?? ""), size: 18, ...f })] });
       const C = (enf, w, x = {}) => new TableCell({ width: { size: w, type: WidthType.PERCENTAGE }, borders: x.borders || B4, columnSpan: x.span, verticalAlign: x.va || VerticalAlign.CENTER, shading: x.fond ? { type: ShadingType.CLEAR, fill: x.fond, color: "auto" } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 }, children: Array.isArray(enf) ? enf : [enf] });
       const T = (rows, pc, W = 10306) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: pc.map((x) => Math.round(W * x / 100)), layout: D.TableLayoutType ? D.TableLayoutType.FIXED : undefined, rows });
       let dimCl = null; if (logoClient && aff.logo) dimCl = await new Promise((ok) => { const im = new Image(); im.onload = () => { const k = Math.min(240 / im.naturalWidth, 90 / im.naturalHeight); ok({ width: Math.round(im.naturalWidth * k), height: Math.round(im.naturalHeight * k) }); }; im.onerror = () => ok(null); im.src = aff.logo; });
-      const vide = (n) => Array.from({ length: n }, () => P(""));
+      /* 4.03 : page de garde propre à METAL CAO 3D : logos, titre, fiche du document, révisions (0 en tête), mention de propriété */
+      const BLEU = "17456B", ORANGE = "D9640A", GRIS = "5F6670", G_ = AlignmentType.LEFT, filet = { style: BorderStyle.SINGLE, size: 4, color: "B8C4D0" }, BF = { top: filet, bottom: filet, left: rien, right: rien };
+      const apsd = /^(APS|APD)$/i.test(aff.phase || ""), jour = aff.date ? new Date(aff.date).toLocaleDateString("fr-FR") : (R.length ? R[R.length - 1].date || "" : "");
+      const fiche = [["Client", aff.client], ["Site", aff.site], ["Projet", aff.intitule || aff.num], ["N° d'affaire", aff.num], ["Phase", aff.phase], ["Repère", aff.repere], ["N° de document", numDoc], ["Révision", [revEnCours, jour].filter((x) => x !== "" && x != null).join(" du ")]].filter((l) => l[1] !== "" && l[1] != null);
+      const nRev = Math.max(4, R.length), LR = [8, 14, 42, 12, 12, 12];
       const garde = [
         T([new TableRow({ children: [
-            C([P("FIP", { bold: true, size: 20 }), P("13 Avenue du Maréchal Leclerc", { size: 16 }), P("77130 MONTEREAU FAULT YONNE", { size: 16 }), P("Tel : 01 64 22 77 26", { size: 16 }), P("Mail : contact@fipsas.fr", { size: 16 })], 35),
-            C(P(aff.client || "", { bold: true, size: 26 }), 30),
-            C(new Paragraph({ alignment: AlignmentType.CENTER, children: logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 180, height: 63 } })] : [new TextRun({ text: "FIP", bold: true, size: 40, color: "114088" })] }), 35)] }),
-          new TableRow({ height: { value: 7400, rule: HeightRule.ATLEAST }, children: [C([...vide(3), P(aff.site || "", { bold: true, size: 26 }), ...vide(4), P(projetL, { bold: true, size: 26 }), P("", {}, AlignmentType.CENTER, { after: 160 }), P(titre, { bold: true, italics: true, size: 26 }),
-            ...(aff.repere ? [P(aff.repere, { size: 20, color: "5F6670" }, AlignmentType.CENTER, { before: 80 })] : []), ...vide(3),
-            ...(logoClient && dimCl ? [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: logoClient, transformation: dimCl })] })] : []), ...vide(2)], 100, { span: 3, va: VerticalAlign.TOP })] })], [35, 30, 35]),
-        T([...[5, 4, 3, 2, 1, 0].map((k) => { const r = R[k] || {}; return new TableRow({ cantSplit: true, children: [C(P(r.rev ?? k, { size: 16 }, AlignmentType.LEFT), 8), C(P(r.desc || "", { size: 16 }, AlignmentType.LEFT), 36), C(P(r.par || "", { size: 16 }), 14), C(P(r.verif || (R[k] ? "-" : ""), { size: 16 }), 14), C(P(r.appr || (R[k] ? "-" : ""), { size: 16 }), 14), C(P(r.date || "", { size: 16 }), 14)] }); }),
-          new TableRow({ cantSplit: true, children: ["Révision", "Motif de l'émission", "Auteur", "Vérifié", "Approuvé", "Date"].map((t, i) => C(P(t, { size: 14 }), [8, 36, 14, 14, 14, 14][i], { fond: "EEF1F5" })) }),
-          new TableRow({ children: [C(P("Sans commentaire sous 10 jours calendaires, le document sera considéré approuvé.", { size: 16, bold: true, italics: true, color: "1F6FD1" }), 100, { span: 6 })] })], [8, 36, 14, 14, 14, 14]),
-        T([new TableRow({ children: [C(P("Ce document est un copyright et ne peut être reproduit sans la permission de FIP", { size: 14 }, AlignmentType.LEFT), 35, { va: VerticalAlign.TOP }),
-          C([P("Document", { size: 14 }, AlignmentType.LEFT), P(numDoc, { bold: true, size: 30 }, AlignmentType.CENTER, { before: 60, after: 60 })], 50),
-          C([P("Révision", { size: 14 }, AlignmentType.RIGHT), P(revEnCours, { bold: true, size: 30 }, AlignmentType.CENTER, { before: 60, after: 60 })], 15)] })], [35, 50, 15]),
-        P(cfg.code + " – généré par FIP Études " + (typeof CALC_VERSION !== "undefined" ? CALC_VERSION : "") + (/^(APS|APD)$/i.test(aff.phase || "") ? " – phase " + aff.phase + " : non valable pour exécution" : ""), { size: 14, color: "5F6670" }, AlignmentType.RIGHT, { before: 80 })];
+            C(new Paragraph({ alignment: G_, children: logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 220, height: 77 } })] : [new TextRun({ text: SOCIETE.nom, bold: true, size: 44, color: BLEU })] }), 60, { borders: B0 }),
+            C(new Paragraph({ alignment: AlignmentType.RIGHT, children: logoClient && dimCl ? [new ImageRun({ type: "png", data: logoClient, transformation: dimCl })] : [new TextRun({ text: aff.client || "", bold: true, size: 26, color: BLEU })] }), 40, { borders: B0 })] })], [60, 40]),
+        new Paragraph({ spacing: { before: 120, after: 0 }, border: { bottom: { style: BorderStyle.SINGLE, size: 24, color: ORANGE, space: 1 } }, children: [] }),
+        ...(SOCIETE.coordonnees.length ? [P(SOCIETE.coordonnees.join("  |  "), { size: 16, color: GRIS }, G_, { before: 80 })] : []),
+        P(/hypoth/i.test(titre) ? "NOTE D'HYPOTHÈSES" : /cahier/i.test(titre) ? "CAHIER" : "NOTE DE CALCUL", { size: 24, bold: true, color: ORANGE }, G_, { before: 1500 }),
+        P(titre, { size: 48, bold: true, color: BLEU }, G_, { before: 60, after: 120 }),
+        P(projetL, { size: 26 }, G_, { after: 700 }),
+        T(fiche.map(([a, b]) => new TableRow({ cantSplit: true, children: [C(P(a, { size: 18, color: GRIS }, G_), 25, { borders: BF }), C(P(b, { size: 20, bold: true }, G_), 75, { borders: BF })] })), [25, 75]),
+        P("Suivi des révisions", { size: 20, bold: true, color: BLEU }, G_, { before: 700, after: 80 }),
+        T([new TableRow({ cantSplit: true, tableHeader: true, children: ["Rév.", "Date", "Objet", "Rédigé", "Vérifié", "Approuvé"].map((t, k) => C(P(t, { size: 16, bold: true, color: "FFFFFF" }, k === 2 ? G_ : AlignmentType.CENTER), LR[k], { fond: BLEU, borders: { top: filet, bottom: filet, left: filet, right: filet } })) }),
+          ...Array.from({ length: nRev }, (_, k) => { const r = R[k] || {}, z = R[k] ? "-" : ""; return new TableRow({ cantSplit: true, children: [r.rev ?? "", r.date || "", r.desc || "", r.par || z, r.verif || z, r.appr || z].map((t, q) => C(P(t, { size: 16 }, q === 2 ? G_ : AlignmentType.CENTER), LR[q], { borders: { top: filet, bottom: filet, left: filet, right: filet } })) }); })], LR),
+        ...(apsd ? [P("Phase " + aff.phase + " : document non valable pour exécution.", { size: 20, bold: true, color: "B00020" }, G_, { before: 240 })] : []),
+        P("Document propriété de " + SOCIETE.nom + " : reproduction, même partielle, interdite sans accord écrit préalable. " + cfg.code + ", METAL CAO 3D Études" + (typeof CALC_VERSION !== "undefined" ? " " + CALC_VERSION : "") + ".", { size: 14, color: GRIS }, G_, { before: 240 })];
+      const bas = { style: BorderStyle.SINGLE, size: 12, color: ORANGE }, haut = { style: BorderStyle.SINGLE, size: 6, color: BLEU };
       const enTete = new Header({ children: [T([new TableRow({ children: [
-          C([P(aff.client || "", { size: 18 }, AlignmentType.LEFT), P(projetL, { size: 18 }, AlignmentType.LEFT)], 34, { borders: { ...B0, bottom: bord } }),
-          C([P(projetL, { size: 18 }), P(titre, { size: 18 })], 40, { borders: { ...B0, bottom: bord } }),
-          C(new Paragraph({ alignment: AlignmentType.RIGHT, children: logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 92, height: 32 } })] : [] }), 26, { borders: { ...B0, bottom: bord } })] })], [34, 40, 26], 10106)] });
+          C(new Paragraph({ alignment: G_, children: logo ? [new ImageRun({ type: "png", data: logo, transformation: { width: 92, height: 32 } })] : [] }), 26, { borders: { ...B0, bottom: bas } }),
+          C([P(titre, { size: 18, bold: true, color: BLEU }, AlignmentType.RIGHT), P([aff.client, projetL].filter(Boolean).join(" | "), { size: 16, color: GRIS }, AlignmentType.RIGHT)], 74, { borders: { ...B0, bottom: bas } })] })], [26, 74], 10106)] });
       const piedT = new Footer({ children: [T([new TableRow({ children: [
-          C(P("Rév : " + revEnCours, { size: 16 }, AlignmentType.LEFT), 25, { borders: { ...B0, top: bord } }),
-          C(P(numDoc, { size: 16 }), 50, { borders: { ...B0, top: bord } }),
-          C(new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: "Page ", size: 16 }), new TextRun({ children: [PageNumber.CURRENT], size: 16 }), new TextRun({ text: " de ", size: 16 }), new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16 })] }), 25, { borders: { ...B0, top: bord } })] })], [25, 50, 25], 10106)] });
+          C(P(SOCIETE.nom, { size: 16, bold: true, color: BLEU }, G_), 25, { borders: { ...B0, top: haut } }),
+          C(P([numDoc, "rév. " + revEnCours].filter(Boolean).join(", "), { size: 16 }), 50, { borders: { ...B0, top: haut } }),
+          C(new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ children: [PageNumber.CURRENT], size: 16 }), new TextRun({ text: " / ", size: 16 }), new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16 })] }), 25, { borders: { ...B0, top: haut } })] })], [25, 50, 25], 10106)] });
       const corps = [];
       if (nbTitres >= 3) corps.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: "Table des matières", bold: true, size: 30 })] }),
         new D.TableOfContents("Table des matières", { hyperlink: true, headingStyleRange: "1-2" }), new Paragraph({ pageBreakBefore: true, children: [] }));
@@ -232,7 +238,7 @@ const EXPORT = (() => {
         { properties: { page: marges }, headers: { default: enTete }, footers: { default: piedT }, children: corps.concat(enfants) }];
     }
     const doc = new D.Document({
-      creator: "FIP Études", title: titre, description: "Note de calcul générée par FIP Études", styles, features: TRAME ? { updateFields: true } : undefined,
+      creator: "METAL CAO 3D Études", title: titre, description: "Note de calcul générée par METAL CAO 3D Études", styles, features: TRAME ? { updateFields: true } : undefined,
       sections,
     });
     telecharger(await D.Packer.toBlob(doc), o.fichier ? propre(o.fichier) + "_" + new Date().toISOString().slice(0, 10) + ".docx" : nomFichier("docx"));
