@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=4.03"></script>
-<script src="../commun/suivi.js?v=4.03"></script>
-<script src="../commun/projet.js?v=4.03"></script>
+<script src="../commun/auth.js?v=4.04"></script>
+<script src="../commun/suivi.js?v=4.04"></script>
+<script src="../commun/projet.js?v=4.04"></script>
 <script>calcProteger("../");</script>
 <title>METAL CAO 3D Études — A1 Toiture isolée (auvent)</title>
 <link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=4.03">
-<script src="../commun/apps.js?v=4.03"></script>
-<script src="../commun/cahier.js?v=4.03"></script>
-<script src="../commun/data/profils.js?v=4.03"></script>
-<script src="../commun/data/tuyauterie.js?v=4.03"></script>
-<script src="../commun/data/sadef.js?v=4.03"></script>
-<script src="../commun/acier.js?v=4.03"></script>
-<script src="../commun/coefvent.js?v=4.03"></script>
-<script src="../commun/barres3d.js?v=4.03"></script>
-<script src="../commun/charges.js?v=4.03"></script>
-<script src="../commun/notes.js?v=4.03"></script>
-<script src="../commun/ident.js?v=4.03"></script>
-<script src="../commun/assemblages.js?v=4.03"></script>
-<script src="../commun/tendues.js?v=4.03"></script>
-<script src="../commun/portique.js?v=4.03"></script>
-<script src="../commun/topo.js?v=4.03"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.04">
+<script src="../commun/apps.js?v=4.04"></script>
+<script src="../commun/cahier.js?v=4.04"></script>
+<script src="../commun/data/profils.js?v=4.04"></script>
+<script src="../commun/data/tuyauterie.js?v=4.04"></script>
+<script src="../commun/data/sadef.js?v=4.04"></script>
+<script src="../commun/acier.js?v=4.04"></script>
+<script src="../commun/coefvent.js?v=4.04"></script>
+<script src="../commun/barres3d.js?v=4.04"></script>
+<script src="../commun/charges.js?v=4.04"></script>
+<script src="../commun/notes.js?v=4.04"></script>
+<script src="../commun/ident.js?v=4.04"></script>
+<script src="../commun/assemblages.js?v=4.04"></script>
+<script src="../commun/tendues.js?v=4.04"></script>
+<script src="../commun/portique.js?v=4.04"></script>
+<script src="../commun/topo.js?v=4.04"></script>
 <style>
   .prs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .fig svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
@@ -406,7 +406,7 @@ function calc(){
     $('rHyp').innerHTML=`<ul><li><b>Modèle</b> : portique plan à une travée, barres élastiques (Barres3D), poteaux articulés en pied, nœuds de tête rigides ; jarrets modélisés par des tronçons de section variable (PRS équivalent : semelles de la traverse, hauteur ${f(D.tra.h,0)} → ${f(D.tra.h+(D.jarret?D.hj:0),0)} mm, L<sub>j</sub> = 0,1·L) ; poids propre automatique (7 850 kg/m³).</li>
       <li><b>Neige</b> (NF EN 1991-1-3 + AN) : μ<sub>1</sub> = 0,8 (α ≤ 30°), s = μ<sub>1</sub>·C<sub>e</sub>·C<sub>t</sub>·s<sub>k</sub> ${D.type==='bi'?'; cas (i), (ii), (iii) de la fig. 5.3':''} ; majoration faible pente AN ; s<sub>Ad</sub> en situation accidentelle. Accumulations contre un bâtiment voisin non traitées.</li>
       <li><b>Vent</b> (NF EN 1991-1-4 §7.3 + AN, CNC2M) : toiture isolée, obstruction φ = ${f(D.vent.phi,2)} ; ${D.type==='mono'?'répartition c<sub>1</sub>, c<sub>2</sub>, c<sub>3</sub> et vent sur la rive latérale':'c<sub>f</sub> par versant (fig. 7.17)'} ; q<sub>p</sub> = ${f(D.vent.qp,3)} kN/m².</li>
-      <li><b>Combinaisons</b> NF EN 1990 + AN : 6.10, γ<sub>G</sub> = 1,35 / 1,00, γ<sub>Q</sub> = 1,5, ψ<sub>0</sub> neige ${D.neige.alt1000?'0,7':'0,5'}, vent 0,6 ; entretien H seule (non cumulée avec neige et vent).</li>
+      <li><b>Combinaisons</b> NF EN 1990 + AN : 6.10, γ<sub>G</sub> = 1,35 / 1,00, γ<sub>Q</sub> = 1,5, ψ<sub>0</sub> neige ${D.neige.alt1000?'0,7':'0,5'}, vent 0,6 ; entretien H seule (non cumulée avec neige et vent, NF EN 1991-1-1 §3.3.2(1)).</li>
       <li><b>Acier</b> ${D.nuance}, γ<sub>M0</sub> = γ<sub>M1</sub> = 1,0 (AN) ; classes de section (Tab. 5.2), classe 4 hors domaine ; courbes de flambement Tab. 6.2 (laminés / soudés), déversement §6.3.2.2 cas général (Tab. 6.4), M<sub>cr</sub> NCCI SN003 ; interaction Annexe B (C<sub>my</sub> = 0,9, C<sub>mLT</sub> = 0,6 poteaux / 0,95 traverse).</li>
       <li><b>Assemblages</b> : non vérifiés par A1 ; les efforts des nœuds sont transmis aux modules du projet (carte « Assemblages ») : traverse – poteau et faîtage → AS2 (NF EN 1993-1-8 §6.2, méthode des composantes), attaches des diagonales → AS1 (NF EN 1993-1-8 §3), pieds de poteaux → AN1 (NF EN 1992-4) ; le taux calculé y est repris.</li>
       <li><b>Non traités</b> : accumulations de neige, actions de montage, vérifications locales hors nœuds types (panneau d'âme du nœud d'angle, attaches des pannes, lisses et bracons). ${typeof NOTES!=='undefined'&&NOTES.liste().length?'':''}</li></ul>
@@ -564,10 +564,10 @@ const ok=charger(); if(!ok){ repC1(); } else { $('srcC').innerHTML='Valeurs enre
 document.querySelectorAll('#form input, #form select').forEach(el=>el.addEventListener('change',()=>{ if(el.id==='casAff') return; calc(); }));
 calc();
 </script>
-<script src="../commun/replier.js?v=4.03"></script>
-<script src="../commun/export.js?v=4.03"></script>
+<script src="../commun/replier.js?v=4.04"></script>
+<script src="../commun/export.js?v=4.04"></script>
 <script>EXPORT.init({code:'A1',titre:'Toiture isolée (auvent) – prédimensionnement',zones:()=>[...document.querySelectorAll('#res > .card')],donnees:()=>[document.getElementById('form')],affaire:()=>IDENT.lire(),nom:()=>{ const K=IDENT.lire(); return K.doc||K.num||'auvent'; }});</script>
-<script src="../commun/aide.js?v=4.03"></script>
+<script src="../commun/aide.js?v=4.04"></script>
 <script>AIDE.init({titre:"Aide – A1 Toiture isolée (auvent)",manuel:"a1",intro:"A1 prédimensionne le portique courant d'une toiture isolée (auvent, préau, abri) à une travée, mono ou bi-pente, à pieds articulés, avec jarrets : charges de G1 et C1, combinaisons NF EN 1990, analyse élastique avec α<sub>cr</sub>, imperfections et amplification (§5.2, §5.3), vérifications NF EN 1993-1-1, pannes, flèches et descente de charges (phase APS/APD).",
   etapes:[{t:"Identification",html:"Champs de la trame (affaire, client, repère, n° de note, indice, phase, réalisé / contrôlé / approuvé), saisis dans le module et repris dans le cartouche de la note ; bouton de reprise de l'affaire enregistrée.",cible:"#cIdent"},
     {t:"Géométrie",html:"Mono ou bi-pente, portée (≤ 20 m), hauteur des poteaux, pente (≤ 15 %), entraxe (≤ 12 m) et nombre de portiques (≥ 4 : pannes continues).",cible:"#cGeo"},
