@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=4.03"></script>
-<script src="../commun/suivi.js?v=4.03"></script>
-<script src="../commun/projet.js?v=4.03"></script>
+<script src="../commun/auth.js?v=4.04"></script>
+<script src="../commun/suivi.js?v=4.04"></script>
+<script src="../commun/projet.js?v=4.04"></script>
 <script>calcProteger("../");</script>
 <title>METAL CAO 3D Études — NH Note d'hypothèses</title>
 <link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=4.03">
-<script src="../commun/apps.js?v=4.03"></script>
-<script src="../commun/cahier.js?v=4.03"></script>
-<script src="../climat/data/zonage.js?v=4.03"></script>
-<script src="../commun/data/tuyauterie.js?v=4.03"></script>
-<script src="../commun/charges.js?v=4.03"></script>
-<script src="../commun/notes.js?v=4.03"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.04">
+<script src="../commun/apps.js?v=4.04"></script>
+<script src="../commun/cahier.js?v=4.04"></script>
+<script src="../climat/data/zonage.js?v=4.04"></script>
+<script src="../commun/data/tuyauterie.js?v=4.04"></script>
+<script src="../commun/charges.js?v=4.04"></script>
+<script src="../commun/notes.js?v=4.04"></script>
 <style>
   main{grid-template-columns:minmax(300px,380px) 1fr}
   .src{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:13px}
@@ -66,8 +66,9 @@
 </main>
 <script>
 const $=id=>document.getElementById(id), f=CH.fx, h=CH.esc;
-const GEN0={objet:"Présente note définit les hypothèses de calcul (actions, combinaisons, matériaux) retenues pour le dimensionnement des ouvrages de l'affaire.",duree:'4',cc:'CC2',acier:'S275',boul:'8.8',beton:'',fleche:'NF EN 1993-1-1/NA §7.2, Tab. 7.1 (selon l\'usage des éléments)',rem:'',secs:{gen:true,G:true,Q:true,C:true,comb:true}};
+const GEN0={objet:"Présente note définit les hypothèses de calcul (actions, combinaisons, matériaux) retenues pour le dimensionnement des ouvrages de l'affaire.",duree:'4',cc:'CC2',acier:'S275',boul:'8.8',beton:'',fleche:'NF EN 1993-1-1/NA 7.2.1(1)B Tab. 1 (flèches verticales) et 7.2.2(1)B Tab. 2 (flèches horizontales), selon l\'usage des éléments',rem:'',secs:{gen:true,G:true,Q:true,C:true,comb:true}};
 let gen={...GEN0,...(CH.lire('gen')||{})}; gen.secs={docs:true,unites:true,...GEN0.secs,...(gen.secs||{})}; gen.docs=gen.docs||[];
+if(gen.fleche==='NF EN 1993-1-1/NA §7.2, Tab. 7.1 (selon l\'usage des éléments)') gen.fleche=GEN0.fleche;   // 4.04 : ancien texte par défaut des études enregistrées
 const SECS=[['docs','Documents de référence'],['unites','Unités et conventions'],['gen','Hypothèses générales'],['G','Charges permanentes (G1)'],['Q','Charges d\'exploitation (Q1)'],['C','Charges climatiques et sismiques (C1)'],['comb','Combinaisons d\'actions']];
 document.querySelectorAll('[data-g]').forEach(el=>{ el.value=gen[el.dataset.g]??''; el.addEventListener('input',()=>{ gen[el.dataset.g]=el.value; CH.ecrire('gen',gen); rendre(); }); });
 $('secs').innerHTML=SECS.map(([k,l])=>`<label class="chk" style="display:block"><input type="checkbox" data-s="${k}" ${gen.secs[k]?'checked':''}> ${l}</label>`).join('');
@@ -91,7 +92,7 @@ function rendre(){
   // références
   const R=[['NF EN 1990 + AN','Bases de calcul des structures (combinaisons, coefficients partiels et ψ)']];
   if(S.G||S.Q) R.push(['NF EN 1991-1-1 + AN','Poids volumiques, poids propres, charges d\'exploitation des bâtiments']);
-  if(S.Q&&Q&&(Q.zones||[]).concat(Q.gardecorps||[]).some(z=>z.cat==='PASS'||z.cat==='ISO')) R.push(['NF EN ISO 14122-2 et -3','Moyens d\'accès permanents aux machines : plates-formes, passerelles, garde-corps']);
+  if(S.Q&&Q&&(Q.zones||[]).concat(Q.gardecorps||[]).some(z=>z.cat==='PASS'||z.cat==='ISO'||/^ESC-M/.test(z.cat))) R.push(['NF EN ISO 14122-2 et -3','Moyens d\'accès permanents aux machines : plates-formes, passerelles, escaliers, garde-corps']);
   if(S.Q&&Q&&(Q.zones||[]).concat(Q.gardecorps||[]).some(z=>/^(E85|ESC-I)/.test(z.cat))) R.push(['NF E 85-015','Éléments d\'installations industrielles – moyens d\'accès permanents : escaliers, échelles, garde-corps']);
   if(S.C&&C&&C.res){ if(C.res.neige) R.push(['NF EN 1991-1-3 + AN','Charges de neige']); if(C.res.vent) R.push(['NF EN 1991-1-4 + AN','Actions du vent']); if(C.res.seisme) R.push(['NF EN 1998-1 + AN ; décret 2010-1254/1255 ; arrêté du 22/10/2010 modifié','Actions sismiques, zonage et règles parasismiques']); if(C.res.seismeICPE) R.push(['Arrêté du 4 octobre 2010 modifié (arrêté du 15/02/2018), section II','Séisme des équipements critiques des installations Seveso (ICPE)']); }
   R.push(['NF EN 1993-1-1 + AN ; NF EN 1993-1-8 + AN','Calcul des structures en acier ; assemblages']); if(gen.beton) R.push(['NF EN 1992-1-1 + AN','Calcul des structures en béton']);
@@ -116,12 +117,12 @@ function rendre(){
     else x+=ventInt(C.res.vent,'bloc')+C.syn+(niv==='complet'?`<h3>Détail des calculs</h3>${C.det}`:''); }
   if(S.comb){ x+=T2('Combinaisons d\'actions');
     const lig=[['Charges d\'exploitation (selon catégorie, Q1)','voir Q1','',''],['Neige (altitude ≤ 1000 m)','0,5','0,2','0'],['Neige (altitude > 1000 m)','0,7','0,5','0,2'],['Vent','0,6','0,2','0'],['Température (hors incendie)','0,6','0,5','0']];
-    x+=niv==='simple'?`<p>Combinaisons de la NF EN 1990 + AN : ELU fondamental 1,35·G<sub>k,sup</sub> / 1,00·G<sub>k,inf</sub> + 1,5·Q<sub>k,1</sub> + Σ1,5·ψ<sub>0,i</sub>·Q<sub>k,i</sub> (6.10) ; ELS caractéristique G + Q<sub>k,1</sub> + Σψ<sub>0,i</sub>·Q<sub>k,i</sub> ; situations accidentelle (6.11b) et sismique (6.12b) : G + A<sub>d</sub> (ou A<sub>Ed</sub>) + Σψ<sub>2,i</sub>·Q<sub>k,i</sub>.</p>`:
+    x+=niv==='simple'?`<p>Combinaisons de la NF EN 1990 + AN : ELU fondamental 1,35·G<sub>k,sup</sub> / 1,00·G<sub>k,inf</sub> + 1,5·Q<sub>k,1</sub> + Σ1,5·ψ<sub>0,i</sub>·Q<sub>k,i</sub> (6.10) ; ELS caractéristique G + Q<sub>k,1</sub> + Σψ<sub>0,i</sub>·Q<sub>k,i</sub> ; situations accidentelle hors incendie (6.11b, NF EN 1990/NA A1.3.2) et sismique (6.12b) : G + A<sub>d</sub> (ou A<sub>Ed</sub>) + Σψ<sub>2,i</sub>·Q<sub>k,i</sub>.</p>`:
       `<table><tr><th>Situation</th><th>Combinaison</th><th>Référence</th></tr><tr><td>ELU fondamental (STR/GEO)</td><td>Σ γ<sub>G,j</sub>·G<sub>k,j</sub> + γ<sub>Q,1</sub>·Q<sub>k,1</sub> + Σ γ<sub>Q,i</sub>·ψ<sub>0,i</sub>·Q<sub>k,i</sub> ; γ<sub>G</sub> = 1,35 (défavorable) / 1,00 (favorable), γ<sub>Q</sub> = 1,50 (0 si favorable)</td><td>NF EN 1990 éq. 6.10, Tab. A1.2(B)(F)</td></tr>
-      <tr><td>Accidentelle</td><td>G<sub>k</sub> + A<sub>d</sub> + (ψ<sub>1,1</sub> ou ψ<sub>2,1</sub>)·Q<sub>k,1</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub> (neige accidentelle s<sub>Ad</sub>)</td><td>éq. 6.11b + AN</td></tr><tr><td>Sismique</td><td>G<sub>k</sub> + A<sub>Ed</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub> ; directions combinées 100 % / 30 %</td><td>éq. 6.12b ; NF EN 1998-1 §4.3.3.5</td></tr>
+      <tr><td>Accidentelle</td><td>G<sub>k</sub> + A<sub>d</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub>, action variable principale comprise (ex. neige exceptionnelle : A<sub>d</sub> = s<sub>Ad</sub>, vent à ψ<sub>2</sub> = 0). Incendie : ψ<sub>1,1</sub>·Q<sub>k,1</sub> pour l'action variable principale</td><td>éq. 6.11b ; NF EN 1990/NA A1.3.2 (Tab. A1.3) ; incendie : NF EN 1991-1-2/NA 4.3.1(2)</td></tr><tr><td>Sismique</td><td>G<sub>k</sub> + A<sub>Ed</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub> ; directions combinées 100 % / 30 %</td><td>éq. 6.12b ; NF EN 1998-1 §4.3.3.5</td></tr>
       <tr><td>ELS caractéristique</td><td>G<sub>k</sub> + Q<sub>k,1</sub> + Σ ψ<sub>0,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.14b</td></tr><tr><td>ELS fréquent</td><td>G<sub>k</sub> + ψ<sub>1,1</sub>·Q<sub>k,1</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.15b</td></tr><tr><td>ELS quasi permanent</td><td>G<sub>k</sub> + Σ ψ<sub>2,i</sub>·Q<sub>k,i</sub></td><td>éq. 6.16b</td></tr></table>
       <h3>Coefficients ψ (NF EN 1990 Tab. A1.1 + AN)</h3><table><tr><th>Action</th><th class="n">ψ<sub>0</sub></th><th class="n">ψ<sub>1</sub></th><th class="n">ψ<sub>2</sub></th></tr>${lig.map(l=>`<tr><td>${l[0]}</td><td class="n">${l[1]}</td><td class="n">${l[2]}</td><td class="n">${l[3]}</td></tr>`).join('')}</table>
-      ${niv==='complet'?`<p class="pied">Règles de combinaison : chaque action variable est tour à tour dominante ; les actions d'un même groupe (vent selon les directions, cas de neige) ne sont pas cumulées ; la charge d'entretien des toitures inaccessibles (catégorie H) n'est cumulée ni avec la neige ni avec le vent (AN). L'utilisation des expressions 6.10a/6.10b n'est pas retenue (6.10 prudente).</p>`:''}`; }
+      ${niv==='complet'?`<p class="pied">Règles de combinaison : chaque action variable est tour à tour dominante ; les actions d'un même groupe (vent selon les directions, cas de neige) ne sont pas cumulées ; la charge d'entretien des toitures inaccessibles (catégorie H) n'est cumulée ni avec la neige ni avec le vent (NF EN 1991-1-1 §3.3.2(1)). L'utilisation des expressions 6.10a/6.10b n'est pas retenue (6.10 prudente).</p>`:''}`; }
   x+=`<p class="pied">Note générée par METAL CAO 3D Études (${typeof CALC_VERSION!=='undefined'?CALC_VERSION:''}) le ${new Date().toLocaleString('fr-FR')} – hypothèses à valider par l'ingénieur responsable de l'affaire.</p>`;
   $('nh').innerHTML=x;
 }
@@ -137,10 +138,10 @@ function imprimerNH(){ rendre(); const w=window.open('','_blank'); if(!w) return
 /* export Word : bouton « Word » de l'en-tête (EXPORT.init) */
 rendre();
 </script>
-<script src="../commun/replier.js?v=4.03"></script>
-<script src="../commun/export.js?v=4.03"></script>
+<script src="../commun/replier.js?v=4.04"></script>
+<script src="../commun/export.js?v=4.04"></script>
 <script>EXPORT.init({code:'NH',titre:'Note d\'hypothèses',excel:false,avant:()=>rendre(),zones:()=>[document.getElementById('nh')],nom:()=>{ const K=CAHIER.affaire(); return K.doc||K.num||'affaire'; }});</script>
-<script src="../commun/aide.js?v=4.03"></script>
+<script src="../commun/aide.js?v=4.04"></script>
 <script>AIDE.init({titre:"Aide – NH Note d'hypothèses",manuel:"nh",intro:"NH rassemble les hypothèses saisies dans C1 (climat, séisme), G1 (charges permanentes) et Q1 (charges d'exploitation), complétées des hypothèses générales, et produit la note d'hypothèses de l'affaire.",
   etapes:[{t:"Vérifier les sources",html:"Le tableau « Sources » indique si C1, G1 et Q1 sont renseignés (date de dernière mise à jour). Cliquer pour compléter.",cible:"#src"},
     {t:"Hypothèses générales",html:"Objet, durée d'utilisation, classe de conséquences, matériaux, limites de déformation, remarques.",cible:"#cGen"},

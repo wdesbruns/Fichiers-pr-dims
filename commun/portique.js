@@ -274,8 +274,8 @@ const PORTIQUE = (() => {
       tN.forEach((n, i) => { const u = deplacement(A, c, n)[1], ref = dg[1] + (dd[1] - dg[1]) * (xs[i] - x0) / (x1 - x0), w = Math.abs(u - ref) * 1000, lim = Gm.L * 1000 / (D.wL || 200), r = w / lim; if (r > fl.r) fl = { r, w, lim, c, x: xs[i] }; });
       [dg, dd].forEach((d, i) => { const h = i ? Gm.hD : Gm.H, w = Math.abs(d[0]) * 1000, lim = h * 1000 / (D.hH || 150), r = w / lim; if (r > dh.r) dh = { r, w, lim, c }; });
     }
-    lignes.push({ n: "Traverse – flèche verticale (ELS caractéristique)", ref: "NF EN 1993-1-1/NA §7.2.1, Tab. 7.1", val: `${fmtN(fl.w || 0, 1)} mm (x ≈ ${fmtN(fl.x || 0, 2)} m)`, lim: `L/${D.wL || 200} = ${fmtN(fl.lim || 0, 1)} mm`, r: fl.r, comb: fl.c ? fl.c.nom : "" });
-    lignes.push({ n: "Poteaux – déplacement horizontal en tête (ELS)", ref: "NF EN 1993-1-1/NA §7.2.2", val: `${fmtN(dh.w || 0, 1)} mm`, lim: `H/${D.hH || 150} = ${fmtN(dh.lim || 0, 1)} mm`, r: dh.r, comb: dh.c ? dh.c.nom : "" });
+    lignes.push({ n: "Traverse – flèche verticale (ELS caractéristique)", ref: "NF EN 1993-1-1/NA 7.2.1(1)B, Tab. 1", val: `${fmtN(fl.w || 0, 1)} mm (x ≈ ${fmtN(fl.x || 0, 2)} m)`, lim: `L/${D.wL || 200} = ${fmtN(fl.lim || 0, 1)} mm`, r: fl.r, comb: fl.c ? fl.c.nom : "" });
+    lignes.push({ n: "Poteaux – déplacement horizontal en tête (ELS)", ref: "NF EN 1993-1-1/NA 7.2.2(1)B, Tab. 2", val: `${fmtN(dh.w || 0, 1)} mm`, lim: `H/${D.hH || 150} = ${fmtN(dh.lim || 0, 1)} mm`, r: dh.r, comb: dh.c ? dh.c.nom : "" });
     // stabilité globale (α_cr)
     const cMin = K.ELU.filter((c) => isFinite(c.acr)).reduce((a, c) => (!a || c.acr < a.acr ? c : a), null);
     // validité de la formule (5.2) : λ̄ traverse ≥ 0,3·√(A·fy/N_Ed) (§5.2.1(4)B NOTE 2B)
@@ -339,7 +339,7 @@ const PORTIQUE = (() => {
     out.lignes.push({ n: "Pannes – résistance en flexion déviée", ref: `§6.2.9 (6.41), α = ${/^U/.test(p.f) ? 1 : 2}, β = 1`, val: `M<sub>y</sub> = ${fmtN(g1.res.My, 2)} ; M<sub>z</sub> = ${fmtN(g1.res.Mz, 2)} kNm`, lim: `${escH(p.n)}, ${cont ? `continue ${n} travées` : "deux appuis"}, liernes ${D.liernes ? (D.liernes === 1 ? "à mi-portée" : "aux tiers") : "aucune"}`, r: g1.res.rS, comb: g1.nom });
     out.lignes.push({ n: "Pannes – déversement (semelle libre comprimée sous soulèvement)", ref: "§6.3.2, §6.3.3 simplifiée", val: g2.res.up ? `χ<sub>LT</sub> = ${fmtN(g2.res.chiLT, 3)} (L = ${fmtN(g2.res.Llt || 0, 2)} m)` : "χ<sub>LT</sub> = 1 (semelle comprimée maintenue) ; M<sub>y</sub>/M<sub>pl,y</sub> + M<sub>z</sub>/M<sub>pl,z</sub>", lim: "semelle supérieure maintenue par la couverture sous charge descendante", r: g2.res.rB, comb: g2.nom });
     const w = coef.w * Math.max(carS, -carU) * e ** 4 / (Ek * p.Iy * 1e-8) * 1000, lim = e * 1000 / (D.wPanne || 200);
-    out.lignes.push({ n: "Pannes – flèche (ELS caractéristique)", ref: "NF EN 1993-1-1/NA Tab. 7.1", val: `${fmtN(w, 1)} mm`, lim: `L/${D.wPanne || 200} = ${fmtN(lim, 1)} mm`, r: w / lim, comb: "caractéristique" });
+    out.lignes.push({ n: "Pannes – flèche (ELS caractéristique)", ref: "NF EN 1993-1-1/NA 7.2.1(1)B, Tab. 1", val: `${fmtN(w, 1)} mm`, lim: `L/${D.wPanne || 200} = ${fmtN(lim, 1)} mm`, r: w / lim, comb: "caractéristique" });
     return out;
   }
 
@@ -404,7 +404,7 @@ const PORTIQUE = (() => {
     } else { const fy = fyDe(D.nuance || "S355", pc), Mz = Hp / 2 * Gm.H, Mplz = pc.Wplz * fy / 1000, Hs = FW / 2, dz = (Hs / 2) * Gm.H ** 3 / (3 * Ek * pc.Iz * 1e-8) * 1000;   // ELS : vent longitudinal caractéristique
       out.Mz = Mz; out.dz = dz;
       lignes.push({ n: "Palée en cadre – poteaux en flexion d'axe faible", ref: "§6.2.5 (cadre à pieds articulés, traverse rigide)", val: `M<sub>z,Ed</sub> = ${fmtN(Mz, 2)} kNm par poteau`, lim: `M<sub>pl,z,Rd</sub> = ${fmtN(Mplz, 2)} kNm (${escH(pc.n)})`, r: Mz / Mplz, comb: "" });
-      lignes.push({ n: "Palée en cadre – déplacement en tête (ELS)", ref: "NF EN 1993-1-1/NA §7.2.2", val: `${fmtN(dz, 1)} mm`, lim: `H/${D.hH || 150} = ${fmtN(Gm.H * 1000 / (D.hH || 150), 1)} mm`, r: dz / (Gm.H * 1000 / (D.hH || 150)), comb: "vent longitudinal caractéristique" }); }
+      lignes.push({ n: "Palée en cadre – déplacement en tête (ELS)", ref: "NF EN 1993-1-1/NA 7.2.2(1)B, Tab. 2", val: `${fmtN(dz, 1)} mm`, lim: `H/${D.hH || 150} = ${fmtN(Gm.H * 1000 / (D.hH || 150), 1)} mm`, r: dz / (Gm.H * 1000 / (D.hH || 150)), comb: "vent longitudinal caractéristique" }); }
     out.lignes = lignes; return out;
   }
   /* lisses de bandeau : pannes() avec α = 90° (effort « normal » = vent, « tangentiel » = poids du bardage, repris par les suspentes / liernes) */

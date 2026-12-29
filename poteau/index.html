@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="../commun/auth.js?v=4.03"></script>
-<script src="../commun/suivi.js?v=4.03"></script>
-<script src="../commun/projet.js?v=4.03"></script>
+<script src="../commun/auth.js?v=4.04"></script>
+<script src="../commun/suivi.js?v=4.04"></script>
+<script src="../commun/projet.js?v=4.04"></script>
 <script>calcProteger("../");</script>
 <title>METAL CAO 3D Études — P2 Poteau acier</title>
 <link rel="icon" href="../commun/img/picto-metal-cao-3d.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../commun/calc.css?v=4.03">
-<script src="../commun/data/profils.js?v=4.03"></script>
-<script src="../commun/acier.js?v=4.03"></script>
+<link rel="stylesheet" href="../commun/calc.css?v=4.04">
+<script src="../commun/data/profils.js?v=4.04"></script>
+<script src="../commun/acier.js?v=4.04"></script>
 </head>
 <body>
 <header>
@@ -74,7 +74,7 @@
 
   <div class="card">
     <h2>Critère ELS</h2>
-    <label>Type de construction (déplacements horizontaux, NF EN 1993-1-1 §7.2.2 + AN)</label>
+    <label>Type de construction (déplacements horizontaux, NF EN 1993-1-1 §7.2.2 + AN Tab. 2)</label>
     <select id="typeEls">
       <option value="ind" selected>Bâtiment industriel à niveau unique sans pont roulant, parois non fragiles</option>
       <option value="autre">Autre bâtiment à niveau unique sans pont roulant</option>
@@ -164,7 +164,7 @@ function verifier(p,D){
     r.rM=MEd/(MRk/ACIER.gM0); r.rV=VEd/(p.Avz*1e-4*fy*1e3/(Math.sqrt(3)*ACIER.gM0));
     out.push(r);
   }
-  // ELS : vent seul, caractéristique (valeurs limites recommandées, NF EN 1993-1-1 §7.2.2 + AN)
+  // ELS : vent seul, caractéristique (valeurs limites recommandées, NF EN 1993-1-1 §7.2.2 + AN Tab. 2)
   //  - poteau en console (encastré-libre) : déplacement en tête u = q·H⁴/(8·E·Iy) ≤ H/150 (industriel) ou H/250 (autres)
   //  - autres liaisons : flèche propre du montant f = 5·q·Hi⁴/(384·E·Iy) ≤ Hi/150 (élément support de bardage)
   const EI=ACIER.E*1e6*p.Iy*1e-8, qwk=Math.max(Math.abs(D.w.W1||0),Math.abs(D.w.W2||0)), qk=qwk*1e3;
@@ -184,8 +184,8 @@ function verifier(p,D){
     L.push({n:'Interaction N–M (6.62) – plan z / déversement',ref:'§6.3.3 + Annexe B (méthode 2)',val:`N = ${f(e2.NEd,1)} kN · M = ${f(e2.MEd,2)} kNm`,lim:'1,00',r:e2.r662,comb:e2.c.nom});
     L.push({n:'Cisaillement V<sub>Ed</sub> ≤ V<sub>pl,Rd</sub>',ref:'§6.2.6',val:f(eV.VEd,2)+' kN',lim:f(p.Avz*1e-4*fy*1e3/Math.sqrt(3),1)+' kN',r:eV.rV,comb:eV.c.nom});
     L.push(cant
-      ? {n:`Déplacement en tête de poteau u ≤ H/${nEls}`,ref:`§7.2.2 + AN – vent seul caractéristique q<sub>w,k</sub> = ${f(qwk,2)} kN/m · u = q·H⁴/(8·E·I<sub>y</sub>)`,val:f(d,1)+' mm',lim:f(dlim,1)+' mm',r:d/dlim}
-      : {n:`Flèche propre du poteau (montant) f ≤ H<sub>i</sub>/${nEls}`,ref:`§7.2.2 + AN – vent seul caractéristique q<sub>w,k</sub> = ${f(qwk,2)} kN/m · f = 5·q·H<sub>i</sub>⁴/(384·E·I<sub>y</sub>) à mi-hauteur`,val:f(d,1)+' mm',lim:f(dlim,1)+' mm',r:d/dlim});
+      ? {n:`Déplacement en tête de poteau u ≤ H/${nEls}`,ref:`§7.2.2 + AN Tab. 2 – vent seul caractéristique q<sub>w,k</sub> = ${f(qwk,2)} kN/m · u = q·H⁴/(8·E·I<sub>y</sub>)`,val:f(d,1)+' mm',lim:f(dlim,1)+' mm',r:d/dlim}
+      : {n:`Flèche propre du poteau (montant) f ≤ H<sub>i</sub>/${nEls}`,ref:`§7.2.2 + AN Tab. 2 – vent seul caractéristique q<sub>w,k</sub> = ${f(qwk,2)} kN/m · f = 5·q·H<sub>i</sub>⁴/(384·E·I<sub>y</sub>) à mi-hauteur`,val:f(d,1)+' mm',lim:f(dlim,1)+' mm',r:d/dlim});
   }
   const gov=L.reduce((a,b)=>b.r>a.r?b:a); gov.gov=true;
   return {fy,clN,clM,cl,NRk,MRk,Wy,cb,l1,lamy,lamz,chy,chz,out,combos,lignes:L,gov,e1,e2,d,dlim,tension:out.some(r=>r.trac)};
@@ -222,7 +222,7 @@ function calc(){
    <li>Moments : articulé en tête et en pied → M = qH²/8 (vent) et N·e en tête ; encastré en pied et libre en tête → M = qH²/2 + N·e en pied. Autres liaisons : moments pris comme articulé-articulé (prudent).</li>
    <li>Interaction : NF EN 1993-1-1 §6.3.3, éq. (6.61) et (6.62), facteurs k<sub>yy</sub>, k<sub>zy</sub> de l'Annexe B (barres sensibles aux déformations de torsion). C<sub>m</sub> selon le Tab. B.3 : 0,95 (charge répartie), 0,6 (N·e en tête seul, ψ = 0), 1,0 (prudent si combiné ou console).</li>
    <li>Déversement : M<sub>cr</sub> avec charge au centre de cisaillement (z<sub>g</sub> = 0), méthode générale §6.3.2.2.</li>
-   <li>ELS horizontal (valeurs limites recommandées, NF EN 1993-1-1 §7.2.2 + AN) : poteau en console → déplacement en tête u = q·H⁴/(8EI<sub>y</sub>) ≤ H/150 (bâtiment industriel à parois non fragiles) ou H/250 ; poteau tenu en tête → flèche propre du montant f = 5qH<sub>i</sub>⁴/(384EI<sub>y</sub>) ≤ H<sub>i</sub>/150 (formule de l'appui simple, prudente pour les pieds encastrés). Sous vent seul, sans effet P-δ ni moment N·e.</li>
+   <li>ELS horizontal (valeurs limites recommandées, NF EN 1993-1-1 §7.2.2 + AN Tab. 2) : poteau en console → déplacement en tête u = q·H⁴/(8EI<sub>y</sub>) ≤ H/150 (bâtiment industriel à parois non fragiles) ou H/250 ; poteau tenu en tête → flèche propre du montant f = 5qH<sub>i</sub>⁴/(384EI<sub>y</sub>) ≤ H<sub>i</sub>/150 (formule de l'appui simple, prudente pour les pieds encastrés). Sous vent seul, sans effet P-δ ni moment N·e.</li>
    <li>Imperfections globales (défaut d'aplomb φ, §5.3.2) et effets du 2<sup>nd</sup> ordre du portique non pris en compte : à traiter dans le calcul d'ensemble (structure contreventée supposée).</li>
    <li>Non traités : flambement par torsion / flexion-torsion (UPN, UPE), pied de poteau, assemblages, sections de classe 4.</li></ul>`;
 }
@@ -250,12 +250,12 @@ function optimiser(){
 }
 init();
 </script>
-<script src="../commun/cahier.js?v=4.03"></script>
+<script src="../commun/cahier.js?v=4.04"></script>
 <script>CAHIER.remplir({affaire:'affaire',ndc:'doc',auteur:'realise'});</script>
-<script src="../commun/replier.js?v=4.03"></script>
-<script src="../commun/aide.js?v=4.03"></script>
-<script src="aide-poteau.js?v=4.03"></script>
-<script src="../commun/export.js?v=4.03"></script>
+<script src="../commun/replier.js?v=4.04"></script>
+<script src="../commun/aide.js?v=4.04"></script>
+<script src="aide-poteau.js?v=4.04"></script>
+<script src="../commun/export.js?v=4.04"></script>
 <script>EXPORT.init({code:'P2',titre:'Poteau acier – compression et flexion',
   zones:()=>[...document.querySelectorAll('#res > .card')], donnees:()=>[document.getElementById('form')],
   avant:()=>calc(), nom:()=>document.getElementById('repere').value||document.getElementById('affaire').value});</script>

@@ -18,7 +18,7 @@ const CAT_Q = {
 const PSI_NEIGE = (alt1000) => alt1000 ? [0.7, 0.5, 0.2] : [0.5, 0.2, 0.0];
 const PSI_VENT = [0.6, 0.2, 0.0];
 
-/* Limites de flèche (NF EN 1993-1-1/NA §7.2.1, Tab. 7.1 – reprises du classeur) */
+/* Limites de flèche verticale (NF EN 1993-1-1/NA 7.2.1(1)B, Tab. 1 – valeurs relues sur le texte d'août 2013 en 4.04) */
 const UTILISATIONS = [
   { n: "Toiture en général", wmax: 200, w3: 250, plancher: false },
   { n: "Toiture supportant fréquemment du personnel autre que l'entretien", wmax: 200, w3: 300, plancher: false },
