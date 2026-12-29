@@ -89,7 +89,9 @@ const CH = (() => {
     ["D1", "D1 – commerces de détail courants", 5.0, 5.0, "50 × 50 mm", 0.7, 0.7, 0.6, "Tab. 6.2(NF)"],
     ["D2", "D2 – grands magasins", 5.0, 7.0, "50 × 50 mm", 0.7, 0.7, 0.6, "Tab. 6.2(NF)"],
     ["E1", "E1 – stockage (accumulation de marchandises)", 7.5, 7.0, "50 × 50 mm", 1.0, 0.9, 0.8, "Tab. 6.4 ; §6.3.2"],
-    ["E2", "E2 – usage industriel (valeur du projet)", null, null, "projet", 1.0, 0.9, 0.8, "§6.3.2.3 : charges définies par le projet (process, équipements, chariots)"],
+    ["E2", "E2-a – usage industriel : installations et unités de production (valeur du projet)", null, null, "projet", 1.0, 1.0, 1.0, "§6.3.2 : charges définies par le projet (process, équipements) ; ψ : NF EN 1990/NA Tab. A1.1(NF), E2-a"],
+    ["E2b", "E2-b – usage industriel : matériels roulants lourds de manutention ou d'entretien (valeur du projet)", null, null, "projet", 1.0, 1.0, 0.3, "§6.3.2.3 : chariots, charges définies par le projet ; ψ : NF EN 1990/NA Tab. A1.1(NF), E2-b"],
+    ["E2c", "E2-c – usage industriel : personnel, approvisionnement, matériel roulant léger (valeur du projet)", null, null, "projet", 0.7, 0.7, 0.6, "§6.3.2 : charges définies par le projet ; ψ : NF EN 1990/NA Tab. A1.1(NF), E2-c"],
     ["F", "F – circulation et stationnement, véhicules ≤ 30 kN", 2.3, 15, "2 × 100 × 100 mm", 0.7, 0.7, 0.6, "Tab. 6.8(NF) – effets dynamiques couverts jusqu'à 20 km/h ; αA, αn applicables"],
     ["G", "G – circulation et stationnement, véhicules 30 à 160 kN", 5.0, 90, "2 × 200 × 200 mm", 0.7, 0.5, 0.3, "Tab. 6.8(NF) – effets dynamiques couverts jusqu'à 10 km/h ; véhicules lourds à spécifier pour le projet (AN 1.1(5))"],
     ["PASS", "Passerelle, plate-forme industrielle (NF E 85-014, NF EN ISO 14122-2)", 2.0, 1.5, "200 × 200 mm", 0.7, 0.7, 0.6, "NF E 85-014 §4.5 (installations industrielles) et NF EN ISO 14122-2 §4.2.5 (accès aux machines) : mêmes valeurs, minimales, à convenir avec le client et à majorer selon l'exploitation ; ψ assimilés à C"],
@@ -249,7 +251,7 @@ const CH = (() => {
   }
   function noteQ(Q, niv) {
     if (!Q) return "<p><i>Charges d'exploitation non renseignées (outil Q1).</i></p>";
-    const z = (Q.zones || []).filter((c) => c.note !== false), gc = (Q.gardecorps || []).filter((c) => c.note !== false).map((g) => (g.cat === "E85" ? { ...g, cat: "ISO", q: g.q ?? 0.3 } : g));   // E85 : fusionnée avec ISO en 2.41
+    const z = (Q.zones || []).filter((c) => c.note !== false), gc = (Q.gardecorps || []).filter((c) => c.note !== false).map((g) => (g.cat === "E85" ? { ...g, q: g.q ?? 0.3 } : g));   // 4.04 : NF E 85-015 citée telle que saisie (elle était remplacée par NF EN ISO 14122-3 depuis la 2.41)
     let h = `<p>Charges d'exploitation selon la NF EN 1991-1-1 et son annexe nationale (NF EN 1991-1-1/NA)${z.some((x) => x.cat === "PASS" || /^ESC-M/.test(x.cat)) ? " et la NF EN ISO 14122 pour les accès industriels" : ""}. Les charges concentrées Q<sub>k</sub> ne se cumulent pas avec les charges réparties q<sub>k</sub> (§6.3.1.2(5)) ; elles servent aux vérifications locales.</p>`;
     if (z.length) { h += `<h3>Charges réparties et concentrées</h3>`;
       if (niv === "simple") h += `<ul>${z.map((x) => { const c = CAT_Q.find((k) => k.c === x.cat) || {}; const aA = alphaA(x.cat, +x.A); return `<li><b>${esc(x.nom)}</b> (${esc(c.n || x.cat)}) : q<sub>k</sub> = <b>${fx(+x.qk + (+x.cl || 0), 2)} kN/m²</b>${+x.cl ? ` dont cloisons ${fx(+x.cl, 1)}` : ""}${aA < 1 ? ` (α<sub>A</sub> = ${fx(aA, 3)} pour A = ${fx(+x.A, 1)} m² : ${fx(aA * x.qk, 2)} kN/m²)` : ""} ; Q<sub>k</sub> = ${fx(+x.Qk, 1)} kN (${esc(c.aire || "")}) ; ψ<sub>0</sub>/ψ<sub>1</sub>/ψ<sub>2</sub> = ${(c.psi || []).map((v) => fx(v, 1)).join(" / ")}.</li>`; }).join("")}</ul>`;

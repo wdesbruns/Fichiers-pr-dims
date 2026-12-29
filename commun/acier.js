@@ -12,7 +12,7 @@ const CAT_Q = {
   B: { n: "B – bureaux", psi: [0.7, 0.5, 0.3] },
   C: { n: "C – lieux de réunion", psi: [0.7, 0.7, 0.6] },
   D: { n: "D – commerces", psi: [0.7, 0.7, 0.6] },
-  E: { n: "E – stockage", psi: [1.0, 0.9, 0.8] },
+  E: { n: "E – stockage E1 ; production E2-a (même ψ0 = 1,0)", psi: [1.0, 0.9, 0.8] },
   H: { n: "H – toitures inaccessibles (sauf entretien)", psi: [0.0, 0.0, 0.0] },
 };
 const PSI_NEIGE = (alt1000) => alt1000 ? [0.7, 0.5, 0.2] : [0.5, 0.2, 0.0];
